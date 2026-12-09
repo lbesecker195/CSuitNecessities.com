@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LRB | Private Label Tailoring-as-a-Service for the C-Suite</title>
+    <meta name="description" content="A brand-new, master-tailored 7-piece suit delivered to your office on the 1st of every month. Mail in your measurements once. $1,000/month, billed quarterly.">
+    <meta property="og:title" content="LRB | Private Label Tailoring-as-a-Service for the C-Suite">
+    <meta property="og:description" content="Out-dress the boardroom. Reclaim 96 hours a year. A fresh 7-piece suit delivered to your office every month.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="C-Suite-Hero.jpeg">
+    <meta name="theme-color" content="#050811">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        /* Brightened executive gold — warmer, higher luminance, less drab */
+                        gold: {
+                            50: '#FFFBF0',
+                            100: '#FEF3D7',
+                            200: '#FBE4A8',
+                            300: '#F8D070',
+                            400: '#F5BC3C', // Bright accent gold (headings, rules, eyebrows)
+                            500: '#EDA51B', // Primary brass — CTA fill
+                            600: '#D18A0E',
+                            700: '#A66A0B',
+                            800: '#7A4D08',
+                            900: '#4D3105',
+                        },
+                        navy: {
+                            700: '#16233F',
+                            800: '#0E172A',
+                            900: '#0B1220',
+                            950: '#050811',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'Georgia', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Premium Editorial Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Shared chrome metrics — the hero scrim and the sticky banner both derive from these */
+            --nav-h: 5rem;          /* 80px main navigation */
+            --subhead-h: 4.5rem;    /* 72px sticky subhead banner */
+            --ink: 5, 8, 17;        /* navy-950 as RGB triplet for scrim stops */
+            --gold-glow: 245, 188, 60;
+        }
+        @media (max-width: 639px) {
+            :root { --subhead-h: 3.75rem; }
+        }
+
+        .font-serif { font-family: 'Playfair Display', Georgia, serif; }
+        .font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-h) + var(--subhead-h) + 1rem);
+        }
+        [id] { scroll-margin-top: calc(var(--nav-h) + var(--subhead-h) + 1rem); }
+
+        /* Eliminate any text blur or rendering artifacts across browsers */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+        }
+        /* Room for the mobile conversion bar */
+        @media (max-width: 639px) { body { padding-bottom: 4.75rem; } }
+
+        :focus-visible {
+            outline: 2px solid #F5BC3C;
+            outline-offset: 3px;
+            border-radius: 2px;
+        }
+
+        /* ---------------------------------------------------------------
+           DIAGONAL OVERLAPPING MONOGRAM  —  single scalable component.
+           Every former "LRB" lockup and in-copy mention renders this mark.
+           Size it with --mono-size; all geometry is em-derived.
+        ----------------------------------------------------------------*/
+        .monogram {
+            --mono-size: 26px;
+            position: relative;
+            display: inline-block;
+            flex: 0 0 auto;
+            font-size: var(--mono-size);
+            width: 2.15em;
+            height: 1.46em;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-weight: 700;
+            font-style: italic;
+            line-height: 1;
+            user-select: none;
+            vertical-align: -0.33em;
+        }
+        .monogram span {
+            position: absolute;
+            display: block;
+            line-height: 1;
+            transition: color 0.2s ease;
+        }
+        /* L: top-left, slightly back */
+        .monogram .mg-l { left: 0.077em; top: 0;       color: #F5BC3C; z-index: 10; }
+        /* R: center, overlapping 50% diagonally down-right */
+        .monogram .mg-r { left: 0.577em; top: 0.269em; color: #FFFFFF; z-index: 20;
+            text-shadow: -1px 0 2px rgba(var(--ink), 0.85), 0 1px 2px rgba(var(--ink), 0.85); }
+        /* B: bottom-right, overlapping 50% diagonally down-right */
+        .monogram .mg-b { left: 1.077em; top: 0.538em; color: #F8D070; z-index: 30;
+            text-shadow: -1px 0 2px rgba(var(--ink), 0.85), 0 1px 2px rgba(var(--ink), 0.85); }
+
+        /* Mark set inside running copy — scales to the surrounding type */
+        .monogram--inline { --mono-size: 1.12em; vertical-align: -0.55em; margin: 0 0.20em 0 0.08em; }
+        /* Mark set inside small uppercase labels */
+        .monogram--label  { --mono-size: 15px;   vertical-align: -0.46em; margin-right: 0.35em; }
+        .monogram--sm     { --mono-size: 22px; }
+
+        a:hover > .monogram .mg-l { color: #F8D070; }
+        a:hover > .monogram .mg-b { color: #FEF3D7; }
+
+        /* ---------------------------------------------------------------
+           HERO SCRIM  —  layered "shadow" over the photograph.
+           Replaces the flat 55% dim: the image keeps its light, the
+           darkness is shaped where the type actually sits.
+        ----------------------------------------------------------------*/
+        .hero-img {
+            filter: brightness(0.84) contrast(1.08) saturate(1.08);
+        }
+        /* Vertical scrim: deep floor under the copy, clean sky up top for the chrome */
+        .hero-scrim {
+            background-image:
+                linear-gradient(to top,
+                    rgb(var(--ink))            0%,
+                    rgba(var(--ink), 0.985)   10%,
+                    rgba(var(--ink), 0.935)   20%,
+                    rgba(var(--ink), 0.855)   29%,
+                    rgba(var(--ink), 0.740)   38%,
+                    rgba(var(--ink), 0.590)   47%,
+                    rgba(var(--ink), 0.430)   56%,
+                    rgba(var(--ink), 0.280)   66%,
+                    rgba(var(--ink), 0.150)   77%,
+                    rgba(var(--ink), 0.060)   88%,
+                    rgba(var(--ink), 0)      100%),
+                linear-gradient(to bottom,
+                    rgba(var(--ink), 0.94)     0%,
+                    rgba(var(--ink), 0.78)     6%,
+                    rgba(var(--ink), 0.52)    12%,
+                    rgba(var(--ink), 0.28)    18%,
+                    rgba(var(--ink), 0.10)    24%,
+                    rgba(var(--ink), 0)       32%);
+        }
+        /* Directional wash toward the headline column, lighter than before so the street still reads */
+        .hero-wash {
+            background-image: linear-gradient(to right,
+                rgba(var(--ink), 0.74)   0%,
+                rgba(var(--ink), 0.52)  20%,
+                rgba(var(--ink), 0.26)  40%,
+                rgba(var(--ink), 0.08)  58%,
+                rgba(var(--ink), 0)     72%);
+        }
+        /* Vignette for depth, plus a warm bloom lifted off the sun flare */
+        .hero-vignette {
+            background-image:
+                radial-gradient(42% 34% at 52% 14%, rgba(var(--gold-glow), 0.17) 0%, rgba(var(--gold-glow), 0.05) 48%, rgba(var(--gold-glow), 0) 75%),
+                radial-gradient(118% 82% at 50% 34%, rgba(var(--ink), 0) 38%, rgba(var(--ink), 0.26) 72%, rgba(var(--ink), 0.62) 100%);
+        }
+        /* Gold hairline where the hero meets the page — the seam the banner inherits */
+        .hero-seam {
+            background-image: linear-gradient(to right,
+                rgba(var(--gold-glow), 0) 0%,
+                rgba(var(--gold-glow), 0.38) 22%,
+                rgba(var(--gold-glow), 0.55) 50%,
+                rgba(var(--gold-glow), 0.38) 78%,
+                rgba(var(--gold-glow), 0) 100%);
+        }
+
+        /* ---------------------------------------------------------------
+           STICKY SUBHEAD BANNER  —  the hero collapses into this bar.
+           It carries the same photograph and the same scrim, compressed
+           to exactly --subhead-h, and opens by collapsing down to that
+           height rather than sliding a full-height block into place.
+        ----------------------------------------------------------------*/
+        .subhead-banner {
+            top: calc(var(--nav-h) + 1px);
+            height: 0;
+            overflow: hidden;
+            opacity: 0;
+            pointer-events: none;
+            will-change: height, opacity;
+            transition: height 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.3s ease,
+                        box-shadow 0.45s ease;
+        }
+        .subhead-banner.is-open {
+            height: var(--subhead-h);
+            opacity: 1;
+            pointer-events: auto;
+            /* Cast shadow: a faint gold bleed off the seam, then two layers of
+               ambient falloff so the bar floats over whatever scrolls beneath it */
+            box-shadow:
+                0 2px 9px -3px rgba(var(--gold-glow), 0.22),
+                0 12px 26px -10px rgba(0, 0, 0, 0.80),
+                0 30px 54px -26px rgba(0, 0, 0, 0.70);
+        }
+        /* Inner row is pinned to the final height so content is revealed, never reflowed */
+        .subhead-banner__inner { height: var(--subhead-h); }
+        /* A slice of the hero, scrimmed with the same recipe */
+        /* Photo layer: the hero photograph at full width, shifted so the
+           subject's eye line (y=210 of 756 = 27.8%) lands on the bar's
+           vertical centre at any viewport width.
+             image height H  = 100% width / 1.7778 = 56.25vw
+             eye offset      = 0.278 * H = 15.64vw
+             image top       = (bar height / 2) - eye offset
+           Same filter as the hero <img>, so the bar is a true slice of it.
+
+           Zoomed 4x: the image is laid in at 400% width, so its height is
+           4 * 56.25vw = 225vw and the eye line sits 0.277 * 225vw = 62.32vw
+           down from its top. Proportional, so nothing is stretched, and it
+           still fills the bar edge to edge. */
+        .subhead-banner__photo {
+            background-image: url('C-Suite-Hero.jpeg');
+            background-size: 400% auto;
+            background-position: center calc(var(--subhead-h) / 2 - 62.32vw);
+            background-repeat: no-repeat;
+            filter: brightness(0.84) contrast(1.08) saturate(1.08);
+        }
+        /* Scrim layer: unscaled, so its stops stay locked to the type below */
+        .subhead-banner__media {
+            background-image:
+                /* The hero's warm bloom, where it still reaches the eye line */
+                linear-gradient(to right,
+                    rgba(var(--gold-glow), 0)     22%,
+                    rgba(var(--gold-glow), 0.09)  52%,
+                    rgba(var(--gold-glow), 0)     82%),
+                /* The hero's directional wash, carried over verbatim */
+                linear-gradient(to right,
+                    rgba(var(--ink), 0.74)   0%,
+                    rgba(var(--ink), 0.52)  20%,
+                    rgba(var(--ink), 0.26)  40%,
+                    rgba(var(--ink), 0.08)  58%,
+                    rgba(var(--ink), 0)     72%),
+                /* The hero's vertical scrim measured across this 72px band:
+                   0.30 at the top edge easing to 0.25 at the bottom */
+                linear-gradient(to bottom,
+                    rgba(var(--ink), 0.30)   0%,
+                    rgba(var(--ink), 0.25) 100%);
+            /* Inner lip: the seam below reads as a lit edge, not a drawn line */
+            box-shadow: inset 0 -5px 10px -6px rgba(0, 0, 0, 0.75),
+                        inset 0  1px 0   0    rgba(255, 255, 255, 0.04);
+        }
+
+        /* The subhead is shifted over the subject's face so its full stop lands
+           under a pupil, so it carries its own shadow rather than extra ink */
+        .subhead-banner__subhead {
+            text-shadow: 0 1px 2px rgba(var(--ink), 0.92),
+                         0 2px 10px rgba(var(--ink), 0.88),
+                         0 0 26px rgba(var(--ink), 0.65);
+            /* No transition on transform: alignTear() clears it and re-measures
+               synchronously, and an in-flight animation would be measured instead
+               of the resting position. */
+        }
+
+        /* The hero's wash is at zero by the right-hand end of the bar, so the
+           price label carries its own shadow rather than extra ink over the photo */
+        .subhead-banner__label {
+            text-shadow: 0 1px 2px rgba(var(--ink), 0.95),
+                         0 2px 9px rgba(var(--ink), 0.85);
+        }
+
+        /* Mobile conversion bar shares the banner's open/closed state */
+        .mobile-cta {
+            transform: translateY(110%);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+        }
+        .mobile-cta.is-open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .subhead-banner, .mobile-cta, .monogram span { transition-duration: 0.01ms; }
+            .animate-pulse { animation: none; }
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans selection:bg-gold-500/30 selection:text-white overflow-x-hidden">
+
+    <!-- Top Navigation Bar -->
+    <nav id="main-nav" class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 border-b border-slate-800/60 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <a href="#top" class="flex items-center gap-2 group" aria-label="LRB — home">
+                    <span class="monogram mr-1" role="img" aria-label="LRB">
+                        <span class="mg-l" aria-hidden="true">L</span>
+                        <span class="mg-r" aria-hidden="true">R</span>
+                        <span class="mg-b" aria-hidden="true">B</span>
+                    </span>
+                    <span class="hidden sm:block leading-none border-l border-slate-800 pl-4 py-1">
+                        <span class="block text-[10px] tracking-[0.22em] text-gold-400 font-bold uppercase">Private Label</span>
+                        <span class="block text-[9px] tracking-[0.15em] text-slate-400 font-medium uppercase mt-1">Tailoring-as-a-Service</span>
+                    </span>
+                </a>
+            </div>
+            <div class="hidden md:flex items-center gap-7 lg:gap-9 text-[13px] font-semibold tracking-wide text-slate-300">
+                <a href="#the-system" class="hover:text-gold-400 transition-colors duration-200">The Standard</a>
+                <a href="#whats-inside" class="hover:text-gold-400 transition-colors duration-200">The 7-Piece Set</a>
+                <a href="#how-it-works" class="hover:text-gold-400 transition-colors duration-200">How It Works</a>
+                <a href="#roi" class="hover:text-gold-400 transition-colors duration-200">Pricing</a>
+                <a href="#faq" class="hover:text-gold-400 transition-colors duration-200">FAQ</a>
+            </div>
+            <div>
+                <a href="#checkout" class="hidden sm:inline-block bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-6 py-3.5 rounded text-xs tracking-wider uppercase transition-all duration-200 shadow-lg shadow-gold-500/25 active:scale-95">
+                    Secure Your Slot — $1,000/mo
+                </a>
+                <a href="#checkout" class="sm:hidden inline-block bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-4 py-2.5 rounded text-[11px] tracking-wider uppercase transition-all duration-200 active:scale-95">
+                    Reserve
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- STICKY SUBHEAD BANNER — the hero collapses into this bar at exactly --subhead-h -->
+    <div id="sticky-subhead-banner" class="subhead-banner fixed left-0 right-0 z-40" aria-hidden="true">
+        <div class="subhead-banner__photo absolute inset-0" aria-hidden="true"></div>
+        <div class="subhead-banner__media absolute inset-0" aria-hidden="true"></div>
+        <div class="hero-seam absolute bottom-0 left-0 right-0 h-px" aria-hidden="true"></div>
+        <div class="subhead-banner__inner relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <h2 id="banner-subhead" class="subhead-banner__subhead text-lg sm:text-2xl font-serif font-semibold text-gold-400 tracking-tight">
+                Reclaim 96 hours a year.
+            </h2>
+            <div id="banner-aside" class="hidden sm:flex items-center gap-4">
+                <span class="subhead-banner__label text-xs text-white uppercase tracking-widest font-semibold">$1,000/mo · billed quarterly</span>
+                <a href="#checkout" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold px-4 py-2 rounded text-xs tracking-wider uppercase transition shadow-lg shadow-gold-500/20">
+                    Reserve Now
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section with Full-Width Visual Grounding -->
+    <section id="top" class="relative min-h-screen flex flex-col justify-end pb-16 sm:pb-24 pt-32 overflow-hidden bg-navy-950">
+        <!-- Full-Width Background Image + layered scrim -->
+        <div class="absolute inset-0 z-0">
+            <!-- Utilizing the high-energy executive Wall Street photo as hero imagery -->
+            <img src="C-Suite-Hero.jpeg" alt="An executive in a tailored suit walking Wall Street through a crowd of press" class="hero-img w-full h-full object-cover object-[center_28%]">
+            <div class="hero-scrim absolute inset-0" aria-hidden="true"></div>
+            <div class="hero-wash absolute inset-0" aria-hidden="true"></div>
+            <div class="hero-vignette absolute inset-0" aria-hidden="true"></div>
+            <div class="hero-seam absolute bottom-0 left-0 right-0 h-px" aria-hidden="true"></div>
+        </div>
+
+        <!-- Copy Overlaying Full Hero Image -->
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full mt-auto">
+            <div class="max-w-5xl">
+                <!-- Status Badge -->
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded bg-gold-500/20 border border-gold-400/40 text-gold-300 text-xs font-bold uppercase tracking-[0.18em] mb-6 backdrop-blur-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-gold-400 animate-pulse"></span>
+                    Tailoring-as-a-Service (TaaS) for the C-Suite
+                </div>
+
+                <!-- The break is deliberate. Set on one line, "bo" of "boardroom" lands
+                     across the subject's face. Dropping "boardroom." to its own line
+                     puts it at the left margin, clear of him at every width, and lets
+                     the tracking stay open (-0.01em) instead of being crushed to
+                     -0.10em to walk it past his head. The <br> is explicit rather than
+                     left to the wrap: with Playfair unavailable the Georgia fallback
+                     re-measures and could set it on one line again. -->
+                <h1 class="text-4xl sm:text-6xl lg:text-[5.5rem] font-serif font-bold tracking-[-0.01em] text-white leading-[1.05] mb-4">
+                    Out-dress the<br>boardroom.
+                </h1>
+
+                <!-- Explicit 72px (4.5rem) Target Subheading -->
+                <h2 id="hero-main-subhead" class="text-3xl sm:text-5xl lg:text-[72px] font-serif font-semibold text-gold-400 tracking-tight leading-[1.1] mb-8">
+                    Reclaim 96 hours a year.
+                </h2>
+
+                <p class="text-lg sm:text-xl lg:text-2xl text-slate-100 font-normal leading-relaxed mb-8 max-w-4xl drop-shadow-md">
+                    The world’s first executive suit subscription. Mail in your measurements once. Receive a brand-new, master-crafted 7-piece suit delivered directly to your office on the 1st of every month. Zero shopping. Zero decision fatigue.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-5 mb-5">
+                    <a href="#checkout" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-10 py-5 rounded text-base tracking-wider uppercase text-center transition-all duration-200 shadow-2xl shadow-gold-500/35 hover:scale-[1.02] active:scale-95">
+                        Secure Your Monthly Rotation — $1,000/mo
+                    </a>
+                    <div class="text-xs text-slate-200 sm:max-w-xs text-center sm:text-left leading-relaxed py-1.5 px-4 bg-navy-950/60 backdrop-blur-md rounded border border-slate-700/50">
+                        <span class="text-white font-semibold block uppercase tracking-wider mb-0.5">Billed quarterly ($3,000)</span>
+                        Limited to 500 executive allocations per quarter.
+                    </div>
+                </div>
+
+                <!-- Friction-reducers directly beneath the primary CTA -->
+                <ul class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-300 mb-10">
+                    <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> 5 minutes to enrol</li>
+                    <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> Measurements mailed in once</li>
+                    <li class="flex items-center gap-2"><span class="text-gold-400 font-bold">✓</span> Pause or cancel before any quarterly cycle</li>
+                    <li><a href="#whats-inside" class="text-gold-400 hover:text-gold-300 font-semibold underline underline-offset-4 decoration-gold-500/40">See the 7-piece set →</a></li>
+                </ul>
+
+                <!-- 30-Second Rapid Stats Panel -->
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 border-t border-slate-700/50 pt-8 max-w-xl sm:max-w-2xl">
+                    <div class="bg-navy-950/75 backdrop-blur-md border border-slate-700/60 p-4 rounded-lg">
+                        <div class="text-2xl sm:text-3xl font-serif font-bold text-gold-400">96 Hrs</div>
+                        <div class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-1">Saved Annually</div>
+                    </div>
+                    <div class="bg-navy-950/75 backdrop-blur-md border border-slate-700/60 p-4 rounded-lg">
+                        <div class="text-2xl sm:text-3xl font-serif font-bold text-gold-400">1 Set</div>
+                        <div class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-1">Measurements</div>
+                    </div>
+                    <div class="bg-navy-950/75 backdrop-blur-md border border-slate-700/60 p-4 rounded-lg">
+                        <div class="text-xl sm:text-2xl font-serif font-bold text-gold-400 leading-tight">New Suit</div>
+                        <div class="text-[10px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-1">Every Month</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 30-Second Scannable Executive Matrix -->
+    <section id="the-system" class="py-24 bg-navy-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] block mb-3">THE EXECUTIVE DILEMMA</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-semibold text-white leading-tight">
+                    You make $1,200/hr decisions.<br class="hidden sm:inline"> Why spend 96 hours a year on fittings?
+                </h2>
+                <p class="text-slate-300 mt-5 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                    Staying impeccably dressed on Wall Street takes substantial time.
+                    <span class="monogram monogram--inline" role="img" aria-label="LRB">
+                        <span class="mg-l" aria-hidden="true">L</span>
+                        <span class="mg-r" aria-hidden="true">R</span>
+                        <span class="mg-b" aria-hidden="true">B</span>
+                    </span>
+                    removes the friction while maintaining unmatched executive presence.
+                </p>
+            </div>
+
+            <!-- Comparison Matrix -->
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Traditional -->
+                <div class="bg-slate-900/30 border border-slate-800/80 rounded-lg p-8 sm:p-10 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 bg-red-500/10 border-b border-l border-red-500/20 text-red-400 text-[10px] uppercase tracking-[0.15em] font-bold px-3 py-1.5">
+                        The Status Quo
+                    </div>
+                    <h3 class="text-sm font-bold text-slate-400 uppercase tracking-[0.18em] mb-6">Traditional Luxury Custom</h3>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <span class="text-red-400 text-lg font-bold mt-0.5">✕</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">~8 hours invested per suit</div>
+                                <div class="text-sm text-slate-400 mt-1 leading-relaxed">Fittings, adjustments, travel, fabric selection, scheduling.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 border-t border-slate-800/50 pt-5">
+                            <span class="text-red-400 text-lg font-bold mt-0.5">✕</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">96 hours lost annually</div>
+                                <div class="text-sm text-slate-400 mt-1 leading-relaxed">Equivalent to over two full business weeks spent shopping.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 border-t border-slate-800/50 pt-5">
+                            <span class="text-red-400 text-lg font-bold mt-0.5">✕</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">High friction &amp; decision fatigue</div>
+                                <div class="text-sm text-slate-400 mt-1 leading-relaxed">Constantly managing tailoring schedules, dry-cleaning delays, and an aging rotation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- The monogram system -->
+                <div class="bg-navy-900 border-2 border-gold-500/60 rounded-lg p-8 sm:p-10 relative overflow-hidden shadow-2xl shadow-gold-500/10">
+                    <div class="absolute top-0 right-0 bg-gold-500/20 border-b border-l border-gold-400/50 text-gold-300 text-[10px] uppercase tracking-[0.15em] font-bold px-3 py-1.5 flex items-center">
+                        <span class="monogram monogram--label" role="img" aria-label="LRB">
+                            <span class="mg-l" aria-hidden="true">L</span>
+                            <span class="mg-r" aria-hidden="true">R</span>
+                            <span class="mg-b" aria-hidden="true">B</span>
+                        </span>
+                        System
+                    </div>
+                    <h3 class="text-sm font-bold text-gold-400 uppercase tracking-[0.18em] mb-6 mt-6 sm:mt-0">The Autopilot Rotation</h3>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <span class="text-gold-400 text-xl font-bold">✓</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">5 minutes invested once</div>
+                                <div class="text-sm text-slate-300 mt-1 leading-relaxed">Mail in your baseline measurements one time. Updated if your silhouette changes.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 border-t border-gold-500/20 pt-5">
+                            <span class="text-gold-400 text-xl font-bold">✓</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">96 hours fully reclaimed</div>
+                                <div class="text-sm text-slate-300 mt-1 leading-relaxed">Zero time lost. Perfect executive wardrobe arrives at your office monthly.</div>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-4 border-t border-gold-500/20 pt-5">
+                            <span class="text-gold-400 text-xl font-bold">✓</span>
+                            <div>
+                                <div class="text-white font-semibold text-base">A fresh 7-piece suit every 30 days</div>
+                                <div class="text-sm text-slate-300 mt-1 leading-relaxed">Master-designed, seasonally curated, delivered on the 1st. Unbox and lead.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="#checkout" class="mt-8 inline-flex items-center gap-2 text-gold-400 hover:text-gold-300 font-bold text-sm uppercase tracking-wider">
+                        Start the rotation <span aria-hidden="true">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The 7-Piece Concept Section -->
+    <section id="whats-inside" class="py-24 bg-slate-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] block mb-3">THE MONTHLY DELIVERY</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-semibold text-white">
+                    An open canvas of master-tailored design.
+                </h2>
+                <p class="text-slate-300 mt-4 text-base sm:text-lg max-w-2xl mx-auto font-light leading-relaxed">
+                    Every month, our designers pull from an open, elite sartorial palette to deliver a cohesive, ready-to-wear 7-piece executive ensemble. No decisions required.
+                </p>
+            </div>
+
+            <!-- 7-Piece Feature Grid -->
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
+                <div class="bg-navy-900/60 border border-slate-800/80 hover:border-gold-500/40 transition-colors duration-200 p-7 rounded-lg">
+                    <div class="text-gold-400 font-serif text-3xl font-bold mb-3">01</div>
+                    <h4 class="text-white font-semibold text-lg mb-2">Master Curation</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Each month features a completely fresh, seasonal design chosen by our sartorial board.</p>
+                </div>
+                <div class="bg-navy-900/60 border border-slate-800/80 hover:border-gold-500/40 transition-colors duration-200 p-7 rounded-lg">
+                    <div class="text-gold-400 font-serif text-3xl font-bold mb-3">02</div>
+                    <h4 class="text-white font-semibold text-lg mb-2">The Complete 7 Pieces</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">A fully coordinated kit: Jacket, trousers, shirt, tie, pocket square, and essential executive accents.</p>
+                </div>
+                <div class="bg-navy-900/60 border border-slate-800/80 hover:border-gold-500/40 transition-colors duration-200 p-7 rounded-lg">
+                    <div class="text-gold-400 font-serif text-3xl font-bold mb-3">03</div>
+                    <h4 class="text-white font-semibold text-lg mb-2">Bespoke Fit Promise</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Constructed to your baseline measurements. Fits flawlessly out of the box every single month.</p>
+                </div>
+                <div class="bg-navy-900/60 border border-slate-800/80 hover:border-gold-500/40 transition-colors duration-200 p-7 rounded-lg">
+                    <div class="text-gold-400 font-serif text-3xl font-bold mb-3">04</div>
+                    <h4 class="text-white font-semibold text-lg mb-2">Office Delivery on the 1st</h4>
+                    <p class="text-sm text-slate-400 leading-relaxed">Delivered directly to your corner office or residence in our signature garment vault.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works — removes the "what actually happens after I pay?" objection -->
+    <section id="how-it-works" class="py-24 bg-navy-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mx-auto text-center mb-16">
+                <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] block mb-3">FROM RESERVATION TO ROTATION</span>
+                <h2 class="text-3xl sm:text-5xl font-serif font-semibold text-white leading-tight">
+                    Three steps. Then it runs without you.
+                </h2>
+            </div>
+
+            <ol class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                <li class="relative bg-slate-900/40 border border-slate-800 rounded-lg p-8">
+                    <span class="absolute -top-4 left-8 bg-gold-500 text-navy-950 font-extrabold text-xs tracking-widest uppercase px-3 py-1.5 rounded">Step 01</span>
+                    <h3 class="text-white font-semibold text-lg mt-3 mb-2">Reserve your allocation</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">Claim one of the 500 quarterly slots. Two minutes, and your place in the rotation is held.</p>
+                </li>
+                <li class="relative bg-slate-900/40 border border-slate-800 rounded-lg p-8">
+                    <span class="absolute -top-4 left-8 bg-gold-500 text-navy-950 font-extrabold text-xs tracking-widest uppercase px-3 py-1.5 rounded">Step 02</span>
+                    <h3 class="text-white font-semibold text-lg mt-3 mb-2">Mail in your measurements</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">One set of baseline measurements, submitted once. Five minutes — the last fitting admin you will ever do.</p>
+                </li>
+                <li class="relative bg-slate-900/40 border border-gold-500/50 rounded-lg p-8 shadow-xl shadow-gold-500/10">
+                    <span class="absolute -top-4 left-8 bg-gold-500 text-navy-950 font-extrabold text-xs tracking-widest uppercase px-3 py-1.5 rounded">Step 03</span>
+                    <h3 class="text-white font-semibold text-lg mt-3 mb-2">Unbox on the 1st. Every month.</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">A new master-tailored 7-piece set arrives at your office. Nothing to choose, schedule, or chase.</p>
+                </li>
+            </ol>
+
+            <div class="text-center mt-12">
+                <a href="#checkout" class="inline-block bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-10 py-5 rounded text-sm tracking-wider uppercase transition-all duration-200 shadow-xl shadow-gold-500/25 active:scale-95">
+                    Start at Step 01 — $1,000/mo
+                </a>
+                <p class="text-xs text-slate-400 mt-4">Billed quarterly ($3,000). Pause, adjust, or cancel before your next cycle.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The ROI Section -->
+    <section id="roi" class="py-24 bg-navy-950 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-5xl mx-auto bg-slate-900/40 border border-slate-800 rounded-xl p-6 sm:p-10 lg:p-12">
+                <div class="grid lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7">
+                        <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] block mb-3">THE EXECUTIVE CALCULUS</span>
+                        <h2 class="text-3xl sm:text-4xl font-serif font-semibold text-white leading-tight mb-6">
+                            $1,000 / month. <br>
+                            Priced for scale. Engineered for ROI.
+                        </h2>
+                        <p class="text-slate-300 leading-relaxed mb-8 font-light text-base">
+                            At your level, time is leverage. For $1,000/month (billed quarterly) — roughly $33 a day — you acquire a permanent baseline of flawless boardroom attire while reclaiming 96 hours of personal bandwidth.
+                        </p>
+                        <div class="space-y-4">
+                            <div class="flex items-center gap-3.5 text-sm text-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                1 Full 7-Piece Suit Every Month
+                            </div>
+                            <div class="flex items-center gap-3.5 text-sm text-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                Mail-in measurements once (update anytime for the following months)
+                            </div>
+                            <div class="flex items-center gap-3.5 text-sm text-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                Hand-selected curation — zero decision fatigue
+                            </div>
+                            <div class="flex items-center gap-3.5 text-sm text-slate-200">
+                                <span class="w-2 h-2 rounded-full bg-gold-400"></span>
+                                Delivered on the 1st of every month directly to your office
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 bg-navy-950 border border-gold-500/30 rounded-lg p-6 sm:p-8 flex flex-col justify-between shadow-2xl shadow-gold-500/10">
+                        <div>
+                            <div class="text-xs text-gold-400 uppercase tracking-[0.18em] font-bold">Quarterly Membership</div>
+                            <div class="flex items-baseline gap-2 mt-3">
+                                <span class="text-4xl sm:text-5xl font-serif font-bold text-white">$1,000</span>
+                                <span class="text-slate-400 text-sm">/ month</span>
+                            </div>
+                            <div class="text-xs text-gold-400 mt-1.5 font-semibold tracking-wide">Billed quarterly ($3,000) · about $33/day</div>
+                            <div class="border-t border-slate-800 my-6"></div>
+                            <ul class="space-y-3.5 text-xs text-slate-300">
+                                <li class="flex justify-between gap-4"><span>Frequency</span> <span class="text-white font-semibold text-right">1 Suit / Month</span></li>
+                                <li class="flex justify-between gap-4"><span>Annual Suits</span> <span class="text-white font-semibold text-right">12 bespoke 7-piece sets</span></li>
+                                <li class="flex justify-between gap-4"><span>Hours saved</span> <span class="text-gold-400 font-semibold text-right">96 hours / year</span></li>
+                                <li class="flex justify-between gap-4"><span>Updates</span> <span class="text-white font-semibold text-right">Anytime (applies following month)</span></li>
+                                <li class="flex justify-between gap-4"><span>Commitment</span> <span class="text-white font-semibold text-right">Cancel before next cycle</span></li>
+                            </ul>
+                        </div>
+                        <a href="#checkout" class="mt-8 bg-gold-500 hover:bg-gold-400 text-navy-950 font-bold w-full py-4 rounded text-sm tracking-wider uppercase text-center transition-all duration-200 block shadow-lg shadow-gold-500/25 active:scale-95">
+                            Reserve Your Allocation
+                        </a>
+                        <p class="text-[11px] text-slate-400 text-center mt-3">Takes about 2 minutes · 500 slots per quarter</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rapid FAQ Section -->
+    <section id="faq" class="py-24 bg-slate-950 border-t border-slate-900">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-serif font-semibold text-center text-white mb-14">Frequently Asked Questions</h2>
+            <div class="space-y-6">
+                <div class="bg-navy-900/40 border border-slate-800/80 p-7 rounded-lg">
+                    <h4 class="text-white font-semibold text-base mb-2">What if my weight or measurements change?</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Simply log into your portal and submit updated measurements at any time. The updates will seamlessly reflect in your following months' shipments.
+                    </p>
+                </div>
+                <div class="bg-navy-900/40 border border-slate-800/80 p-7 rounded-lg">
+                    <h4 class="text-white font-semibold text-base mb-2">Do I choose the suit?</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        <span class="monogram monogram--inline" role="img" aria-label="LRB">
+                            <span class="mg-l" aria-hidden="true">L</span>
+                            <span class="mg-r" aria-hidden="true">R</span>
+                            <span class="mg-b" aria-hidden="true">B</span>
+                        </span>
+                        is designed for complete elimination of decision fatigue. One master-designed suit is curated specifically for you every single month by our elite sartorial board.
+                    </p>
+                </div>
+                <div class="bg-navy-900/40 border border-slate-800/80 p-7 rounded-lg">
+                    <h4 class="text-white font-semibold text-base mb-2">When does my first suit arrive?</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Reserve your slot and mail in your measurements, and your first tailored 7-piece set is delivered to your office on the 1st of next month — then on the 1st of every month after that.
+                    </p>
+                </div>
+                <div class="bg-navy-900/40 border border-slate-800/80 p-7 rounded-lg">
+                    <h4 class="text-white font-semibold text-base mb-2">What exactly arrives each month?</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        A complete, coordinated 7-piece ensemble: jacket, trousers, shirt, tie, pocket square, and essential executive accents — built to your baseline measurements and ready to wear out of the box.
+                    </p>
+                </div>
+                <div class="bg-navy-900/40 border border-slate-800/80 p-7 rounded-lg">
+                    <h4 class="text-white font-semibold text-base mb-2">What is the billing cycle and cancellation policy?</h4>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Billing is quarterly ($3,000 every 3 months). You can pause, adjust, or cancel your subscription at any time before your next quarterly billing cycle.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-12">
+                <a href="#checkout" class="inline-block text-gold-400 hover:text-gold-300 font-bold text-sm uppercase tracking-wider underline underline-offset-8 decoration-gold-500/40">
+                    Ready? Secure your slot →
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA / Checkout -->
+    <section id="checkout" class="bg-navy-950 border-t border-slate-900 py-20 text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <span class="text-gold-400 text-xs font-bold uppercase tracking-[0.2em] block mb-4">LIMITED ENROLLMENT</span>
+            <h2 class="text-3xl sm:text-5xl font-serif font-semibold text-white mb-6 leading-tight">
+                Stop managing your wardrobe.<br> Manage your company.
+            </h2>
+            <p class="text-slate-300 max-w-lg mx-auto mb-10 text-sm sm:text-base leading-relaxed">
+                Secure your slot in the private executive rotation today. Get your first tailored 7-piece suit delivered on the 1st of next month.
+            </p>
+
+            <!-- Offer summary directly above the button: what you get, what it costs, what you risk -->
+            <div class="grid sm:grid-cols-3 gap-4 max-w-3xl mx-auto mb-10 text-left">
+                <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-5">
+                    <div class="text-gold-400 font-serif text-2xl font-bold">12 / yr</div>
+                    <div class="text-xs text-slate-300 mt-1 leading-relaxed">Master-tailored 7-piece sets, one on the 1st of every month.</div>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-5">
+                    <div class="text-gold-400 font-serif text-2xl font-bold">~$33 / day</div>
+                    <div class="text-xs text-slate-300 mt-1 leading-relaxed">$1,000 per month, billed quarterly at $3,000.</div>
+                </div>
+                <div class="bg-slate-900/40 border border-slate-800 rounded-lg p-5">
+                    <div class="text-gold-400 font-serif text-2xl font-bold">No lock-in</div>
+                    <div class="text-xs text-slate-300 mt-1 leading-relaxed">Pause, adjust, or cancel before your next quarterly cycle.</div>
+                </div>
+            </div>
+
+            <div class="inline-block">
+                <!-- TODO: point this at the real enrolment/checkout destination -->
+                <button type="button" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-12 py-5 rounded text-base tracking-wider uppercase transition-all duration-200 shadow-2xl shadow-gold-500/30 active:scale-95">
+                    Claim Your Slot — $1,000/mo
+                </button>
+                <div class="text-xs text-slate-400 mt-4">
+                    Billed Quarterly ($3,000) • Cancel anytime before next billing • 500 slots this quarter
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 border-t border-slate-900/80">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+            <div class="flex items-center gap-4">
+                <span class="monogram monogram--sm opacity-90" role="img" aria-label="LRB">
+                    <span class="mg-l" aria-hidden="true">L</span>
+                    <span class="mg-r" aria-hidden="true">R</span>
+                    <span class="mg-b" aria-hidden="true">B</span>
+                </span>
+                <span class="border-l border-slate-800 pl-4 py-1 tracking-[0.18em] uppercase text-gold-400 font-semibold text-[10px]">Private Label</span>
+            </div>
+            <div class="flex items-center gap-1.5 text-center sm:text-right">
+                <span>&copy; <span id="current-year">2026</span></span>
+                <span class="monogram monogram--label opacity-90" role="img" aria-label="LRB">
+                    <span class="mg-l" aria-hidden="true">L</span>
+                    <span class="mg-r" aria-hidden="true">R</span>
+                    <span class="mg-b" aria-hidden="true">B</span>
+                </span>
+                <span>All rights reserved. Terms of Service • Privacy Policy</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile conversion bar — appears alongside the collapsed banner -->
+    <div id="mobile-cta-bar" class="mobile-cta sm:hidden fixed bottom-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-lg border-t border-gold-500/25 px-4 py-3 flex items-center justify-between gap-3">
+        <div class="leading-tight">
+            <div class="text-white font-bold text-sm">$1,000<span class="text-slate-400 font-normal">/mo</span></div>
+            <div class="text-[10px] text-slate-400 uppercase tracking-wider">Billed quarterly</div>
+        </div>
+        <a href="#checkout" class="bg-gold-500 hover:bg-gold-400 text-navy-950 font-extrabold px-5 py-3 rounded text-xs tracking-wider uppercase active:scale-95 transition">
+            Secure Your Slot
+        </a>
+    </div>
+
+    <!-- Interactive Scroll Behavior: hero collapses into the sticky subhead banner -->
+    <script>
+        (function () {
+            var banner   = document.getElementById('sticky-subhead-banner');
+            var mobile   = document.getElementById('mobile-cta-bar');
+            var anchor   = document.getElementById('hero-main-subhead');
+            var nav      = document.getElementById('main-nav');
+            var yearEl   = document.getElementById('current-year');
+            var subhead  = document.getElementById('banner-subhead');
+            var aside    = document.getElementById('banner-aside');
+
+            /* Tear anchors: the OUTER corner of each eye, not the pupil — a tear
+               runs down the outside of the face.
+               The photo is laid in at 400% width, centred, so a point at
+               fraction fx of the source sits at (4 * fx - 1.5) * viewport width.
+               Source x = 657 and 702 of 1344 — just inside the outer corner of
+               his right and left eye. Both sit ~21% in from the corner; the far
+               eye is foreshortened (19px aperture vs 29px), hence the different
+               inset in absolute pixels. */
+            var TEAR_ANCHORS = [0.4554, 0.5893];
+
+            /* Slide the subhead sideways until its full stop sits under a pupil,
+               so the period reads as a tear. Picks whichever pupil is nearer and
+               stays inside the gutter and clear of the price block. */
+            function alignTear() {
+                if (!subhead) { return; }
+                subhead.style.transform = '';
+
+                var node = null, i;
+                for (i = 0; i < subhead.childNodes.length; i++) {
+                    var n = subhead.childNodes[i];
+                    if (n.nodeType === 3 && n.textContent.indexOf('.') !== -1) { node = n; break; }
+                }
+                if (!node) { return; }
+
+                var idx = node.textContent.lastIndexOf('.');
+                var range = document.createRange();
+                range.setStart(node, idx);
+                range.setEnd(node, idx + 1);
+                var dot = range.getBoundingClientRect();
+                if (!dot.width && !dot.height) { return; }
+
+                var dotMid = (dot.left + dot.right) / 2;
+                var rect = subhead.getBoundingClientRect();
+
+                // How far it may travel before leaving the gutter or hitting the price block
+                var minShift = -(rect.left - 8);
+                var maxShift = Infinity;
+                if (aside && aside.offsetParent !== null) {
+                    maxShift = aside.getBoundingClientRect().left - 20 - rect.right;
+                }
+                if (maxShift < minShift) { maxShift = minShift; }
+
+                var best = null;
+                for (i = 0; i < TEAR_ANCHORS.length; i++) {
+                    var want = TEAR_ANCHORS[i] * window.innerWidth - dotMid;
+                    var shift = Math.max(minShift, Math.min(maxShift, want));
+                    var cand = { shift: shift, miss: Math.abs(want - shift), travel: Math.abs(want) };
+                    if (!best || cand.miss < best.miss ||
+                        (cand.miss === best.miss && cand.travel < best.travel)) { best = cand; }
+                }
+                subhead.style.transform = 'translateX(' + best.shift.toFixed(1) + 'px)';
+            }
+
+            // Dynamic copyright year
+            if (yearEl) { yearEl.textContent = new Date().getFullYear(); }
+
+            if (!banner || !anchor) { return; }
+
+            var open = false;
+            var ticking = false;
+
+            function setOpen(next) {
+                if (next === open) { return; }
+                open = next;
+                banner.classList.toggle('is-open', next);
+                banner.setAttribute('aria-hidden', next ? 'false' : 'true');
+                if (mobile) { mobile.classList.toggle('is-open', next); }
+            }
+
+            function update() {
+                ticking = false;
+                var navH = nav ? nav.offsetHeight : 80;
+                var top = anchor.getBoundingClientRect().top;
+                // Hysteresis keeps the collapse from flickering on the threshold
+                if (!open && top < navH) { setOpen(true); }
+                else if (open && top > navH + 12) { setOpen(false); }
+            }
+
+            function onScroll() {
+                if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+            }
+
+            function onResize() { alignTear(); onScroll(); }
+
+            window.addEventListener('scroll', onScroll, { passive: true });
+            window.addEventListener('resize', onResize, { passive: true });
+
+            alignTear();
+            // Playfair loads async and changes the text width, so measure again after it lands
+            if (document.fonts && document.fonts.ready) { document.fonts.ready.then(alignTear); }
+            window.addEventListener('load', alignTear);
+            update();
+        })();
+    </script>
+</body>
+</html>
