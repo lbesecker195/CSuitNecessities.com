@@ -1,0 +1,23 @@
+#!/bin/sh
+# Keep the analytics tags -- SeriouslySimpleAnalytics and Google Tag Manager --
+# on every static passthrough page.
+#
+# static/ bypasses layouts/partials/head.html, so a landing page dropped in
+# there ships untracked by analytics unless something puts the tags back. That
+# "something" is this hook: add a page, commit, and it is tagged.
+#
+# It only re-stages files you had already staged. A page you left unstaged is
+# still fixed in the working tree, but the hook will not drag it into your
+# commit -- your staging choices are yours.
+#
+# Enable in a fresh clone with:  git config core.hooksPath .githooks
+
+set -e
+staged=$(git diff --cached --name-only --diff-filter=ACM \
+         | grep -E '^static/[^/]+/index\.html$' || true)
+
+python3 tools/inject-analytics.py >/dev/null
+
+for f in $staged; do
+    [ -f "$f" ] && git add -- "$f"
+done

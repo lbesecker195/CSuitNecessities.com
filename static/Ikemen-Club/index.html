@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Tag Manager -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMPFNQV3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+  <!-- Conversion tracking (idsync). This code must be present on the page only once. -->
+  <script type="text/javascript" src="https://fl-cdn2.contentabc.com/delivery/idsync/idsync.min.js" defer></script>
+  <script>
+    // The code must always be executed inside "DOMContentLoaded".
+    document.addEventListener("DOMContentLoaded", function (event) {
+      // Instantiation code that must be present on every page load.
+      if (window.idsync && typeof window.idsync.config === 'function') {
+        try {
+          window.idsync.config(38420)
+            .fp_get()
+            .sync();
+        } catch {
+        }
+      }
+    });
+  </script>
+  <!-- SeriouslySimpleAnalytics: pageviews, dwell, scroll depth, clicks. Account acct_sxpmnrkfjk (project "ikemen.club"). -->
+  <script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_sxpmnrkfjk" defer></script>
+  <title>IKEMEN CLUB (イケメン・クラブ) — A New 3-Piece Suit to Keep, Every Month</title>
+    <link rel="canonical" href="https://ikemen.club/">
+    <meta property="og:url" content="https://ikemen.club/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Noto+Sans+JP:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* Core Manga Paper & Ink Visual Identity */
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F5;
+      color: #0F172A;
+    }
+    .font-anime {
+      font-family: 'Bangers', cursive;
+      letter-spacing: 0.04em;
+    }
+    .font-hud {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .font-jp {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+
+    /* Manga Halftone Dot Textures (Zero blur, pure crisp ink dots) */
+    .bg-halftone {
+      background-image: radial-gradient(#0F172A 1.15px, transparent 1.15px);
+      background-size: 12px 12px;
+    }
+    .bg-halftone-subtle {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.13) 1px, transparent 1px);
+      background-size: 10px 10px;
+    }
+    .bg-halftone-rose {
+      background-image: radial-gradient(rgba(225, 29, 72, 0.2) 1.25px, transparent 1.25px);
+      background-size: 10px 10px;
+    }
+
+    /* Hard-Edge Manga Borders & Solid Offset Shadows */
+    .manga-panel {
+      border: 3px solid #0F172A;
+      position: relative;
+    }
+    .manga-offset {
+      box-shadow: 6px 6px 0px #0F172A;
+    }
+    .manga-offset-sm {
+      box-shadow: 4px 4px 0px #0F172A;
+    }
+    .manga-offset-rose {
+      box-shadow: 7px 7px 0px #E11D48;
+    }
+    .manga-offset-gold {
+      box-shadow: 6px 6px 0px #F59E0B;
+    }
+    .manga-btn {
+      transition: transform 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.12s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.15s ease;
+    }
+    .manga-btn:hover {
+      transform: translate(-2px, -2px);
+    }
+    .manga-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0px #0F172A;
+    }
+
+    /* Manga SFX Floating & Menacing Rumble Animations */
+    @keyframes floatMenacing {
+      0%, 100% { transform: translateY(0px) rotate(-4deg); }
+      50% { transform: translateY(-6px) rotate(-1deg); }
+    }
+    @keyframes floatDoki {
+      0%, 100% { transform: translateY(0px) rotate(4deg) scale(1); }
+      50% { transform: translateY(-5px) rotate(7deg) scale(1.05); }
+    }
+    @keyframes cameraFlash {
+      0% { opacity: 0.98; }
+      100% { opacity: 0; }
+    }
+    @keyframes freezeImpact {
+      0% { transform: scale(1.06); filter: contrast(1.35) saturate(1.25); }
+      40% { transform: scale(1.02); filter: contrast(1.15) saturate(1.1); }
+      100% { transform: scale(1); filter: contrast(1) saturate(1); }
+    }
+    @keyframes scanlineMove {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(500%); }
+    }
+
+    .animate-menacing {
+      animation: floatMenacing 2.8s ease-in-out infinite;
+    }
+    .animate-doki {
+      animation: floatDoki 2.4s ease-in-out infinite;
+    }
+    .flash-active {
+      animation: cameraFlash 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .freeze-impact {
+      animation: freezeImpact 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .hud-scanline {
+      animation: scanlineMove 4.5s linear infinite;
+    }
+    .stat-bar-fill {
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
+    }
+
+    /* Hero layout.
+       Below 1280px: one white manga card (headline → photo → copy → CTA), dossier panel underneath.
+       1280px+: headline runs full width, then the copy card (left) and a large landscape photo panel
+       (right), with the dossier strip spanning below. .hero-backdrop paints the white card behind the
+       grid items, so the photo lives in one place in the markup on every screen size. */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-backdrop { grid-area: 1 / 1 / 4 / 2; }
+    .hero-head     { grid-area: 1 / 1 / 2 / 2; }
+    .hero-visual   { grid-area: 2 / 1 / 3 / 2; }
+    .hero-copy     { grid-area: 3 / 1 / 4 / 2; }
+    .hero-dossier  { grid-area: 4 / 1 / 5 / 2; }
+    .hero-img      { object-position: 50% 50%; }
+
+    /* Hero replay: the whole photo panel is a click target and the button pulses until first use. */
+    .hero-frame { cursor: pointer; }
+    .replay-btn { box-shadow: 3px 3px 0px #E11D48; }
+    @keyframes replayPulse {
+      0%   { box-shadow: 3px 3px 0px #E11D48, 0 0 0 0 rgba(252, 211, 77, 0.8); }
+      70%  { box-shadow: 3px 3px 0px #E11D48, 0 0 0 12px rgba(252, 211, 77, 0); }
+      100% { box-shadow: 3px 3px 0px #E11D48, 0 0 0 0 rgba(252, 211, 77, 0); }
+    }
+    .replay-btn.replay-attn { animation: replayPulse 1.6s ease-out infinite; }
+    .hero-img { transition: filter 0.25s ease; }
+    @media (hover: hover) {
+      .hero-frame:hover .hero-img { filter: brightness(1.07) saturate(1.1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .replay-btn.replay-attn { animation: none; }
+    }
+
+    /* FAQ accordions: collapsed by default, native <details> so they work with keyboard + no JS */
+    .faq-item > summary { list-style: none; }
+    .faq-item > summary::-webkit-details-marker { display: none; }
+    .faq-icon { transition: transform 0.2s ease, background-color 0.2s ease; }
+    .faq-item[open] .faq-icon { transform: rotate(45deg); background-color: #E11D48; color: #FFFFFF; }
+
+    @media (min-width: 1280px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 2.5rem;
+      }
+      .hero-head     { grid-area: 1 / 1 / 2 / 3; }
+      .hero-backdrop { grid-area: 2 / 1 / 3 / 2; }
+      .hero-copy     { grid-area: 2 / 1 / 3 / 2; }
+      .hero-visual   { grid-area: 2 / 2 / 3 / 3; }
+      .hero-dossier  { grid-area: 3 / 1 / 4 / 3; }
+      .hero-frame    { box-shadow: 7px 7px 0px #E11D48; }
+      /* Bias the crop right so the suited guy and all three reacting girls stay in frame */
+      .hero-img      { object-position: 58% 50%; }
+    }
+  </style>
+</head>
+<body class="bg-[#FAF8F5] text-slate-900 antialiased selection:bg-rose-600 selection:text-white overflow-x-hidden">
+
+  <!-- Top System Ticker Bar -->
+  <div class="bg-slate-900 text-[#FAF8F5] border-b-2 border-slate-900 py-2 px-4 text-center font-hud text-xs sm:text-sm font-bold tracking-wider uppercase">
+    <span class="text-rose-500 mr-2">[SYSTEM ALERT // 警報]</span>
+    A NEW 3-PIECE SUIT EVERY MONTH, YOURS TO KEEP &bull; $250/MO (+ $35 SHIPPING) &bull; SIZES S–XXXL &bull;
+    <span class="font-jp text-amber-400">イケメン・クラブ</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="sticky top-0 z-50 bg-[#FAF8F5]/95 backdrop-blur border-b-[3px] border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 bg-slate-900 text-amber-300 flex items-center justify-center font-jp font-black text-lg border-2 border-slate-900 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+          王
+        </div>
+        <div class="leading-none">
+          <!-- w-max sizes this to "IKEMEN CLUB", and the tagline's letters spread evenly across that width -->
+          <span class="block w-max">
+            <span class="sr-only">Powerful is Powerful. </span>
+            <span aria-hidden="true" class="flex justify-between font-hud font-semibold text-[9px] sm:text-[10px] text-slate-500 mb-0.5"><span>P</span><span>o</span><span>w</span><span>e</span><span>r</span><span>f</span><span>u</span><span>l</span><span>&nbsp;</span><span>i</span><span>s</span><span>&nbsp;</span><span>P</span><span>o</span><span>w</span><span>e</span><span>r</span><span>f</span><span>u</span><span>l</span></span>
+            <span class="font-hud font-bold tracking-widest text-lg sm:text-xl uppercase text-slate-900 block">IKEMEN CLUB</span>
+          </span>
+          <span class="font-jp text-[10px] font-black tracking-widest text-rose-600 block">イケメン・クラブ // HAREM KING ROUTE</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 font-hud text-xs font-bold uppercase tracking-wider text-slate-800">
+        <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="hover:text-rose-600 transition-colors">[01. Aura Stats]</a>
+        <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="hover:text-rose-600 transition-colors">[02. Reality Check]</a>
+        <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="hover:text-rose-600 transition-colors">[03. Loadout Flow]</a>
+        <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="hover:text-rose-600 transition-colors">[04. Suit + Bonus Gear]</a>
+        <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="hover:text-rose-600 transition-colors">[05. Intel / FAQ]</a>
+      </nav>
+
+      <a href="https://shop.ikemen.club/products/ikemen-club-sub" lang="ja" class="manga-btn shrink-0 bg-rose-600 hover:bg-rose-500 text-white font-jp font-black text-xs sm:text-sm leading-tight text-center tracking-wider px-4 py-1.5 border-2 border-slate-900 manga-offset-sm">
+        箱を略奪！<br>リピートでイク
+      </a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION: Full-Impact Manga Spread & Interactive Freeze-Frame Engine -->
+  <section class="relative pt-8 pb-16 lg:pt-12 lg:pb-24 border-b-4 border-slate-900 bg-halftone-subtle overflow-hidden">
+    <!-- Decorative Manga Speed Lines SVG -->
+    <svg class="hidden lg:block absolute top-0 right-0 w-[520px] h-[520px] text-slate-900/[0.07] pointer-events-none" viewBox="0 0 200 200" fill="none">
+      <line x1="200" y1="0" x2="10" y2="190" stroke="currentColor" stroke-width="2"/>
+      <line x1="200" y1="15" x2="35" y2="200" stroke="currentColor" stroke-width="3"/>
+      <line x1="185" y1="0" x2="0" y2="145" stroke="currentColor" stroke-width="1.5"/>
+      <line x1="200" y1="45" x2="75" y2="200" stroke="currentColor" stroke-width="2.5"/>
+      <line x1="155" y1="0" x2="0" y2="95" stroke="currentColor" stroke-width="2"/>
+      <line x1="200" y1="85" x2="115" y2="200" stroke="currentColor" stroke-width="3"/>
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Top Episode / Chapter Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+        <div class="inline-flex items-center gap-2.5 bg-slate-900 text-white px-3.5 py-1.5 border-2 border-slate-900 font-hud text-xs font-bold uppercase tracking-widest">
+          <span class="w-2.5 h-2.5 bg-rose-500 inline-block animate-pulse"></span>
+          EPISODE 01: PROTAGONIST AWAKENING // NEW MEMBER ALLOCATION OPEN
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="font-jp font-black text-xs sm:text-sm bg-amber-300 text-slate-900 px-3 py-1 border-2 border-slate-900">
+            称号: ハーレム王 (HAREM KING)
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Hero Manga Grid (placement lives in the .hero-* rules in <style>) -->
+      <div class="hero-grid">
+
+        <!-- White manga card behind the headline + copy (and behind the photo below 1280px) -->
+        <div aria-hidden="true" class="hero-backdrop bg-white manga-panel manga-offset"></div>
+
+        <!-- Headline -->
+        <div class="hero-head relative px-6 pt-6 sm:px-8 sm:pt-8 xl:px-0 xl:pt-0 xl:pb-8">
+          <!-- SFX Header Row -->
+          <div class="flex flex-wrap items-center justify-between xl:justify-start gap-2 xl:gap-3 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="font-jp font-black text-2xl sm:text-3xl text-rose-600 tracking-tighter select-none">ドン!!</span>
+              <span class="text-[11px] font-hud font-bold bg-rose-50 text-rose-700 border border-rose-600 px-2 py-0.5 uppercase tracking-wider">AURA SPIKE +10,000</span>
+            </div>
+            <span class="font-hud text-xs font-bold bg-slate-900 text-amber-300 px-2.5 py-1 uppercase">3-PIECE SUIT + BONUS GEAR</span>
+          </div>
+
+          <h1 class="font-anime text-5xl sm:text-6xl xl:text-7xl text-slate-900 leading-[0.96] tracking-wide uppercase">
+            Look Like the Guy They <span class="text-rose-600 underline decoration-slate-900 decoration-4 underline-offset-4">Freeze-Frame</span> For.
+          </h1>
+
+          <p class="mt-4 inline-block bg-amber-300 border-2 border-slate-900 px-3 py-1.5 font-hud text-sm sm:text-base font-bold uppercase leading-snug text-slate-900">
+            A brand-new suit every month for $250/mo. Every one is yours to keep.
+          </p>
+        </div>
+
+        <!-- Hero Freeze-Frame Photo: inside the card on small screens, the big right-hand panel at 1280px+ -->
+        <div class="hero-visual relative flex mt-5 px-6 sm:px-8 xl:mt-0 xl:px-0">
+          <div class="hero-frame relative flex-1 flex flex-col bg-slate-900 border-[3px] border-slate-900 manga-offset-sm overflow-hidden">
+            <!-- Compact Camera Shutter Strip -->
+            <div class="flex items-center justify-between gap-2 px-3 py-2 bg-slate-900 text-white border-b-2 border-slate-900 font-hud text-[11px] font-bold uppercase tracking-wider">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+                <span id="hud-freeze-status" class="text-amber-300">[FREEZE-FRAME LOCKED]</span>
+              </div>
+              <!-- Clicks anywhere in .hero-frame (photo, overlays, this strip) replay the snap; the button is the keyboard/visible affordance -->
+              <button id="replay-freeze-btn" type="button" class="replay-btn replay-attn manga-btn shrink-0 bg-amber-300 hover:bg-amber-200 text-slate-900 font-hud text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 border-2 border-white cursor-pointer">
+                <span aria-hidden="true">&#9889;</span> <span class="sm:hidden">REPLAY</span><span class="hidden sm:inline">REPLAY THE MOMENT</span>
+              </button>
+            </div>
+
+            <div id="hero-stage" class="relative w-full aspect-[16/10] xl:aspect-auto xl:flex-1 xl:min-h-[400px] overflow-hidden bg-slate-800 select-none">
+              <!-- Camera Shutter White Flash Layer -->
+              <div id="camera-flash-overlay" class="pointer-events-none absolute inset-0 bg-white opacity-0 z-30"></div>
+
+              <!-- Viewfinder Corner Brackets -->
+              <div class="pointer-events-none absolute top-2.5 left-2.5 w-5 h-5 border-t-[3px] border-l-[3px] border-amber-300 z-20"></div>
+              <div class="pointer-events-none absolute top-2.5 right-2.5 w-5 h-5 border-t-[3px] border-r-[3px] border-amber-300 z-20"></div>
+              <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5 border-b-[3px] border-l-[3px] border-amber-300 z-20"></div>
+              <div class="pointer-events-none absolute bottom-2.5 right-2.5 w-5 h-5 border-b-[3px] border-r-[3px] border-amber-300 z-20"></div>
+
+              <!-- Floating Katakana SFX Badges -->
+              <div class="pointer-events-none absolute top-3 left-3 xl:top-5 xl:left-5 z-20 animate-menacing">
+                <span class="font-jp font-black text-xl sm:text-2xl xl:text-4xl text-amber-300 drop-shadow-[2px_2px_0px_#0F172A] tracking-tighter block">
+                  ゴゴゴゴ
+                </span>
+              </div>
+              <div class="pointer-events-none absolute top-3 right-3 xl:top-5 xl:right-5 z-20 bg-white border-2 border-slate-900 px-2 py-0.5 animate-doki">
+                <span class="font-jp font-black text-sm sm:text-base xl:text-xl text-rose-600 block leading-none whitespace-nowrap">IkemenClub.com</span>
+              </div>
+
+              <!-- Yellow Background Overlay Wording on Image -->
+              <div class="pointer-events-none absolute bottom-3 left-3 right-3 xl:bottom-5 xl:left-5 xl:right-auto xl:max-w-md z-20 bg-amber-300 border-2 border-slate-900 px-3 py-2 manga-offset-sm">
+                <p class="font-hud text-xs sm:text-sm font-extrabold text-slate-900 uppercase leading-snug">
+                  Stop Dressing Like The Background Extra. Dress Like the <span class="bg-slate-900 text-amber-300 px-1.5 whitespace-nowrap">Harem King</span>.
+                </p>
+              </div>
+
+              <!-- Hero Image -->
+              <img
+                id="hero-auramaxx-img"
+                src="https://ikemen.club/Hero_Image.jpeg"
+                alt="Asian Ikemen in a sharp charcoal three-piece suit turning heads in Tokyo"
+                class="hero-img absolute inset-0 w-full h-full object-cover block"
+                fetchpriority="high"
+                onerror="handleHeroImageFallback(this)"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Copy + CTA -->
+        <div class="hero-copy relative flex flex-col justify-between px-6 pb-6 pt-5 sm:px-8 sm:pb-8 xl:pt-8">
+          <div>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed font-medium">
+              You know the exact second the frame locks: the sharp-dressed <strong class="text-slate-900 font-extrabold">Ikemen</strong> cuts through the crowd in a razor-clean three-piece suit, and every head in the room snaps around on instinct. No begging for attention. No loud logos. Just raw, undeniable presence.
+            </p>
+
+            <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+              Meanwhile, 99% of guys are walking around in faded hoodies, ill-fitting tees, and sneakers—broadcasting <em class="text-slate-900">side-character energy</em> before they even open their mouth. Fix that for good: a brand-new <strong class="text-slate-900">three-piece suit</strong> lands at your door <strong class="text-slate-900">every month</strong>, and you <strong class="text-slate-900">keep every single one</strong>.
+            </p>
+          </div>
+
+          <div class="mt-7 pt-5 border-t-2 border-dashed border-slate-300 space-y-3">
+            <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="manga-btn block w-full text-center bg-rose-600 hover:bg-rose-500 text-white font-hud text-base sm:text-lg font-bold uppercase tracking-wider py-4 px-6 border-[3px] border-slate-900 manga-offset">
+              箱を略奪！リピートでイク — $250/MO &rarr;
+            </a>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs font-hud font-bold text-slate-700 uppercase">
+              <span>+$35 MONTHLY SHIPPING</span>
+              <span>&bull;</span>
+              <span>SIZES S–XXXL</span>
+              <span>&bull;</span>
+              <span>KEEP EVERY SUIT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Character Dossier: full-width strip under the hero -->
+        <div class="hero-dossier relative mt-8 xl:mt-10 flex flex-col">
+          <div class="relative flex-1 bg-slate-900 manga-panel manga-offset-rose overflow-hidden flex flex-col justify-between min-h-[420px] sm:min-h-[520px] lg:min-h-0 p-6 sm:p-8 text-white">
+            <!-- Top Status Header -->
+            <div class="relative z-20 flex flex-wrap items-center justify-between gap-2 border-b-2 border-slate-700 pb-4">
+              <div class="font-hud text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-300">
+                [CHARACTER DOSSIER // PROTAGONIST BUILD]
+              </div>
+              <div class="font-hud text-xs font-bold bg-rose-600 text-white px-3 py-1 border border-white uppercase">
+                +10,000 AURA LOCKED
+              </div>
+            </div>
+
+            <!-- Center Manga Feature Highlights -->
+            <div class="relative z-20 my-auto py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div class="lg:col-span-6 bg-slate-800/95 border-2 border-amber-300 p-5 manga-offset-sm">
+                <div class="flex items-center justify-between font-jp text-xs font-black text-amber-300 mb-1">
+                  <span>第1話: 圧倒的存在感</span>
+                </div>
+                <h2 class="font-anime text-3xl sm:text-4xl text-white uppercase tracking-wide">
+                  Zero Begging For Attention.<br><em class="italic">Pure <span class="text-amber-300 underline decoration-rose-600 decoration-4 underline-offset-4">Frame Dominance</span></em>
+                </h2>
+                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
+                  Every month you get a brand-new three-piece suit (structured jacket, tailored vest, and tapered trousers) plus bonus gear: a complementary dress shirt, silk tie, silk pocket square, and menswear hardware. It's not a rental and nothing gets sent back. <strong class="text-white">Every suit is yours to keep.</strong>
+                </p>
+              </div>
+
+              <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4 font-hud">
+                <div class="bg-white text-slate-900 border-2 border-slate-900 p-4 manga-offset-sm">
+                  <span class="text-[11px] font-bold uppercase text-rose-600 block">STANDARD SIZING</span>
+                  <span class="text-xl font-bold uppercase">S • M • L • XL • XXL • XXXL</span>
+                  <p class="font-sans text-xs text-slate-600 mt-1">No tape measures or tailor appointments required.</p>
+                </div>
+                <div class="bg-amber-300 text-slate-900 border-2 border-slate-900 p-4 manga-offset-sm">
+                  <span class="text-[11px] font-bold uppercase text-slate-800 block">MONTHLY MEMBER RATE</span>
+                  <span class="text-xl font-bold uppercase">$250/MO + $35 SHIPPING</span>
+                  <p class="font-sans text-xs text-slate-800 mt-1">A new suit to keep every month. $705+ retail value in every box.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Manga Caption Strip -->
+            <div class="relative z-20 bg-amber-300 text-slate-900 px-4 py-2.5 border-2 border-slate-900 flex flex-wrap items-center justify-between gap-2 font-hud text-xs sm:text-sm font-bold uppercase">
+              <span class="bg-slate-900 text-white px-2.5 py-0.5 text-xs">ALL EYES ON MAIN CHARACTER</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE CHARACTER STAT SIMULATOR: LV.1 NPC VS LV.99 HAREM KING -->
+  <section id="stat-simulator" class="py-16 bg-white border-b-4 border-slate-900">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-[#FAF8F5] manga-panel manga-offset p-6 sm:p-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b-2 border-slate-900">
+          <div>
+            <span class="inline-block bg-rose-600 text-white font-hud text-xs font-bold uppercase tracking-widest px-2.5 py-0.5 border border-slate-900 mb-1.5">
+              INTERACTIVE AURA SCANNER // ステータス比較
+            </span>
+            <h2 class="font-anime text-3xl sm:text-5xl text-slate-900 uppercase">Compare Your Character Build</h2>
+          </div>
+
+          <!-- Interactive Toggle Switch -->
+          <div id="stat-mode-toggle" class="inline-flex border-2 border-slate-900 bg-white p-1 manga-offset-sm self-start md:self-auto">
+            <button id="btn-mode-npc" type="button" class="font-hud text-xs sm:text-sm font-bold uppercase px-4 py-2 transition-colors cursor-pointer text-slate-700 hover:bg-slate-100">
+              LV.1 NPC (HOODIE)
+            </button>
+            <button id="btn-mode-king" type="button" class="font-hud text-xs sm:text-sm font-bold uppercase px-4 py-2 transition-colors cursor-pointer bg-slate-900 text-amber-300">
+              LV.99 HAREM KING
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+          <!-- Left Character Class Card -->
+          <div class="md:col-span-5 bg-white border-2 border-slate-900 p-5 manga-offset-sm">
+            <div class="flex items-center justify-between mb-2">
+              <span id="sim-rank-badge" class="font-hud text-xs font-bold uppercase bg-amber-300 text-slate-900 px-2.5 py-0.5 border border-slate-900">
+                RANK: S-TIER PROTAGONIST
+              </span>
+              <span id="sim-jp-tag" class="font-jp font-black text-sm text-rose-600">ハーレム王</span>
+            </div>
+            <h3 id="sim-build-title" class="font-hud text-xl sm:text-2xl font-bold text-slate-900 uppercase mt-2">
+              IKEMEN CLUB 3-PIECE SUIT
+            </h3>
+            <p id="sim-build-desc" class="mt-2 text-sm text-slate-700 leading-relaxed">
+              Structured shoulders, tailored vest taper, silk tie &amp; pocket square. Commands immediate attention the second you enter the frame.
+            </p>
+            <div class="mt-4 pt-3 border-t-2 border-dashed border-slate-300 flex items-center justify-between font-hud text-xs font-bold uppercase">
+              <span>NET AURA SCORE:</span>
+              <span id="sim-aura-score" class="text-base text-rose-600">+10,000 AURA</span>
+            </div>
+          </div>
+
+          <!-- Right Animated Stat Bars -->
+          <div class="md:col-span-7 space-y-4">
+            <div>
+              <div class="flex justify-between font-hud text-xs sm:text-sm font-bold uppercase mb-1">
+                <span>ROOM PRESENCE &amp; SILHOUETTE</span>
+                <span id="stat-val-1" class="text-rose-600">98 / 100</span>
+              </div>
+              <div class="w-full h-5 bg-white border-2 border-slate-900 p-0.5">
+                <div id="stat-bar-1" class="h-full bg-rose-600 stat-bar-fill" style="width: 98%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-hud text-xs sm:text-sm font-bold uppercase mb-1">
+                <span>STREET DOUBLE-TAKE RATE</span>
+                <span id="stat-val-2" class="text-rose-600">95 / 100</span>
+              </div>
+              <div class="w-full h-5 bg-white border-2 border-slate-900 p-0.5">
+                <div id="stat-bar-2" class="h-full bg-amber-400 stat-bar-fill" style="width: 95%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-hud text-xs sm:text-sm font-bold uppercase mb-1">
+                <span>POSTURE &amp; COMMANDING AUTHORITY</span>
+                <span id="stat-val-3" class="text-rose-600">96 / 100</span>
+              </div>
+              <div class="w-full h-5 bg-white border-2 border-slate-900 p-0.5">
+                <div id="stat-bar-3" class="h-full bg-slate-900 stat-bar-fill" style="width: 96%;"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="flex justify-between font-hud text-xs sm:text-sm font-bold uppercase mb-1">
+                <span>HAREM ROUTE UNLOCK PROBABILITY</span>
+                <span id="stat-val-4" class="text-rose-600">99 / 100</span>
+              </div>
+              <div class="w-full h-5 bg-white border-2 border-slate-900 p-0.5">
+                <div id="stat-bar-4" class="h-full bg-rose-600 stat-bar-fill" style="width: 99%;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 01: THE REALITY CHECK (3 Manga Panels + Progression Banner) -->
+  <section id="reality-check" class="py-20 bg-[#FAF8F5] border-b-4 border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <span class="inline-block bg-slate-900 text-amber-300 font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 mb-2">
+            CHAPTER 01 // THE REALITY CHECK
+          </span>
+          <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">
+            Why Most Guys Never Unlock the Route
+          </h2>
+        </div>
+        <div class="font-jp font-black text-lg text-slate-400 select-none">
+          モブキャラ卒業 // NO MORE NPC ENERGY
+        </div>
+      </div>
+
+      <!-- 3 Manga Panels -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Panel 1 -->
+        <div class="bg-white manga-panel manga-offset p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-rose-600 text-white font-hud font-bold text-xs px-3 py-1 border-2 border-slate-900">PENALTY 01</span>
+              <span class="font-jp font-black text-slate-400 text-sm">存在感ゼロ</span>
+            </div>
+            <h3 class="font-hud text-xl font-bold text-slate-900 uppercase mb-3">
+              Casual wear makes you invisible
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Baggy silhouettes and worn-out basics tell the world you didn't bother showing up. If you look like an NPC, you get treated like one.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t-2 border-slate-900 font-hud text-xs font-bold text-rose-600 uppercase">
+            AURA EFFECT: -500 PRESENCE
+          </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="bg-white manga-panel manga-offset p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-rose-600 text-white font-hud font-bold text-xs px-3 py-1 border-2 border-slate-900">PENALTY 02</span>
+              <span class="font-jp font-black text-slate-400 text-sm">初心者トラップ</span>
+            </div>
+            <h3 class="font-hud text-xl font-bold text-slate-900 uppercase mb-3">
+              Owning <em class="italic text-rose-600">Only One Suit</em> is A Rookie Trap
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              One suit says <em>"I have a job interview or a court date."</em> A closet that gains a new three-piece suit every month says <em>"I run the floor."</em>
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t-2 border-slate-900 font-hud text-xs font-bold text-rose-600 uppercase">
+            AURA EFFECT: LOCKED OUT OF VIP ROUTES
+          </div>
+        </div>
+
+        <!-- Panel 3 -->
+        <div class="bg-white manga-panel manga-offset p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="bg-rose-600 text-white font-hud font-bold text-xs px-3 py-1 border-2 border-slate-900">PENALTY 03</span>
+              <span class="font-jp font-black text-slate-400 text-sm">時代遅れ</span>
+            </div>
+            <h3 class="font-hud text-xl font-bold text-slate-900 uppercase mb-3">
+              Traditional menswear is broken
+            </h3>
+            <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              $900 department store markups, pushy salesmen, and 14 confusing measurements designed to waste your afternoon.
+            </p>
+          </div>
+          <div class="mt-6 pt-3 border-t-2 border-slate-900 font-hud text-xs font-bold text-rose-600 uppercase">
+            AURA EFFECT: WASTED GOLD &amp; STAMINA
+          </div>
+        </div>
+      </div>
+
+      <!-- The Harem King Progression Banner -->
+      <div class="mt-12 bg-slate-900 text-white manga-panel manga-offset-rose p-8 sm:p-10 relative overflow-hidden">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="max-w-3xl">
+            <div class="inline-block bg-amber-300 text-slate-900 font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 mb-3">
+              THE HAREM KING PROGRESSION // ハーレム王への道
+            </div>
+            <h3 class="font-anime text-3xl sm:text-5xl text-white uppercase tracking-wide leading-tight">
+              Every month, a brand-new 3-piece suit + bonus gear air drops to your doorstep. Yours to keep.
+            </h3>
+            <p class="mt-3 text-slate-300 text-base sm:text-lg leading-relaxed">
+              Nothing goes back. Your closet gains one complete suit every month (twelve months in, you own twelve), upgrading your silhouette, your posture, and the way rooms react the second you walk in.
+            </p>
+          </div>
+          <div class="shrink-0">
+            <a href="https://shop.ikemen.club/products/ikemen-club-sub" class="manga-btn inline-block bg-amber-300 hover:bg-amber-200 text-slate-900 font-hud text-sm sm:text-base font-bold uppercase tracking-wider px-6 py-4 border-2 border-white">
+              START PROGRESSION &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: HOW IT WORKS (Visual Novel Step Cards) -->
+  <section id="how-it-works" class="py-20 bg-white bg-halftone-subtle border-b-4 border-slate-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block bg-rose-600 text-white font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 border-2 border-slate-900 mb-3">
+          CHAPTER 02 // ZERO GUESSWORK SYSTEM
+        </span>
+        <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">How It Works</h2>
+      </div>
+
+      <div class="space-y-8">
+        <!-- Step 1 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start">
+          <div class="shrink-0 w-16 h-16 bg-slate-900 text-amber-300 font-anime text-3xl flex items-center justify-center border-2 border-slate-900">
+            01
+          </div>
+          <div>
+            <div class="font-hud text-xs font-bold uppercase text-rose-600 tracking-widest mb-1">CHARACTER CREATION // STANDARD SIZING</div>
+            <h3 class="font-hud text-2xl font-bold text-slate-900 uppercase">Lock In Your Size (S, M, L, XL, XXL, XXXL)</h3>
+            <p class="mt-2 text-slate-700 text-base leading-relaxed">
+              Zero tape measures. Zero tailor appointments. Zero confusing chest-to-drop math. Select your standard size—from <strong>S</strong> to <strong>XXXL</strong>—and we handle the build.
+            </p>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start">
+          <div class="shrink-0 w-16 h-16 bg-rose-600 text-white font-anime text-3xl flex items-center justify-center border-2 border-slate-900">
+            02
+          </div>
+          <div class="w-full">
+            <div class="font-hud text-xs font-bold uppercase text-rose-600 tracking-widest mb-1">MONTHLY SUPPLY DROP // $250/MO + $35 SHIPPING</div>
+            <h3 class="font-hud text-2xl font-bold text-slate-900 uppercase">Unbox a Brand-New Suit Every Month ($250/mo + $35 Shipping)</h3>
+            <p class="mt-2 text-slate-700 text-base mb-6">
+              Every month, a brand-new three-piece suit (plus a bonus dress shirt, silk tie, pocket square &amp; hardware) arrives ready to wear, and <strong class="text-slate-900">it's yours to keep</strong>. Nothing to send back. Your closet just keeps growing:
+            </p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="bg-white p-5 border-2 border-slate-900 manga-offset-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-hud text-xs font-bold uppercase bg-amber-300 text-slate-900 px-2 py-0.5 border border-slate-900">MONTH 01</span>
+                  <span class="font-jp text-xs font-black text-slate-500">チャコール覇王</span>
+                </div>
+                <h4 class="font-hud text-lg font-bold text-slate-900 uppercase mt-2">The Charcoal Sovereign</h4>
+                <p class="text-sm text-slate-600 mt-1">Classic three-piece authority. Built to turn heads from downtown lounges to late-night afterparties.</p>
+              </div>
+
+              <div class="bg-white p-5 border-2 border-slate-900 manga-offset-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-hud text-xs font-bold uppercase bg-slate-900 text-white px-2 py-0.5">MONTH 02</span>
+                  <span class="font-jp text-xs font-black text-slate-500">ミッドナイト紺</span>
+                </div>
+                <h4 class="font-hud text-lg font-bold text-slate-900 uppercase mt-2">Midnight Navy Peak-Lapel</h4>
+                <p class="text-sm text-slate-600 mt-1">Sharp, predatory lines that dominate dim lighting and VIP booths.</p>
+              </div>
+
+              <div class="bg-white p-5 border-2 border-slate-900 manga-offset-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-hud text-xs font-bold uppercase bg-slate-900 text-white px-2 py-0.5">MONTH 03</span>
+                  <span class="font-jp text-xs font-black text-slate-500">俺様ブラック</span>
+                </div>
+                <h4 class="font-hud text-lg font-bold text-slate-900 uppercase mt-2">Double-Breasted Noir</h4>
+                <p class="text-sm text-slate-600 mt-1">Pure, unbothered <em>ore-sama</em> energy. Heavy presence, zero effort.</p>
+              </div>
+
+              <div class="bg-white p-5 border-2 border-slate-900 manga-offset-sm">
+                <div class="flex items-center justify-between mb-1">
+                  <span class="font-hud text-xs font-bold uppercase bg-rose-600 text-white px-2 py-0.5">MONTH 04+</span>
+                  <span class="font-jp text-xs font-black text-slate-500">ハーレム完成</span>
+                </div>
+                <h4 class="font-hud text-lg font-bold text-slate-900 uppercase mt-2">Executive Penthouse Collection</h4>
+                <p class="text-sm text-slate-600 mt-1">Textured weaves, seasonal fabrics, and high-status statement cuts, with a new one every month until your closet reads like an executive suite.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset p-6 sm:p-8 flex flex-col md:flex-row gap-6 items-start">
+          <div class="shrink-0 w-16 h-16 bg-amber-300 text-slate-900 font-anime text-3xl flex items-center justify-center border-2 border-slate-900">
+            03
+          </div>
+          <div>
+            <div class="font-hud text-xs font-bold uppercase text-rose-600 tracking-widest mb-1">ROSTER MANAGEMENT // FUTURE DROPS</div>
+            <h3 class="font-hud text-2xl font-bold text-slate-900 uppercase">Dial In Future Drops Anytime</h3>
+            <p class="mt-2 text-slate-700 text-base leading-relaxed">
+              Every suit is sourced specifically for your order and is yours to keep, so all sales are final with no exchanges or returns on delivered boxes. Want to size up or down for next month? Switch your size inside your member portal in two clicks before your next billing date.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 03: 3-PIECE SUIT + BONUS GEAR MANIFEST WITH INLINE INSPECT GEAR PREVIEW -->
+  <section id="whats-inside" class="py-20 bg-[#FAF8F5] border-b-4 border-slate-900">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-slate-900 text-amber-300 font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 mb-3">
+          CHAPTER 03 // 3-PIECE SUIT + BONUS GEAR MANIFEST
+        </span>
+        <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">What’s Inside Every Box</h2>
+        <p class="mt-2 text-slate-700 font-medium">A brand-new three-piece suit plus bonus gear, every month, all yours to keep. Select any row to <strong class="font-hud uppercase text-slate-900">Inspect Gear</strong> specs.</p>
+      </div>
+
+      <!-- Compact Selected Gear Spec Banner (Appears when Inspect Gear is triggered) -->
+      <div id="gear-spec-banner" class="hidden mb-6 bg-slate-900 text-white manga-panel manga-offset-gold p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2.5 mb-3">
+          <div class="flex items-center gap-2 font-hud text-xs font-bold uppercase tracking-wider">
+            <span class="bg-rose-600 text-white px-2 py-0.5">INSPECT GEAR</span>
+            <span id="inspector-slot-badge" class="text-amber-300">SUIT [01 / 03]</span>
+            <span id="inspector-jp" class="font-jp text-slate-300">テーラードジャケット</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <span id="inspector-retail" class="font-hud text-xs font-bold text-emerald-400">RETAIL: $260+</span>
+            <button id="close-gear-spec-btn" type="button" class="font-hud text-xs font-bold uppercase bg-slate-800 hover:bg-slate-700 text-amber-300 px-2 py-0.5 border border-slate-600 cursor-pointer">
+              CLOSE [X]
+            </button>
+          </div>
+        </div>
+        <h3 id="inspector-title" class="font-hud text-xl font-bold text-white uppercase">
+          Structured Suit Jacket
+        </h3>
+        <p id="inspector-desc" class="mt-1.5 text-sm text-slate-300 leading-relaxed">
+          Engineered with crisp shoulder architecture and a clean V-taper waist so your upper body looks broader and sharper the second you put it on.
+        </p>
+      </div>
+
+      <!-- 3-Piece Suit + Bonus Gear Manifest Table -->
+      <div class="bg-white manga-panel manga-offset overflow-hidden">
+        <div class="bg-slate-900 text-white px-5 py-3 flex items-center justify-between font-hud text-xs font-bold uppercase tracking-widest">
+          <span>INSPECT GEAR</span>
+          <span class="text-amber-300">RETAIL VS. MEMBER DROP</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-amber-300 text-slate-900 border-b-2 border-slate-900 font-hud text-xs sm:text-sm uppercase tracking-wider">
+                <th class="py-3.5 px-5 font-bold">Component</th>
+                <th class="py-3.5 px-5 font-bold text-right">Retail Value</th>
+                <th class="py-3.5 px-5 font-bold text-right">Your Cost</th>
+              </tr>
+            </thead>
+            <tbody id="loadout-table-body" class="divide-y-2 divide-slate-200 text-sm sm:text-base">
+              <tr class="bg-slate-100">
+                <td colspan="3" class="py-2 px-5 font-hud text-xs font-bold uppercase tracking-widest text-slate-900">
+                  The 3-Piece Suit <span class="font-jp text-rose-600 ml-1">スーツ本体</span>
+                </td>
+              </tr>
+              <tr data-slot="0" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[01]</span> Structured Suit Jacket
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$260+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="1" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[02]</span> Matching Tailored Vest
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$110+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="2" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[03]</span> Matching Suit Trousers
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$130+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr class="bg-slate-100">
+                <td colspan="3" class="py-2 px-5 font-hud text-xs font-bold uppercase tracking-widest text-slate-900">
+                  + Bonus Gear <span class="text-slate-500 normal-case tracking-normal font-semibold">(in every box)</span>
+                </td>
+              </tr>
+              <tr data-slot="3" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[+]</span> Complementary Dress Shirt
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$65+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="4" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[+]</span> Silk Tie
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$45+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="5" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[+]</span> Silk Pocket Square
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$25+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="6" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[+]</span> Menswear Hardware <span class="block sm:inline font-normal text-slate-500 text-xs sm:text-sm">(Cuff-Links or Lapel Pin)</span>
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$35+</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+              <tr data-slot="7" class="loadout-row cursor-pointer hover:bg-amber-100 transition-colors">
+                <td class="py-3.5 px-5 font-bold text-slate-900">
+                  <span class="font-hud text-rose-600 mr-2">[+]</span> Custom Garment Bag &amp; Cedar Hanger
+                  <span class="ml-2 inline-block font-hud text-[11px] font-bold uppercase bg-slate-100 text-slate-800 border border-slate-900 px-2 py-0.5">Inspect Gear</span>
+                </td>
+                <td class="py-3.5 px-5 text-right font-hud text-slate-500">$35</td>
+                <td class="py-3.5 px-5 text-right font-hud font-bold text-emerald-700 uppercase">Included</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-900 text-white border-t-[3px] border-slate-900">
+                <td class="py-4 px-5 font-hud font-bold text-base sm:text-xl uppercase">Value You Keep, Every Month</td>
+                <td class="py-4 px-5 text-right font-hud font-bold text-slate-400 line-through text-base sm:text-lg">$705+</td>
+                <td class="py-4 px-5 text-right font-hud font-bold text-amber-300 text-lg sm:text-2xl">
+                  $250/mo <span class="block text-xs font-normal text-slate-300">(+$35 shipping)</span>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 04: FIELD REPORTS (Visual Novel Dialogue Boxes) -->
+  <section class="py-20 bg-white border-b-4 border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block bg-rose-600 text-white font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 border-2 border-slate-900 mb-3">
+          PLAYER LOGS // VERIFIED ROUTE UNLOCKS
+        </span>
+        <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">Field Reports</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- VN Dialogue Card 1 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset flex flex-col justify-between">
+          <div>
+            <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between border-b-2 border-slate-900">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-emerald-400 inline-block"></span>
+                <span class="font-hud font-bold text-sm uppercase tracking-wider text-amber-300">KENJI T., 26</span>
+              </div>
+              <span class="font-hud text-xs bg-rose-600 px-2 py-0.5 font-bold">SIZE L &bull; 6 MO</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs font-hud font-bold text-rose-600 mb-3">
+                <span>AFFINITY: &#9829;&#9829;&#9829;&#9829;&#9829;</span>
+                <span>SHIBUYA / LOUNGE</span>
+              </div>
+              <p class="text-slate-800 leading-relaxed text-sm sm:text-base font-medium">
+                “Went from oversized anime hoodies to a Charcoal three-piece in one week. Walked into a lounge on Friday and caught <strong class="font-extrabold text-slate-900">three girls</strong> doing an actual <strong class="font-extrabold text-slate-900">double-take</strong>. Ordered a Large and the drape out of the box is lethal.”
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3 bg-amber-300 border-t-2 border-slate-900 flex items-center justify-between font-hud text-xs font-bold uppercase">
+            <span>ROUTE STATUS:</span>
+            <span class="text-slate-900">3x DOUBLE-TAKES CONFIRMED &#9660;</span>
+          </div>
+        </div>
+
+        <!-- VN Dialogue Card 2 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset flex flex-col justify-between">
+          <div>
+            <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between border-b-2 border-slate-900">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-emerald-400 inline-block"></span>
+                <span class="font-hud font-bold text-sm uppercase tracking-wider text-amber-300">MARCUS D., 29</span>
+              </div>
+              <span class="font-hud text-xs bg-rose-600 px-2 py-0.5 font-bold">SIZE XL &bull; 4 MO</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs font-hud font-bold text-rose-600 mb-3">
+                <span>AFFINITY: &#9829;&#9829;&#9829;&#9829;&#9829;</span>
+                <span>CON AFTERPARTY</span>
+              </div>
+              <p class="text-slate-800 leading-relaxed text-sm sm:text-base font-medium">
+                “The second you button the vest, your posture shifts. Wore <strong class="font-extrabold text-slate-900">Month 1</strong> to a con afterparty and <strong class="font-extrabold text-slate-900">felt like the only guy in the room who actually belonged there.</strong> Zero sizing headaches—just clicked XL.”
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3 bg-amber-300 border-t-2 border-slate-900 flex items-center justify-between font-hud text-xs font-bold uppercase">
+            <span>ROUTE STATUS:</span>
+            <span class="text-slate-900">VIP AURA UNLOCKED &#9660;</span>
+          </div>
+        </div>
+
+        <!-- VN Dialogue Card 3 -->
+        <div class="bg-[#FAF8F5] manga-panel manga-offset flex flex-col justify-between">
+          <div>
+            <div class="bg-slate-900 text-white px-4 py-2.5 flex items-center justify-between border-b-2 border-slate-900">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 bg-emerald-400 inline-block"></span>
+                <span class="font-hud font-bold text-sm uppercase tracking-wider text-amber-300">DEVON R., 24</span>
+              </div>
+              <span class="font-hud text-xs bg-rose-600 px-2 py-0.5 font-bold">SIZE M &bull; 9 MO</span>
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between text-xs font-hud font-bold text-rose-600 mb-3">
+                <span>AFFINITY: &#9829;&#9829;&#9829;&#9829;&#9829;</span>
+                <span>WEEKENDS, BOOKED</span>
+              </div>
+              <p class="text-slate-800 leading-relaxed text-sm sm:text-base font-medium">
+                “No mall trips, no guesswork. A brand-new three-piece shows up <strong class="font-extrabold text-slate-900">every month</strong>. Nine months in, that's <strong class="font-extrabold text-slate-900">nine suits in my closet</strong>, and my weekends went from <em>zero routes unlocked</em> to <strong class="font-extrabold text-slate-900">booked solid</strong>.”
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3 bg-amber-300 border-t-2 border-slate-900 flex items-center justify-between font-hud text-xs font-bold uppercase">
+            <span>ROUTE STATUS:</span>
+            <span class="text-slate-900">HAREM KING TIER REACHED &#9660;</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 05: FAQ (Intel Database) -->
+  <section id="faq" class="py-20 bg-[#FAF8F5] border-b-4 border-slate-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-slate-900 text-amber-300 font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 mb-3">
+          CHAPTER 04 // INTEL &amp; SPECS
+        </span>
+        <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="faq-item bg-white manga-panel manga-offset-sm">
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer hover:bg-amber-50 transition-colors">
+            <h3 class="font-hud text-lg sm:text-xl font-bold text-slate-900 uppercase flex items-start gap-2.5">
+              <span class="text-rose-600">Q:</span>
+              <span>Wait—isn't this actually a 7-piece suit?</span>
+            </h3>
+            <span class="faq-icon shrink-0 w-8 h-8 flex items-center justify-center bg-slate-900 text-amber-300 font-hud font-bold text-xl border-2 border-slate-900" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Technically, yes. At the core is a true 3-piece suit—jacket, vest, and trousers—built to wear together or split up. Then we load the box with the complementary dress shirt, silk tie, silk pocket square, and finishing menswear hardware so you have a complete, 7-piece head-to-toe kit ready the second you open the lid.
+          </p>
+        </details>
+
+        <details class="faq-item bg-white manga-panel manga-offset-sm">
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer hover:bg-amber-50 transition-colors">
+            <h3 class="font-hud text-lg sm:text-xl font-bold text-slate-900 uppercase flex items-start gap-2.5">
+              <span class="text-rose-600">Q:</span>
+              <span>Do I keep the suits, or send them back?</span>
+            </h3>
+            <span class="faq-icon shrink-0 w-8 h-8 flex items-center justify-center bg-slate-900 text-amber-300 font-hud font-bold text-xl border-2 border-slate-900" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+              You keep them. This isn't a rental or a swap service. Every month you get a <strong class="text-slate-900">brand-new suit</strong>, and it's yours for good. Stay six months and you own six complete suits.
+          </p>
+        </details>
+
+        <details class="faq-item bg-white manga-panel manga-offset-sm">
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer hover:bg-amber-50 transition-colors">
+            <h3 class="font-hud text-lg sm:text-xl font-bold text-slate-900 uppercase flex items-start gap-2.5">
+              <span class="text-rose-600">Q:</span>
+              <span>How do you deliver a full three-piece kit every month for $250?</span>
+            </h3>
+            <span class="faq-icon shrink-0 w-8 h-8 flex items-center justify-center bg-slate-900 text-amber-300 font-hud font-bold text-xl border-2 border-slate-900" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+              We bypass traditional 3x luxury retail markups and source directly for our members. You get a brand-new 3-piece suit plus all four finishing pieces every month for $250 plus $35 flat shipping, and every piece is yours to keep.
+          </p>
+        </details>
+
+        <details class="faq-item bg-white manga-panel manga-offset-sm">
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer hover:bg-amber-50 transition-colors">
+            <h3 class="font-hud text-lg sm:text-xl font-bold text-slate-900 uppercase flex items-start gap-2.5">
+              <span class="text-rose-600">Q:</span>
+              <span>How does standard S–XXXL sizing work for three-piece suits?</span>
+            </h3>
+            <span class="faq-icon shrink-0 w-8 h-8 flex items-center justify-center bg-slate-900 text-amber-300 font-hud font-bold text-xl border-2 border-slate-900" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+              We cut our jackets, vests, and trousers on a modern athletic-to-relaxed block engineered to map cleanly to standard sizes (<strong>S, M, L, XL, XXL, XXXL</strong>). Pick the size you already wear in button-downs or jackets.
+          </p>
+        </details>
+
+        <details class="faq-item bg-white manga-panel manga-offset-sm">
+          <summary class="flex items-center justify-between gap-4 p-5 sm:p-6 cursor-pointer hover:bg-amber-50 transition-colors">
+            <h3 class="font-hud text-lg sm:text-xl font-bold text-slate-900 uppercase flex items-start gap-2.5">
+              <span class="text-rose-600">Q:</span>
+              <span>What if I want a different size after my first drop?</span>
+            </h3>
+            <span class="faq-icon shrink-0 w-8 h-8 flex items-center justify-center bg-slate-900 text-amber-300 font-hud font-bold text-xl border-2 border-slate-900" aria-hidden="true">+</span>
+          </summary>
+          <p class="px-5 pb-5 sm:px-6 sm:pb-6 text-slate-700 text-sm sm:text-base leading-relaxed">
+              Because each monthly loadout is sourced specifically to order, we don't offer returns or exchanges on delivered boxes. However, if you want to adjust your fit for upcoming drops, you can update your size anytime inside your member dashboard before your next renewal.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 06: FINAL CALL TO ACTION / INTERACTIVE VN ROUTE SIZE SELECTOR -->
+  <section id="checkout" class="py-20 bg-white bg-halftone-subtle">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-block bg-rose-600 text-white font-hud text-xs font-bold uppercase tracking-widest px-3 py-1 border-2 border-slate-900 mb-3">
+        FINAL DECISION // STEP INTO THE FRAME
+      </span>
+      <h2 class="font-anime text-4xl sm:text-6xl text-slate-900 uppercase">Upgrade Your Character Model.</h2>
+      <p class="mt-3 text-base sm:text-lg text-slate-700 max-w-xl mx-auto font-medium">
+        Stop watching from the sidelines while other guys command the room. Pick your size, lock in Drop 01, and get a brand-new suit to keep every single month.
+      </p>
+
+      <!-- Interactive VN Loadout Console -->
+      <div class="mt-10 bg-[#FAF8F5] manga-panel manga-offset p-6 sm:p-8 text-left">
+        <!-- Console Header -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-6 border-b-2 border-slate-900 gap-3">
+          <div>
+            <span class="font-hud text-xs font-bold uppercase text-rose-600 tracking-widest">SELECTED LOADOUT // DROP 01</span>
+            <h3 class="font-hud text-xl sm:text-2xl font-bold text-slate-900 uppercase">The Charcoal Sovereign (3-Piece Suit + Bonus Gear)</h3>
+            <p class="text-xs text-slate-600 font-semibold mt-0.5">Jacket + Vest + Trousers, plus bonus Dress Shirt, Silk Tie, Silk Pocket Square &amp; Menswear Hardware</p>
+            <p class="text-xs text-rose-600 font-hud font-bold uppercase mt-1">A brand-new suit every month. Yours to keep.</p>
+          </div>
+          <div class="sm:text-right bg-slate-900 text-white px-4 py-2 border-2 border-slate-900 shrink-0">
+            <span class="font-hud text-2xl sm:text-3xl font-bold text-amber-300 block leading-none">$250/mo</span>
+            <span class="font-hud text-[11px] text-slate-300 uppercase tracking-wider">+$35/mo shipping</span>
+          </div>
+        </div>
+
+        <!-- Interactive Size Selector -->
+        <div class="mt-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <label class="font-hud text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-900">
+              SELECT YOUR CHARACTER SIZE (S–XXXL):
+            </label>
+            <span id="size-archetype-tag" class="font-hud text-xs font-bold bg-amber-300 text-slate-900 px-2.5 py-0.5 border border-slate-900 uppercase">
+              CLASS: PROTAGONIST FIT (L)
+            </span>
+          </div>
+
+          <div id="size-grid" class="grid grid-cols-3 sm:grid-cols-6 gap-3">
+            <button type="button" aria-pressed="false" data-size="S" data-label="SLIM IKEMEN (S)" class="size-btn py-3.5 border-2 border-slate-900 bg-white font-hud font-bold text-base text-slate-900 hover:bg-amber-200 transition-colors cursor-pointer">S</button>
+            <button type="button" aria-pressed="false" data-size="M" data-label="SHARP LEAD (M)" class="size-btn py-3.5 border-2 border-slate-900 bg-white font-hud font-bold text-base text-slate-900 hover:bg-amber-200 transition-colors cursor-pointer">M</button>
+            <button type="button" aria-pressed="true" data-size="L" data-label="PROTAGONIST FIT (L)" class="size-btn py-3.5 border-2 border-slate-900 bg-slate-900 text-amber-300 font-hud font-bold text-base manga-offset-sm transition-colors cursor-pointer">L</button>
+            <button type="button" aria-pressed="false" data-size="XL" data-label="ALPHA BUILD (XL)" class="size-btn py-3.5 border-2 border-slate-900 bg-white font-hud font-bold text-base text-slate-900 hover:bg-amber-200 transition-colors cursor-pointer">XL</button>
+            <button type="button" aria-pressed="false" data-size="XXL" data-label="HEAVYWEIGHT KING (XXL)" class="size-btn py-3.5 border-2 border-slate-900 bg-white font-hud font-bold text-base text-slate-900 hover:bg-amber-200 transition-colors cursor-pointer">XXL</button>
+            <button type="button" aria-pressed="false" data-size="XXXL" data-label="BOSS FRAME (XXXL)" class="size-btn py-3.5 border-2 border-slate-900 bg-white font-hud font-bold text-base text-slate-900 hover:bg-amber-200 transition-colors cursor-pointer">XXXL</button>
+          </div>
+        </div>
+
+        <!-- Primary Submit CTA -->
+        <button id="cta-submit" type="button" class="manga-btn mt-7 w-full py-4 px-6 bg-rose-600 hover:bg-rose-500 text-white font-hud font-bold text-base sm:text-xl tracking-wider uppercase border-[3px] border-slate-900 manga-offset cursor-pointer">
+          GET A NEW SUIT EVERY MONTH (SIZE L) — $250/MO &rarr;
+        </button>
+
+        <!-- Custom Confirmation Message Box (Zero alert()) -->
+        <div id="confirmation-msg" class="hidden mt-5 p-4 bg-amber-300 border-2 border-slate-900 text-slate-900 font-hud text-xs sm:text-sm font-bold manga-offset-sm">
+          <div class="flex items-center justify-between">
+            <span>[SYSTEM CONFIRMED // HAREM KING ROUTE LOCKED]</span>
+            <span class="bg-slate-900 text-amber-300 px-2 py-0.5 text-xs">SIZE <span id="selected-size-text">L</span></span>
+          </div>
+          <p class="mt-1.5 font-sans font-semibold text-slate-900">
+            Drop 01: The Charcoal Sovereign (3-Piece Suit + Bonus Gear) in Size <span id="selected-size-inline">L</span> is reserved. You'll get a brand-new suit to keep every month for $250/mo (+$35 shipping). Proceeding to member portal checkout...
+          </p>
+        </div>
+
+        <p class="mt-4 text-center font-hud text-xs font-bold text-slate-600 uppercase">
+          A new suit to keep every month &bull; Sizes S–XXXL &bull; +$35/mo flat shipping &bull; All sales final; adjust future sizes anytime
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300 py-10 border-t-4 border-slate-900 font-hud text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="bg-rose-600 text-white px-2.5 py-0.5 font-jp font-black">王</span>
+        <span class="font-bold tracking-widest uppercase text-white text-sm">IKEMEN CLUB // イケメン・クラブ</span>
+      </div>
+      <div class="uppercase tracking-wider">&copy; <span id="copyright-year">2026</span> Ikemen Club, a <a href="https://logans-sub.com/" class="text-white underline decoration-rose-500 decoration-2 underline-offset-2 hover:text-amber-300 transition-colors">Logans-Sub.com</a> Subsidiary. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Footer copyright year stays current (the 2026 in the markup is the no-JS fallback)
+    document.getElementById('copyright-year').textContent = new Date().getFullYear();
+
+    /**
+     * 0. Every click on the page goes to the shop's sub product page, except the controls below.
+     * Capture phase, so it runs before the page's own handlers and cancels link navigation: size
+     * picker, gear inspector, plain text and blank space all count as click-throughs.
+     */
+    const SHOP_URL = 'https://shop.ikemen.club/products/ikemen-club-sub';
+    const STAYS_ON_PAGE = [
+      '.hero-frame',           // hero photo + Replay button keep the freeze-frame replay
+      '#stat-mode-toggle',     // "Compare Your Character Build" NPC / Harem King switch
+      '.faq-item > summary',   // FAQ questions expand and collapse
+    ].join(', ');
+    document.addEventListener('click', (event) => {
+      if (event.target.closest(STAYS_ON_PAGE)) return;
+      const link = event.target.closest('a[href]');
+      if (link && !link.href.startsWith('https://shop.ikemen.club/')) return; // real links elsewhere (footer Logans-Sub.com) work normally
+      if (String(window.getSelection())) return;        // releasing a drag-to-select isn't a click-through
+      event.preventDefault();   // no stopPropagation: GTM click triggers listen on document and must still see this click
+      if (event.metaKey || event.ctrlKey || event.shiftKey) {
+        window.open(SHOP_URL, '_blank', 'noopener');      // respect "open in new tab" modifiers
+      } else {
+        window.location.href = SHOP_URL;
+      }
+    }, true);
+
+    /**
+     * 1. Hero Freeze-Frame Shutter & Impact Replay Effect
+     */
+    const replayFreezeBtn = document.getElementById('replay-freeze-btn');
+    const cameraFlashOverlay = document.getElementById('camera-flash-overlay');
+    const heroStage = document.getElementById('hero-stage');
+    const heroFrame = document.querySelector('.hero-frame');
+    const heroImg = document.getElementById('hero-auramaxx-img');
+    const hudFreezeStatus = document.getElementById('hud-freeze-status');
+    let freezeStatusTimer;
+    let hoverReplayTimer;
+
+    function triggerFreezeFrameEffect() {
+      // Reset animations so rapid clicks restart them
+      cameraFlashOverlay.classList.remove('flash-active');
+      heroStage.classList.remove('freeze-impact');
+      void cameraFlashOverlay.offsetWidth; // Force reflow
+
+      hudFreezeStatus.textContent = '[SHUTTER SNAP!!]';
+      cameraFlashOverlay.classList.add('flash-active');
+      heroStage.classList.add('freeze-impact');
+
+      clearTimeout(freezeStatusTimer);
+      freezeStatusTimer = setTimeout(() => {
+        hudFreezeStatus.textContent = '[FREEZE-FRAME LOCKED]';
+      }, 700);
+    }
+
+    // Any click inside the photo panel replays it (the button's own click bubbles here too, so it fires once).
+    heroFrame.addEventListener('click', () => {
+      clearTimeout(hoverReplayTimer); // a click during this hover already replayed it; don't fire again at 1.5s
+      triggerFreezeFrameEffect();
+      replayFreezeBtn.classList.remove('replay-attn'); // stop the attention pulse once they've found it
+    });
+
+    // Resting the mouse on the photo panel for 1.5s replays it once; the visitor has to leave and come back for another.
+    // Mouse only, so a tap on a phone doesn't start a hover timer.
+    heroFrame.addEventListener('pointerenter', (event) => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(hoverReplayTimer);
+      hoverReplayTimer = setTimeout(triggerFreezeFrameEffect, 1500);
+    });
+    heroFrame.addEventListener('pointerleave', () => clearTimeout(hoverReplayTimer));
+
+    // Play the snap once, the moment the visitor first scrolls after page load, so "Replay" has something to replay.
+    // The listener is attached only after load so the browser's own scroll restoration on reload doesn't trigger it.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const playIntroOnce = () => {
+        if (heroImg && !heroImg.complete) {
+          heroImg.addEventListener('load', triggerFreezeFrameEffect, { once: true });
+        } else {
+          triggerFreezeFrameEffect();
+        }
+      };
+      const armIntro = () => setTimeout(() => {
+        window.addEventListener('scroll', playIntroOnce, { once: true, passive: true });
+      }, 150);
+      if (document.readyState === 'complete') armIntro();
+      else window.addEventListener('load', armIntro, { once: true });
+    }
+
+    /**
+     * 2. Fallback handler ONLY if the local relative image `Hero_Image.jpeg`
+     * is missing in an external preview environment.
+     */
+    function handleHeroImageFallback(imgEl) {
+      if (imgEl.dataset.fallbackApplied) return;
+      imgEl.dataset.fallbackApplied = 'true';
+
+      const mangaSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" class="w-full h-full object-cover block">
+          <rect width="960" height="540" fill="#1E293B"/>
+          <g opacity="0.25" fill="#94A3B8">
+            <rect x="30" y="40" width="140" height="360"/>
+            <rect x="190" y="20" width="180" height="380"/>
+            <rect x="610" y="30" width="160" height="370"/>
+            <rect x="790" y="60" width="140" height="340"/>
+          </g>
+          <rect x="50" y="70" width="100" height="45" fill="#E11D48" stroke="#0F172A" stroke-width="3"/>
+          <text x="100" y="100" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="22" text-anchor="middle">イケメン</text>
+          <rect x="795" y="90" width="120" height="50" fill="#FBBF24" stroke="#0F172A" stroke-width="3"/>
+          <text x="855" y="122" fill="#0F172A" font-family="sans-serif" font-weight="900" font-size="20" text-anchor="middle">渋谷 109</text>
+          <g stroke="#FBBF24" stroke-width="2" opacity="0.35">
+            <line x1="310" y1="240" x2="0" y2="20"/>
+            <line x1="310" y1="240" x2="0" y2="180"/>
+            <line x1="310" y1="240" x2="0" y2="390"/>
+            <line x1="310" y1="240" x2="180" y2="0"/>
+            <line x1="310" y1="240" x2="540" y2="0"/>
+            <line x1="310" y1="240" x2="960" y2="60"/>
+            <line x1="310" y1="240" x2="960" y2="290"/>
+          </g>
+          <rect x="0" y="390" width="960" height="150" fill="#334155"/>
+          <g fill="#E2E8F0" opacity="0.6">
+            <polygon points="80,410 170,410 140,520 30,520"/>
+            <polygon points="240,410 330,410 310,520 200,520"/>
+            <polygon points="400,410 490,410 480,520 370,520"/>
+            <polygon points="560,410 650,410 650,520 540,520"/>
+            <polygon points="720,410 810,410 820,520 710,520"/>
+          </g>
+          <g transform="translate(170, 95)">
+            <path d="M55,155 L225,155 L245,445 L35,445 Z" fill="#334155" stroke="#0F172A" stroke-width="4"/>
+            <polygon points="105,155 175,155 168,330 112,330" fill="#475569" stroke="#0F172A" stroke-width="3"/>
+            <polygon points="122,155 158,155 140,245" fill="#FFFFFF" stroke="#0F172A" stroke-width="2"/>
+            <polygon points="135,168 145,168 148,265 140,280 132,265" fill="#0F172A"/>
+            <rect x="131" y="212" width="18" height="4" fill="#FBBF24"/>
+            <ellipse cx="140" cy="95" rx="44" ry="52" fill="#FDE68A" stroke="#0F172A" stroke-width="4"/>
+            <path d="M94,88 C92,35 188,30 186,88 C175,62 150,58 135,72 C122,58 104,64 94,88 Z" fill="#0F172A"/>
+            <path d="M126,122 Q142,130 156,119" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <g transform="translate(530, 155)">
+            <circle cx="70" cy="70" r="34" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/>
+            <ellipse cx="70" cy="84" rx="9" ry="12" fill="#E11D48" stroke="#0F172A" stroke-width="2"/>
+            <path d="M35,115 L105,115 L118,320 L22,320 Z" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="195" cy="65" r="34" fill="#FDE68A" stroke="#0F172A" stroke-width="3"/>
+            <ellipse cx="195" cy="80" rx="9" ry="12" fill="#E11D48" stroke="#0F172A" stroke-width="2"/>
+            <path d="M160,110 L230,110 L242,320 L148,320 Z" fill="#0F172A" stroke="#0F172A" stroke-width="3"/>
+            <polygon points="285,35 298,10 310,35" fill="#F43F5E" stroke="#0F172A" stroke-width="3"/>
+            <polygon points="330,35 342,10 355,35" fill="#F43F5E" stroke="#0F172A" stroke-width="3"/>
+            <circle cx="320" cy="68" r="34" fill="#FBCFE8" stroke="#0F172A" stroke-width="3"/>
+            <ellipse cx="320" cy="83" rx="9" ry="12" fill="#E11D48" stroke="#0F172A" stroke-width="2"/>
+            <path d="M285,112 L355,112 L368,320 L272,320 Z" fill="#1E293B" stroke="#0F172A" stroke-width="3"/>
+          </g>
+        </svg>
+      `;
+      const wrapper = document.createElement('div');
+      wrapper.className = 'absolute inset-0 w-full h-full';
+      wrapper.innerHTML = mangaSvg;
+      imgEl.replaceWith(wrapper);
+    }
+
+    /**
+     * 3. Interactive LV.1 NPC vs LV.99 Harem King Character Stat Simulator
+     */
+    const btnModeNpc = document.getElementById('btn-mode-npc');
+    const btnModeKing = document.getElementById('btn-mode-king');
+    const simRankBadge = document.getElementById('sim-rank-badge');
+    const simJpTag = document.getElementById('sim-jp-tag');
+    const simBuildTitle = document.getElementById('sim-build-title');
+    const simBuildDesc = document.getElementById('sim-build-desc');
+    const simAuraScore = document.getElementById('sim-aura-score');
+
+    const statBars = [
+      { bar: document.getElementById('stat-bar-1'), val: document.getElementById('stat-val-1') },
+      { bar: document.getElementById('stat-bar-2'), val: document.getElementById('stat-val-2') },
+      { bar: document.getElementById('stat-bar-3'), val: document.getElementById('stat-val-3') },
+      { bar: document.getElementById('stat-bar-4'), val: document.getElementById('stat-val-4') }
+    ];
+
+    function setStatMode(mode) {
+      if (mode === 'npc') {
+        btnModeNpc.classList.add('bg-slate-900', 'text-amber-300');
+        btnModeNpc.classList.remove('text-slate-700', 'hover:bg-slate-100');
+        btnModeKing.classList.remove('bg-slate-900', 'text-amber-300');
+        btnModeKing.classList.add('text-slate-700', 'hover:bg-slate-100');
+
+        simRankBadge.textContent = 'RANK: F-TIER BACKGROUND EXTRA';
+        simRankBadge.className = 'font-hud text-xs font-bold uppercase bg-slate-200 text-slate-700 px-2.5 py-0.5 border border-slate-900';
+        simJpTag.textContent = 'モブキャラ';
+        simBuildTitle.textContent = 'FADED ANIME HOODIE & SNEAKERS';
+        simBuildDesc.textContent = 'Slouchy shoulders, zero structure, blends straight into the crowd. Broadcasts side-character energy before you speak.';
+        simAuraScore.textContent = '-500 AURA';
+        simAuraScore.className = 'text-base text-slate-500';
+
+        const npcStats = [18, 12, 22, 9];
+        statBars.forEach((item, idx) => {
+          item.bar.style.width = npcStats[idx] + '%';
+          item.bar.className = 'h-full bg-slate-400 stat-bar-fill';
+          item.val.textContent = `${npcStats[idx]} / 100`;
+          item.val.className = 'text-slate-500';
+        });
+      } else {
+        btnModeKing.classList.add('bg-slate-900', 'text-amber-300');
+        btnModeKing.classList.remove('text-slate-700', 'hover:bg-slate-100');
+        btnModeNpc.classList.remove('bg-slate-900', 'text-amber-300');
+        btnModeNpc.classList.add('text-slate-700', 'hover:bg-slate-100');
+
+        simRankBadge.textContent = 'RANK: S-TIER PROTAGONIST';
+        simRankBadge.className = 'font-hud text-xs font-bold uppercase bg-amber-300 text-slate-900 px-2.5 py-0.5 border border-slate-900';
+        simJpTag.textContent = 'ハーレム王';
+        simBuildTitle.textContent = 'IKEMEN CLUB 3-PIECE SUIT';
+        simBuildDesc.textContent = 'Structured shoulders, tailored vest taper, silk tie & pocket square. Commands immediate attention the second you enter the frame.';
+        simAuraScore.textContent = '+10,000 AURA';
+        simAuraScore.className = 'text-base text-rose-600';
+
+        const kingStats = [98, 95, 96, 99];
+        const barColors = ['bg-rose-600', 'bg-amber-400', 'bg-slate-900', 'bg-rose-600'];
+        statBars.forEach((item, idx) => {
+          item.bar.style.width = kingStats[idx] + '%';
+          item.bar.className = `h-full ${barColors[idx]} stat-bar-fill`;
+          item.val.textContent = `${kingStats[idx]} / 100`;
+          item.val.className = 'text-rose-600';
+        });
+      }
+    }
+
+    btnModeNpc.addEventListener('click', () => setStatMode('npc'));
+    btnModeKing.addEventListener('click', () => setStatMode('king'));
+
+    /**
+     * 4. Interactive 3-Piece Suit + Bonus Gear Inspector
+     */
+    const loadoutSpecs = [
+      {
+        slot: 'SUIT [01 / 03]',
+        jp: 'テーラードジャケット',
+        retail: 'RETAIL: $260+',
+        title: 'Structured Suit Jacket',
+        desc: 'Engineered with crisp shoulder architecture and a clean V-taper waist so your upper body looks broader and sharper the second you put it on.'
+      },
+      {
+        slot: 'SUIT [02 / 03]',
+        jp: 'テーラードベスト',
+        retail: 'RETAIL: $110+',
+        title: 'Matching Tailored Vest',
+        desc: 'The secret weapon of the three-piece silhouette. Locks in your posture, sharpens your midsection, and keeps you looking lethal even when the jacket comes off.'
+      },
+      {
+        slot: 'SUIT [03 / 03]',
+        jp: 'スラックスパンツ',
+        retail: 'RETAIL: $130+',
+        title: 'Matching Suit Trousers',
+        desc: 'Cut on a modern tailored taper with clean drape—eliminating baggy ankles and giving you a tall, streamlined protagonist stance.'
+      },
+      {
+        slot: 'BONUS GEAR [+]',
+        jp: 'ドレスシャツ',
+        retail: 'RETAIL: $65+',
+        title: 'Complementary Dress Shirt',
+        desc: 'Color-matched to each monthly suit drop with a structured collar that holds its shape under the vest and frames your jawline.'
+      },
+      {
+        slot: 'BONUS GEAR [+]',
+        jp: 'シルクネクタイ',
+        retail: 'RETAIL: $45+',
+        title: 'Silk Tie',
+        desc: 'High-density woven silk selected specifically to contrast and elevate your monthly three-piece colorway without guesswork.'
+      },
+      {
+        slot: 'BONUS GEAR [+]',
+        jp: 'ポケットチーフ',
+        retail: 'RETAIL: $25+',
+        title: 'Silk Pocket Square',
+        desc: 'The subtle upper-chest detail that separates true Ikemen styling from guys wearing a plain off-the-rack rental.'
+      },
+      {
+        slot: 'BONUS GEAR [+]',
+        jp: 'メンズハードウェア',
+        retail: 'RETAIL: $35+',
+        title: 'Menswear Hardware (Cuff-Links or Lapel Pin)',
+        desc: 'Heavy-metal finishing hardware—either sleek cuff-links or a precision lapel pin—to seal the high-status executive look.'
+      },
+      {
+        slot: 'BONUS GEAR [+]',
+        jp: 'ガーメントバッグ',
+        retail: 'RETAIL: $35',
+        title: 'Custom Garment Bag & Cedar Hanger',
+        desc: 'Keep every three-piece loadout dust-free, wrinkle-resistant, and ready for instant deployment in your closet.'
+      }
+    ];
+
+    const loadoutRows = document.querySelectorAll('.loadout-row');
+    const gearSpecBanner = document.getElementById('gear-spec-banner');
+    const closeGearSpecBtn = document.getElementById('close-gear-spec-btn');
+    const inspectorSlotBadge = document.getElementById('inspector-slot-badge');
+    const inspectorJp = document.getElementById('inspector-jp');
+    const inspectorRetail = document.getElementById('inspector-retail');
+    const inspectorTitle = document.getElementById('inspector-title');
+    const inspectorDesc = document.getElementById('inspector-desc');
+
+    loadoutRows.forEach(row => {
+      row.addEventListener('click', () => {
+        const idx = parseInt(row.dataset.slot, 10);
+        const spec = loadoutSpecs[idx];
+        if (!spec) return;
+
+        loadoutRows.forEach(r => r.classList.remove('bg-amber-50'));
+        row.classList.add('bg-amber-50');
+
+        inspectorSlotBadge.textContent = spec.slot;
+        inspectorJp.textContent = spec.jp;
+        inspectorRetail.textContent = spec.retail;
+        inspectorTitle.textContent = spec.title;
+        inspectorDesc.textContent = spec.desc;
+        gearSpecBanner.classList.remove('hidden');
+      });
+    });
+
+    closeGearSpecBtn.addEventListener('click', () => {
+      gearSpecBanner.classList.add('hidden');
+      loadoutRows.forEach(r => r.classList.remove('bg-amber-50'));
+    });
+
+    /**
+     * 5. Interactive Size & Character Class Selector
+     */
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    const ctaButton = document.getElementById('cta-submit');
+    const confirmationMsg = document.getElementById('confirmation-msg');
+    const selectedSizeText = document.getElementById('selected-size-text');
+    const selectedSizeInline = document.getElementById('selected-size-inline');
+    const sizeArchetypeTag = document.getElementById('size-archetype-tag');
+    let currentSize = 'L';
+
+    sizeButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSize = btn.dataset.size;
+        const archetypeLabel = btn.dataset.label;
+
+        // Unselected buttons get the amber hover; the selected one drops it (amber-on-amber is unreadable).
+        sizeButtons.forEach(b => {
+          b.classList.remove('bg-slate-900', 'text-amber-300', 'manga-offset-sm');
+          b.classList.add('bg-white', 'text-slate-900', 'hover:bg-amber-200');
+          b.setAttribute('aria-pressed', 'false');
+        });
+
+        btn.classList.remove('bg-white', 'text-slate-900', 'hover:bg-amber-200');
+        btn.classList.add('bg-slate-900', 'text-amber-300', 'manga-offset-sm');
+        btn.setAttribute('aria-pressed', 'true');
+
+        sizeArchetypeTag.textContent = `CLASS: ${archetypeLabel}`;
+        ctaButton.textContent = `GET A NEW SUIT EVERY MONTH (SIZE ${currentSize}) — $250/MO →`;
+        confirmationMsg.classList.add('hidden');
+      });
+    });
+
+    ctaButton.addEventListener('click', () => {
+      selectedSizeText.textContent = currentSize;
+      selectedSizeInline.textContent = currentSize;
+      confirmationMsg.classList.remove('hidden');
+    });
+
+    /**
+     * 6. Engagement tracking: two custom events, each under ONE event name so GA4 reports a single
+     * row. The resolution is only how often an event is sent; the value rides in a parameter.
+     *  - dwell_time: one event per second of active time (tab visible AND window focused) for the
+     *    first 400s. dwell_seconds is the running total, so in GA4 the event count is total active
+     *    seconds, and dwell_seconds = N counts the visits that stayed active for N seconds.
+     *    GA4 only: wa.js already records active time for SeriouslySimpleAnalytics, whose docs ask
+     *    for at most one automated event per 10s.
+     *  - scroll_depth: one event per 10% of the scrollable page reached (0% = top, 100% = bottom),
+     *    with percent_scrolled = that mark. Sent to GA4 and SeriouslySimpleAnalytics.
+     */
+    const pendingSsaEvents = [];   // wa.js loads deferred, so hold events until its API exists
+    function flushSsaEvents() {
+      const ssa = window.__webAnalytics;
+      if (!ssa || typeof ssa.track !== 'function') return;
+      while (pendingSsaEvents.length) {
+        const [name, params] = pendingSsaEvents.shift();
+        try { ssa.track(name, params); } catch (e) { /* analytics must never break the page */ }
+      }
+    }
+    window.addEventListener('load', flushSsaEvents);
+
+    function sendToGa4(name, params) {
+      try { gtag('event', name, params); } catch (e) { /* analytics must never break the page */ }
+    }
+
+    function sendToSsa(name, params) {
+      pendingSsaEvents.push([name, params]);
+      flushSsaEvents();
+    }
+
+    const DWELL_LIMIT_SECONDS = 400;
+    let dwellSecondsSent = 0;
+    let activeDwellMs = 0;
+    let lastDwellTick = performance.now();
+    let wasWindowActive = isWindowActive();
+
+    function isWindowActive() {
+      return document.visibilityState === 'visible' && document.hasFocus();
+    }
+
+    function tickDwell() {
+      const now = performance.now();
+      // Credit the stretch since the last tick only if the tab was active through it. The 1s cap
+      // keeps a sleeping laptop or a throttled timer from counting time nobody spent here.
+      if (wasWindowActive) activeDwellMs += Math.min(now - lastDwellTick, 1000);
+      lastDwellTick = now;
+      wasWindowActive = isWindowActive();
+
+      while (dwellSecondsSent < DWELL_LIMIT_SECONDS && activeDwellMs >= (dwellSecondsSent + 1) * 1000) {
+        dwellSecondsSent++;
+        sendToGa4('dwell_time', { dwell_seconds: dwellSecondsSent });
+      }
+      if (dwellSecondsSent >= DWELL_LIMIT_SECONDS) {
+        clearInterval(dwellTimer);
+        window.removeEventListener('focus', tickDwell);
+        window.removeEventListener('blur', tickDwell);
+        document.removeEventListener('visibilitychange', tickDwell);
+      }
+    }
+
+    // Focus, blur and tab switches tick immediately, so the 250ms timer only bounds rounding.
+    const dwellTimer = setInterval(tickDwell, 250);
+    window.addEventListener('focus', tickDwell);
+    window.addEventListener('blur', tickDwell);
+    document.addEventListener('visibilitychange', tickDwell);
+
+    let nextScrollMark = 10;
+    let scrollCheckQueued = false;
+
+    function checkScrollDepth() {
+      scrollCheckQueued = false;
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const pct = (window.scrollY / scrollable) * 100;
+      // Half a percent of slack so the very bottom counts as 100% despite sub-pixel scroll offsets.
+      while (nextScrollMark <= 100 && pct + 0.5 >= nextScrollMark) {
+        sendToGa4('scroll_depth', { percent_scrolled: nextScrollMark });
+        sendToSsa('scroll_depth', { percent_scrolled: nextScrollMark });
+        nextScrollMark += 10;
+      }
+      if (nextScrollMark > 100) window.removeEventListener('scroll', onScrollDepth);
+    }
+
+    function onScrollDepth() {
+      if (scrollCheckQueued) return;
+      scrollCheckQueued = true;
+      setTimeout(checkScrollDepth, 100);
+    }
+    window.addEventListener('scroll', onScrollDepth, { passive: true });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ai.agentsemaillist.com | Free Enterprise SMTP Relay for AI Agents</title>
+    <link rel="canonical" href="https://ai.agentemaillist.com/">
+    <meta property="og:url" content="https://ai.agentemaillist.com/">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono for Executive Tech Precision -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        obsidian: '#030508',
+                        slateDark: '#0A0F1A',
+                        goldAccent: '#D4AF37',
+                        goldLight: '#F3E5AB',
+                        cyanPulse: '#00F0FF',
+                        indigoDeep: '#1E1B4B',
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'border-beam': 'borderBeam 4s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-200% 0' },
+                            '100%': { backgroundPosition: '200% 0' },
+                        },
+                        borderBeam: {
+                            '0%': { 'offset-distance': '0%' },
+                            '100%': { 'offset-distance': '100%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS3 Visual Effects -->
+    <style>
+        :root {
+            --mouse-x: 50%;
+            --mouse-y: 50%;
+        }
+
+        body {
+            background-color: #030508;
+            color: #F8FAFC;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Executive Mesh Aurora Background */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 30%, rgba(0, 240, 255, 0.07) 0%, transparent 50%),
+                radial-gradient(circle at 50% 85%, rgba(79, 70, 229, 0.12) 0%, transparent 55%),
+                #030508;
+            filter: contrast(115%);
+        }
+
+        /* Subtle Architectural Grid Overlay */
+        .cyber-grid {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background-size: 64px 64px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+            -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 35%, #000 30%, transparent 100%);
+        }
+
+        /* Interactive Spotlight Card Effect */
+        .spotlight-card {
+            position: relative;
+            background: rgba(10, 15, 26, 0.65);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s ease, box-shadow 0.4s ease;
+            transform-style: preserve-3d;
+        }
+
+        .spotlight-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            padding: 1px;
+            background: radial-gradient(
+                600px circle at var(--card-mouse-x, 50%) var(--card-mouse-y, 50%),
+                rgba(212, 175, 55, 0.45),
+                rgba(0, 240, 255, 0.2),
+                transparent 45%
+            );
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .spotlight-card:hover::before {
+            opacity: 1;
+        }
+
+        .spotlight-card:hover {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.12);
+        }
+
+        /* Metallic Gold Gradient Text */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #FBF5B7 0%, #D4AF37 45%, #AA771C 75%, #F3E5AB 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 6s linear infinite;
+        }
+
+        /* Cyan-Platinum Gradient Text */
+        .text-platinum-gradient {
+            background: linear-gradient(180deg, #FFFFFF 0%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Liquid Glass Button with Sweep Effect */
+        .btn-executive {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #D4AF37 0%, #B48A28 100%);
+            color: #030508;
+            font-weight: 700;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-executive::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -60%;
+            width: 35%;
+            height: 200%;
+            background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.65), transparent);
+            transform: rotate(25deg);
+            transition: all 0.6s ease;
+        }
+
+        .btn-executive:hover::after {
+            left: 130%;
+        }
+
+        .btn-executive:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 35px rgba(212, 175, 55, 0.55), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Glowing Pulse Beacon */
+        .beacon {
+            position: relative;
+        }
+        .beacon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid #00F0FF;
+            animation: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+
+        /* Scroll Reveal Utility */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030508;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+    </style>
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+<!-- Google Tag Manager. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has a Google tag of its own is
+     left alone, so per-property container IDs survive. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQGGW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body class="antialiased selection:bg-goldAccent/30 selection:text-goldLight">
+
+    <!-- Background Layers -->
+    <div class="aurora-bg"></div>
+    <div class="cyber-grid"></div>
+    <canvas id="neural-canvas" class="fixed inset-0 pointer-events-none z-0 opacity-45"></canvas>
+
+    <!-- Top Sovereign Status Bar -->
+    <div class="relative z-40 border-b border-white/10 bg-obsidian/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between text-xs font-mono text-slate-400">
+            <div class="flex items-center space-x-3">
+                <span class="inline-block w-2 h-2 rounded-full bg-cyanPulse beacon"></span>
+                <span class="tracking-wider uppercase text-slate-300">Free SMTP Relay // Autonomous Agent Mail Infrastructure</span>
+            </div>
+            <div>
+                <a href="#access" class="text-goldAccent hover:text-goldLight transition underline underline-offset-4">Provision Free SMTP Credentials &rarr;</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-30 border-b border-white/5 bg-obsidian/70 backdrop-blur-xl transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Brand Identity -->
+            <a href="https://ai.agentemaillist.com/" class="flex items-center space-x-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-goldAccent/20 to-indigoDeep border border-goldAccent/40 flex items-center justify-center shadow-lg group-hover:scale-105 transition-transform">
+                    <svg class="w-5 h-5 text-goldAccent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="font-mono text-sm sm:text-base font-bold tracking-tight text-white">ai.<span class="text-goldAccent">agents</span>emaillist.com</span>
+                    <span class="block text-[10px] uppercase tracking-[0.22em] text-slate-400">Free SMTP Infrastructure for AI</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav -->
+            <nav class="hidden lg:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="#architecture" class="hover:text-goldAccent transition">Executive Overview</a>
+                <a href="#integration" class="hover:text-goldAccent transition">SMTP Integration</a>
+                <a href="#calculator" class="hover:text-goldAccent transition">Infrastructure Savings</a>
+                <a href="#governance" class="hover:text-goldAccent transition">Security &amp; Controls</a>
+            </nav>
+
+            <!-- CTA Button -->
+            <div class="flex items-center space-x-3">
+                <a href="#access" class="btn-executive px-5 py-2.5 rounded-xl text-xs sm:text-sm tracking-wide">
+                    Get Free SMTP Access
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <main class="relative z-10">
+        <section class="pt-16 pb-24 sm:pt-24 sm:pb-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Executive Pitch -->
+                <div class="lg:col-span-7 space-y-8 text-left">
+                    <div class="inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full border border-goldAccent/30 bg-goldAccent/10 backdrop-blur-md">
+                        <span class="text-xs font-mono uppercase tracking-widest text-goldLight font-semibold">Zero-Cost Enterprise Mail Relay for Autonomous Agents</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08]">
+                        <span class="text-platinum-gradient">Equip Your AI Workforce.</span><br>
+                        <span class="text-gold-gradient font-serif italic font-semibold">Free Dedicated SMTP</span><br>
+                        <span class="text-white">Built for Agent Integration.</span>
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl font-light">
+                        Give every autonomous workflow, internal copilot, and customer-facing agent immediate email dispatch capabilities without per-seat licensing overhead. <strong class="text-white font-semibold">ai.agentsemaillist.com</strong> provides a free, zero-friction SMTP server engineered specifically for seamless AI agent integration.
+                    </p>
+
+                    <!-- Primary Action Form -->
+                    <form id="hero-access-form" class="flex flex-col sm:flex-row gap-3 max-w-xl pt-2">
+                        <input 
+                            type="email" 
+                            required 
+                            placeholder="your-work-email@company.com" 
+                            class="flex-1 px-5 py-4 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-goldAccent focus:ring-2 focus:ring-goldAccent/30 transition text-sm"
+                        >
+                        <button type="submit" class="btn-executive px-7 py-4 rounded-xl text-sm whitespace-nowrap cursor-pointer">
+                            Generate Free SMTP Key
+                        </button>
+                    </form>
+                    <p class="text-xs text-slate-500 flex items-center space-x-2">
+                        <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                        <span>Free Tier Forever &bull; Standard TLS/STARTTLS SMTP &bull; Compatible with LangChain, AutoGen &amp; Custom Agents</span>
+                    </p>
+                </div>
+
+                <!-- Right Column: Interactive 3D Floating SMTP Configuration Terminal -->
+                <div class="lg:col-span-5 relative">
+                    <!-- Ambient Glow Behind Card -->
+                    <div class="absolute -inset-4 bg-gradient-to-tr from-goldAccent/20 via-cyanPulse/10 to-indigo-600/20 rounded-3xl blur-2xl opacity-75 animate-pulse-slow"></div>
+                    
+                    <div id="tilt-terminal" class="spotlight-card rounded-2xl p-6 sm:p-7 shadow-2xl border border-white/15 relative overflow-hidden">
+                        <!-- Terminal Header -->
+                        <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+                            </div>
+                            <span class="font-mono text-[11px] text-slate-400 tracking-wider">AGENT_SMTP_CONFIG // TLS 1.3</span>
+                        </div>
+
+                        <!-- Live SMTP Connection Parameters -->
+                        <div class="mt-5 space-y-3.5 font-mono text-xs">
+                            <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10 hover:border-goldAccent/40 transition flex justify-between items-center">
+                                <div>
+                                    <div class="text-[10px] text-slate-400 uppercase">SMTP Relay Host</div>
+                                    <div class="text-goldLight font-semibold text-sm mt-0.5">smtp.agentsemaillist.com</div>
+                                </div>
+                                <button onclick="copySnippet('smtp.agentsemaillist.com')" class="px-2.5 py-1 rounded bg-white/5 hover:bg-goldAccent hover:text-obsidian text-[11px] text-cyanPulse transition cursor-pointer">Copy</button>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <div class="text-[10px] text-slate-400 uppercase">Port / Encryption</div>
+                                    <div class="text-white font-semibold text-sm mt-0.5">587 (STARTTLS)</div>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-white/[0.03] border border-white/10">
+                                    <div class="text-[10px] text-slate-400 uppercase">Pricing Tier</div>
+                                    <div class="text-emerald-400 font-semibold text-sm mt-0.5">$0.00 / Free</div>
+                                </div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-[11px] leading-relaxed text-slate-300 overflow-x-auto">
+<pre><span class="text-slate-500"># Connect any AI Agent via standard SMTP</span>
+SMTP_HOST=<span class="text-goldLight">"smtp.agentsemaillist.com"</span>
+SMTP_PORT=<span class="text-cyanPulse">587</span>
+SMTP_USER=<span class="text-goldLight">"YOUR_AGENT_TOKEN"</span>
+SMTP_TLS=<span class="text-emerald-400">True</span></pre>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Footer Bar -->
+                        <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+                            <span class="text-slate-400">Protocol: <strong class="text-white">RFC 5321 / ESMTP</strong></span>
+                            <button onclick="copySnippet('SMTP_HOST=smtp.agentsemaillist.com\nSMTP_PORT=587\nSMTP_TLS=True')" class="text-cyanPulse hover:text-white font-mono underline underline-offset-4 cursor-pointer transition">
+                                Copy Env Block &circlearrowright;
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXECUTIVE ARCHITECTURE OVERVIEW (BENTO GRID) -->
+        <section id="architecture" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal-on-scroll">
+                <span class="text-xs font-mono uppercase tracking-[0.2em] text-goldAccent">Strategic Infrastructure</span>
+                <h2 class="mt-3 text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight">
+                    Eliminate Seat Taxes on <span class="text-gold-gradient">Autonomous Agents</span>
+                </h2>
+                <p class="mt-4 text-slate-400 text-base sm:text-lg font-light">
+                    Legacy enterprise email suites charge full human seat licenses for every automated worker. Deploy our free SMTP relay so your engineering teams can give every AI agent native email capabilities in minutes.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="spotlight-card rounded-2xl p-8 reveal-on-scroll">
+                    <div class="w-12 h-12 rounded-xl bg-goldAccent/10 border border-goldAccent/30 flex items-center justify-center text-goldAccent mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Universal Agent Compatibility</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Because it speaks pure standard SMTP, your agents don’t need proprietary SDKs. Integrate immediately with Python <code class="text-goldLight">smtplib</code>, NodeMailer, n8n, LangChain, CrewAI, or custom LLM tool-calling pipelines.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="spotlight-card rounded-2xl p-8 reveal-on-scroll" style="transition-delay: 100ms;">
+                    <div class="w-12 h-12 rounded-xl bg-cyanPulse/10 border border-cyanPulse/30 flex items-center justify-center text-cyanPulse mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Zero-Cost Scaling for AI Fleets</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Spin up ten agents or ten thousand micro-agents without triggering procurement bottlenecks or per-mailbox SaaS fees. Built to keep your AI experimentation and production dispatch budget lean.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="spotlight-card rounded-2xl p-8 reveal-on-scroll" style="transition-delay: 200ms;">
+                    <div class="w-12 h-12 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">Isolated Agent Mailboxes</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        Keep autonomous agent traffic cleanly separated from your primary corporate domain reputation. Manage individual API/SMTP credentials per agent with instant revocation controls.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE INTEGRATION BLUEPRINTS -->
+        <section id="integration" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="spotlight-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-white/10 reveal-on-scroll">
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-cyanPulse">Drop-In Agent Tooling</span>
+                        <h2 class="mt-2 text-2xl sm:text-3xl font-bold text-white">Integrate Any AI Agent in 30 Seconds</h2>
+                        <p class="text-slate-400 text-sm mt-1">Select your engineering stack to inspect ready-to-deploy SMTP dispatch code.</p>
+                    </div>
+
+                    <!-- Interactive Stack Tabs -->
+                    <div class="flex flex-wrap gap-2" id="stack-tabs">
+                        <button data-stack="python" class="stack-btn active px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-goldAccent text-obsidian transition cursor-pointer">Python / LangChain</button>
+                        <button data-stack="node" class="stack-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">Node.js / TypeScript</button>
+                        <button data-stack="curl" class="stack-btn px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-white/5 text-slate-300 hover:bg-white/10 transition cursor-pointer">CLI / Curl Test</button>
+                    </div>
+                </div>
+
+                <!-- Code Display Container -->
+                <div class="rounded-2xl border border-white/10 bg-obsidian/80 p-6 relative">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-white/10">
+                        <span id="code-filename" class="font-mono text-xs text-slate-400">agent_mailer.py</span>
+                        <button onclick="copyActiveCode()" class="px-3.5 py-1.5 rounded-lg bg-white/5 hover:bg-goldAccent hover:text-obsidian text-xs font-mono text-cyanPulse transition cursor-pointer">
+                            Copy Integration Code
+                        </button>
+                    </div>
+                    <pre id="code-display" class="font-mono text-xs sm:text-sm text-slate-200 overflow-x-auto leading-relaxed"></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE LICENSE COST AVOIDANCE CALCULATOR -->
+        <section id="calculator" class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center reveal-on-scroll">
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="text-xs font-mono uppercase tracking-widest text-goldAccent">CFO Cost Analysis</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight">
+                        Calculate Your Enterprise Seat Savings
+                    </h2>
+                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                        Estimate how much your organization saves annually by routing autonomous AI agent emails through <span class="text-white font-mono">ai.agentsemaillist.com</span> instead of provisioning paid corporate groupware seats.
+                    </p>
+
+                    <div class="space-y-5 pt-2">
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-slate-300">DEPLOYED AI AGENTS</span>
+                                <span id="agents-val" class="text-goldAccent font-bold">250 Agents</span>
+                            </div>
+                            <input id="agents-slider" type="range" min="10" max="2000" step="10" value="250" class="w-full accent-goldAccent cursor-pointer bg-white/10 rounded-lg h-2">
+                        </div>
+
+                        <div>
+                            <div class="flex justify-between text-xs font-mono mb-2">
+                                <span class="text-slate-300">LEGACY MAILBOX COST / MONTH</span>
+                                <span id="seat-cost-val" class="text-cyanPulse font-bold">$18 / seat</span>
+                            </div>
+                            <input id="seat-cost-slider" type="range" min="6" max="45" step="1" value="18" class="w-full accent-cyanPulse cursor-pointer bg-white/10 rounded-lg h-2">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Live Calculated Impact Card -->
+                <div class="lg:col-span-7">
+                    <div class="spotlight-card rounded-3xl p-8 sm:p-10 border border-goldAccent/30 bg-gradient-to-br from-slateDark/90 to-obsidian">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pb-8 border-b border-white/10">
+                            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <span class="text-xs font-mono text-slate-400 uppercase">Annual Licensing Saved</span>
+                                <div id="annual-savings-output" class="mt-2 text-3xl sm:text-4xl font-extrabold text-gold-gradient font-mono">$54,000</div>
+                                <span class="text-xs text-emerald-400 mt-1 inline-block">100% Reduction in Agent Seat Fees</span>
+                            </div>
+                            <div class="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+                                <span class="text-xs font-mono text-slate-400 uppercase">3-Year Capital Preserved</span>
+                                <div id="three-year-output" class="mt-2 text-3xl sm:text-4xl font-extrabold text-white font-mono">$162,000</div>
+                                <span class="text-xs text-cyanPulse mt-1 inline-block">$0.00 SMTP Relay Cost</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                            <div class="text-xs text-slate-400">
+                                Instant credential provisioning with zero credit card required.
+                            </div>
+                            <a href="#access" class="btn-executive px-6 py-3 rounded-xl text-xs uppercase tracking-wider">
+                                Provision Free Relay
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GOVERNANCE & ENTERPRISE SECURITY -->
+        <section id="governance" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="spotlight-card rounded-3xl p-8 sm:p-12 border border-white/10 reveal-on-scroll">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center space-x-2 text-xs font-mono text-emerald-400 uppercase tracking-widest">
+                            <span>CISO-Ready Architecture</span>
+                            <span>&bull;</span>
+                            <span>TLS Enforced &amp; Rate-Controlled</span>
+                        </div>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white">Built With Guardrails for Autonomous Mail</h3>
+                        <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                            Autonomous agents require strict operational boundaries. <span class="text-white">ai.agentsemaillist.com</span> enforces mandatory STARTTLS encryption, SPF/DKIM alignment, configurable outbound velocity caps, and instant credential kill-switches so your security team retains complete oversight.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3">
+                        <div class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-mono text-slate-300">Mandatory TLS 1.3</span>
+                            <span class="text-xs font-mono text-emerald-400 font-bold">ENFORCED</span>
+                        </div>
+                        <div class="px-5 py-3.5 rounded-xl bg-white/5 border border-white/10 flex items-center justify-between">
+                            <span class="text-xs font-mono text-slate-300">Per-Agent Rate Caps</span>
+                            <span class="text-xs font-mono text-emerald-400 font-bold">ACTIVE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FINAL C-SUITE ACCESS / PROVISIONING SECTION -->
+        <section id="access" class="py-24 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center reveal-on-scroll">
+            <div class="relative rounded-3xl p-8 sm:p-14 border border-goldAccent/40 bg-gradient-to-b from-slateDark/90 via-obsidian to-obsidian shadow-2xl overflow-hidden">
+                <!-- Decorative Top Glow -->
+                <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-1 bg-gradient-to-r from-transparent via-goldAccent to-transparent"></div>
+
+                <span class="text-xs font-mono uppercase tracking-[0.25em] text-goldAccent">Instant Self-Service Provisioning</span>
+                <h2 class="mt-4 text-3xl sm:text-5xl font-bold text-white tracking-tight">
+                    Deploy Your Free Agent<br>SMTP Server Today
+                </h2>
+                <p class="mt-4 text-slate-300 max-w-2xl mx-auto text-sm sm:text-base font-light">
+                    Empower your engineering and operations teams with dedicated SMTP credentials designed for AI agents. No procurement friction, no credit card, and zero per-agent seat fees.
+                </p>
+
+                <form id="bottom-access-form" class="mt-8 max-w-xl mx-auto space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <input type="text" required placeholder="Your Name or Team" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-goldAccent text-sm">
+                        <input type="email" required placeholder="Work Email Address" class="w-full px-4 py-3.5 rounded-xl bg-white/5 border border-white/15 text-white placeholder-slate-400 focus:outline-none focus:border-goldAccent text-sm">
+                    </div>
+                    <button type="submit" class="w-full btn-executive py-4 rounded-xl text-sm uppercase tracking-wider cursor-pointer">
+                        Create Free SMTP Credentials
+                    </button>
+                </form>
+
+                <div class="mt-6 flex flex-wrap items-center justify-center gap-6 text-xs text-slate-500 font-mono">
+                    <span>&check; Free Forever Tier</span>
+                    <span>&check; Standard Port 587 / 465</span>
+                    <span>&check; Immediate Token Issuance</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-white/10 bg-obsidian/90 py-12 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div>
+                <span class="font-mono text-sm font-bold text-white">ai.<span class="text-goldAccent">agents</span>emaillist.com</span>
+                <p class="text-xs text-slate-500 mt-1">&copy; 2026 ai.agentsemaillist.com. Free SMTP Infrastructure for AI Agents.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-6 text-xs text-slate-400">
+                <a href="#architecture" class="hover:text-goldAccent transition">Overview</a>
+                <a href="#integration" class="hover:text-goldAccent transition">SMTP Integration</a>
+                <a href="#governance" class="hover:text-goldAccent transition">Security &amp; Controls</a>
+                <button onclick="copySnippet('smtp.agentsemaillist.com')" class="hover:text-cyanPulse transition cursor-pointer font-mono">Host: smtp.agentsemaillist.com</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CUSTOM EXECUTIVE TOAST NOTIFICATION (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+    <script>
+        // 1. Executive Toast Notification System (Zero alert() usage)
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const accentColor = type === 'success' ? 'border-goldAccent text-goldLight' : 'border-cyanPulse text-cyanPulse';
+            
+            toast.className = `pointer-events-auto max-w-md px-5 py-4 rounded-2xl bg-slateDark/95 backdrop-blur-xl border ${accentColor} shadow-2xl transform translate-y-4 opacity-0 transition-all duration-300 flex items-center space-x-3`;
+            toast.innerHTML = `
+                <span class="w-2.5 h-2.5 rounded-full ${type === 'success' ? 'bg-goldAccent' : 'bg-cyanPulse'} shrink-0"></span>
+                <span class="text-xs sm:text-sm font-medium text-white">${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4200);
+        }
+
+        // 2. Clipboard Helper
+        function copySnippet(text) {
+            const tempArea = document.createElement('textarea');
+            tempArea.value = text;
+            document.body.appendChild(tempArea);
+            tempArea.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempArea);
+            showToast('Copied SMTP configuration to clipboard.', 'info');
+        }
+
+        // 3. Form Submission Handlers
+        document.getElementById('hero-access-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('input[type="email"]').value;
+            showToast(`Free SMTP credentials and setup instructions sent to ${email}.`);
+            this.reset();
+        });
+
+        document.getElementById('bottom-access-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Your free AI Agent SMTP relay credentials have been provisioned. Check your inbox.');
+            this.reset();
+        });
+
+        // 4. Mouse Spotlight & Subtle 3D Tilt on Cards
+        document.querySelectorAll('.spotlight-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                card.style.setProperty('--card-mouse-x', `${x}px`);
+                card.style.setProperty('--card-mouse-y', `${y}px`);
+            });
+        });
+
+        const terminal = document.getElementById('tilt-terminal');
+        if (terminal) {
+            terminal.addEventListener('mousemove', (e) => {
+                const rect = terminal.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                terminal.style.transform = `perspective(1000px) rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+            });
+            terminal.addEventListener('mouseleave', () => {
+                terminal.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+            });
+        }
+
+        // 5. Interactive Integration Code Switcher
+        const codeSnippets = {
+            python: {
+                filename: 'agent_mailer.py',
+                code: `import smtplib
+from email.message import EmailMessage
+
+def dispatch_agent_report(recipient: str, subject: str, body: str):
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = "autonomous-workflow@yourdomain.com"
+    msg["To"] = recipient
+    msg.set_content(body)
+
+    # Connect to free ai.agentsemaillist.com SMTP relay
+    with smtplib.SMTP("smtp.agentsemaillist.com", 587) as server:
+        server.starttls()
+        server.login("YOUR_AGENT_SMTP_USER", "YOUR_AGENT_SMTP_TOKEN")
+        server.send_message(msg)`
+            },
+            node: {
+                filename: 'agentMailer.ts',
+                code: `import nodemailer from 'nodemailer';
+
+const transporter = nodemailer.createTransport({
+  host: 'smtp.agentsemaillist.com',
+  port: 587,
+  secure: false, // Upgrades via STARTTLS
+  auth: {
+    user: process.env.AGENT_SMTP_USER,
+    pass: process.env.AGENT_SMTP_TOKEN,
+  },
+});
+
+export async function sendAgentUpdate(to: string, subject: string, text: string) {
+  return await transporter.sendMail({
+    from: '"Autonomous Agent" <agent@yourdomain.com>',
+    to,
+    subject,
+    text,
+  });
+}`
+            },
+            curl: {
+                filename: 'test_smtp_relay.sh',
+                code: `curl --ssl-reqd \\
+  --url 'smtp://smtp.agentsemaillist.com:587' \\
+  --user 'YOUR_AGENT_SMTP_USER:YOUR_AGENT_SMTP_TOKEN' \\
+  --mail-from 'agent@yourdomain.com' \\
+  --mail-rcpt 'executive@yourdomain.com' \\
+  --upload-file - <<EOF
+From: AI Agent <agent@yourdomain.com>
+To: Executive <executive@yourdomain.com>
+Subject: Autonomous Briefing Ready
+
+Your agent has completed its scheduled analysis via ai.agentsemaillist.com.
+EOF`
+            }
+        };
+
+        let activeStack = 'python';
+
+        function renderCodeSnippet(stack) {
+            activeStack = stack;
+            document.getElementById('code-filename').textContent = codeSnippets[stack].filename;
+            document.getElementById('code-display').textContent = codeSnippets[stack].code;
+        }
+
+        function copyActiveCode() {
+            copySnippet(codeSnippets[activeStack].code);
+        }
+
+        document.querySelectorAll('.stack-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.stack-btn').forEach(b => {
+                    b.classList.remove('bg-goldAccent', 'text-obsidian');
+                    b.classList.add('bg-white/5', 'text-slate-300');
+                });
+                btn.classList.remove('bg-white/5', 'text-slate-300');
+                btn.classList.add('bg-goldAccent', 'text-obsidian');
+                renderCodeSnippet(btn.dataset.stack);
+            });
+        });
+
+        renderCodeSnippet('python');
+
+        // 6. Interactive Seat Savings Calculator
+        const agentsSlider = document.getElementById('agents-slider');
+        const seatCostSlider = document.getElementById('seat-cost-slider');
+
+        function updateSavings() {
+            const agents = parseInt(agentsSlider.value, 10);
+            const seatCost = parseInt(seatCostSlider.value, 10);
+
+            document.getElementById('agents-val').textContent = `${agents.toLocaleString()} Agents`;
+            document.getElementById('seat-cost-val').textContent = `$${seatCost} / seat`;
+
+            const annualSavings = agents * seatCost * 12;
+            const threeYearSavings = annualSavings * 3;
+
+            document.getElementById('annual-savings-output').textContent = `$${annualSavings.toLocaleString()}`;
+            document.getElementById('three-year-output').textContent = `$${threeYearSavings.toLocaleString()}`;
+        }
+
+        agentsSlider.addEventListener('input', updateSavings);
+        seatCostSlider.addEventListener('input', updateSavings);
+
+        // 7. Scroll Reveal Intersection Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.12 });
+
+        document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+        // 8. Ambient Neural Constellation Canvas (Lightweight & Responsive)
+        const canvas = document.getElementById('neural-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class NodeParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vx = (Math.random() - 0.5) * 0.35;
+                this.vy = (Math.random() - 0.5) * 0.35;
+                this.radius = Math.random() * 1.6 + 0.6;
+                this.isGold = Math.random() > 0.65;
+            }
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.isGold ? 'rgba(212, 175, 55, 0.7)' : 'rgba(0, 240, 255, 0.5)';
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 45; i++) {
+            particles.push(new NodeParticle());
+        }
+
+        function animateNetwork() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[i].x - particles[j].x;
+                    const dy = particles[i].y - particles[j].y;
+                    const dist = Math.hypot(dx, dy);
+                    if (dist < 150) {
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(212, 175, 55, ${0.12 * (1 - dist / 150)})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(particles[i].x, particles[i].y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateNetwork);
+        }
+
+        window.onload = () => {
+            animateNetwork();
+        };
+    </script>
+</body>
+</html>

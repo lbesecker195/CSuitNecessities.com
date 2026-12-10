@@ -118,12 +118,43 @@ Plain markdown images work too — `![alt](url "Caption")` auto-links to the pag
 
 ## 6. Analytics
 
-`assets/js/engagement.js` fires to GA4 / GTM / Plausible / PostHog:
+`assets/js/engagement.js` fires to GA4 / GTM / Plausible / PostHog / SeriouslySimpleAnalytics:
 
 - `affiliate_click` — with `affiliate`, `slot` (hero-image, side, sticky, cmp-button, in-content…), `surface` (`image` vs `text`) and `anchor_text`
 - `image_click`, `scroll_depth`, `read_complete`, `time_on_page`
 
 That `surface` field is how you A/B whether images or anchor text are earning the clicks.
+
+### SeriouslySimpleAnalytics
+
+- **Account ID:** `[params.analytics].ssaSiteId` in `hugo.toml` (it's the `data-site` key of the `wa.js` tag in
+  [`layouts/partials/head.html`](layouts/partials/head.html)). Empty = tag off. One tag in the shared head covers
+  every page Hugo *renders*.
+- **`static/` is the exception, and it is handled separately.** Files under `static/` are copied to the site root
+  byte-for-byte; Hugo never opens them, so the shared head cannot reach them. The standalone landing pages live
+  there, so they would otherwise ship untracked. [`tools/inject-analytics.py`](tools/inject-analytics.py) puts the
+  tag in each one, reading the ID from `hugo.toml` so it is still defined in exactly one place.
+  - It is **idempotent** - run it as often as you like. `--check` reports without writing (non-zero exit = a page
+    is missing the tag), which is what you want in CI.
+  - It **never rewrites a page that already has a `wa.js` tag.** Some of these pages belong to other properties
+    and report to their own account: Ikemen-Club uses `acct_sxpmnrkfjk`, not this site's ID. Overwriting that
+    would quietly send another business's traffic to the wrong dashboard.
+  - Pointed at a directory other than `static/` it only touches passthrough pages (ones whose directory also
+    exists under `static/`), so it cannot hand-edit Hugo output in `public/` - that output is regenerated every
+    build and editing it by hand only creates drift.
+  - **It runs automatically** from [`.githooks/pre-commit`](.githooks/pre-commit): add a landing page, commit, and
+    it is tagged. Only files you had already staged get re-staged. A fresh clone needs
+    `git config core.hooksPath .githooks` once.
+- **Not loaded under `hugo server`.** `wa.js` does not filter localhost, so a dev preview would otherwise count as real
+  visits. To test it locally, serve a production build (`hugo --gc --minify`) statically instead.
+- **Two complementary records per affiliate click.** SSA auto-captures every off-site click on mousedown
+  (`k=outbound`, with the element's `data-cta` slot and `data-affiliate` product attached — no code needed).
+  `engagement.js` *also* sends the named custom events `affiliate_click`, `image_click` and `read_complete` through
+  `window.__webAnalytics.track()`. Use the custom `affiliate_click` for **image vs text** (`surface`); the auto click
+  for raw outbound counts by host.
+- **Deliberately not forwarded:** `scroll_depth` and `time_on_page` — SSA already measures max scroll and
+  dwell/engaged time itself, so sending them would only add duplicate rows. Change `SSA_EVENTS` in `engagement.js` to
+  forward more.
 
 ## 7. Images
 

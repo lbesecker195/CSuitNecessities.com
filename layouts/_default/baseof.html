@@ -18,8 +18,22 @@
 
   {{ partial "sticky-cta.html" . }}
 
-  {{ $js := resources.Get "js/engagement.js" | js.Build (dict "minify" true) }}
-  <script src="{{ $js.RelPermalink }}" defer
+  {{/* Fingerprinted, like the stylesheet in head.html, so the filename changes
+       whenever the file does. Served unfingerprinted this used to ship from
+       /js/engagement.js with no Cache-Control at all -- only ETag and
+       Last-Modified -- so a deploy reached returning readers whenever their
+       browser next chose to revalidate, and a fixed measurement bug could sit
+       unapplied for a visit or two. A content hash in the name makes every
+       deploy immediate and lets the file be cached hard and forever.
+
+       The old /js/engagement.js is deliberately LEFT on the server rather than
+       deleted: HTML here carries no Cache-Control either, so a reader holding a
+       cached page still asks for that exact path, and it drives the reading
+       progress bar, sticky CTA, back-to-top and TOC scroll-spy as well as the
+       analytics. It is frozen at the current good version and is only reachable
+       from stale HTML, so it can be removed once that HTML has aged out. */}}
+  {{ $js := resources.Get "js/engagement.js" | js.Build (dict "minify" true) | resources.Fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer
           data-ev-image="{{ site.Params.analytics.imageClickEvent }}"
           data-ev-anchor="{{ site.Params.analytics.anchorClickEvent }}"
           data-ev-scroll="{{ site.Params.analytics.scrollDepthEvent }}"

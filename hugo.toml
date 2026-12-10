@@ -2,7 +2,7 @@
 #  C-Suite Recurring Affiliate — Hugo configuration
 #  Layout goal: maximize CTR on images + anchor text, maximize dwell time.
 # =============================================================================
-baseURL = "https://www.CSuitNecessities.com/"
+baseURL = "https://csuitenecessities.com/"
 locale = "en-us"
 title = "C-Suit Necessities"
 enableRobotsTXT = true
@@ -73,8 +73,18 @@ enableGitInfo = false
   relatedCount = 6
   showReadNext = true
   autoAppendFaqSchema = true
-  # Analytics event names (wire these to GA4 / Plausible / PostHog)
+  # Analytics event names (wire these to GA4 / Plausible / PostHog / SeriouslySimpleAnalytics)
   [params.analytics]
+    # SeriouslySimpleAnalytics account ID (the data-site key of the wa.js tag in layouts/partials/head.html).
+    # Empty = tag off. The tag is also skipped under `hugo server` so local previews don't count as visits.
+    ssaSiteId = "acct_ssl8gfuynd"
+    # Google Tag Manager container (the id of the gtm.js tag in layouts/partials/head.html,
+    # and the one tools/inject-analytics.py puts on the pages under static/).
+    # Empty = tag off. Also skipped under `hugo server` so previews stay out of GA4.
+    # GA4 lives INSIDE this container, not in the page. The container is configured
+    # for property G-DWPXPQP809; the page's own gtag.js for the older G-BL273NJ30V
+    # was removed, so that property no longer receives data.
+    gtmContainerId = "GTM-WRQGGW3W"
     imageClickEvent = "image_click"
     anchorClickEvent = "affiliate_click"
     scrollDepthEvent = "scroll_depth"

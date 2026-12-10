@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CSuiteMailer.com — Real-Time Executive Inbox Exchange</title>
+    <link rel="canonical" href="https://csuitemailer.com/">
+    <meta property="og:url" content="https://csuitemailer.com/">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Instrument Serif', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#0B0F19',
+            paper: '#FAF9F6',
+            cream: '#F3F1EC',
+            ink: '#111827',
+            muted: '#4B5563',
+            hairline: '#D6D3CD',
+            crimson: '#991B1B',
+            emerald: '#065F46',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Subtle Architectural Grid */
+    .grid-bg {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(17, 24, 39, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(17, 24, 39, 0.04) 1px, transparent 1px);
+    }
+
+    /* Authentic Stock Market Tape Ticker */
+    @keyframes tapeScroll {
+      0% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .tape-track {
+      display: flex;
+      width: max-content;
+      animation: tapeScroll 24s linear infinite;
+      will-change: transform;
+    }
+    .tape-container:hover .tape-track {
+      animation-play-state: paused;
+    }
+
+    /* Smooth sub-header collapse without layout jump */
+    .sub-masthead-wrap {
+      display: grid;
+      grid-template-rows: 1fr;
+      opacity: 1;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    body.is-scrolled .sub-masthead-wrap {
+      grid-template-rows: 0fr;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .sub-masthead-inner {
+      overflow: hidden;
+    }
+
+    /* Custom Scrollable Creative Canvas */
+    .creative-scroll::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    .creative-scroll::-webkit-scrollbar-track {
+      background: #F1F3F4;
+      border-left: 1px solid #DADCE0;
+    }
+    .creative-scroll::-webkit-scrollbar-thumb {
+      background: #BDC1C6;
+      border-radius: 999px;
+    }
+
+    /* CSS3 Transitions & Choreographed Micro-Interactions */
+    .ease-editorial {
+      transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slide-Fill Primary Button */
+    .btn-editorial {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    }
+    .btn-editorial::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #FCD34D;
+      transform: translateY(101%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+    .btn-editorial:hover::after {
+      transform: translateY(0%);
+    }
+    .btn-editorial:hover {
+      color: #0B0F19;
+    }
+    .btn-editorial > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Arrow Nudging */
+    .arrow-nudge {
+      display: inline-block;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .group:hover .arrow-nudge,
+    a:hover .arrow-nudge,
+    button:hover .arrow-nudge {
+      transform: translateX(4px);
+    }
+
+    /* Ledger Row Interactive Reveal */
+    .ledger-row {
+      position: relative;
+      transition: background-color 0.3s cubic-bezier(0.22, 1, 0.36, 1), padding-left 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ledger-row::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      background-color: #111827;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ledger-row:hover::before {
+      transform: scaleY(1);
+    }
+
+    /* Scroll-Reveal Choreographed Stagger */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Blueprint Highlight & Spec Card Transitions */
+    .blueprint-slot {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .blueprint-slot.is-highlighted {
+      transform: scale(1.015);
+      box-shadow: 0 10px 25px -5px rgba(17, 24, 39, 0.16);
+    }
+
+    /* Protocol Step Card Hover */
+    .protocol-card {
+      transition: background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .protocol-card:hover .step-num {
+      transform: translateX(6px);
+      color: #111827;
+    }
+    .step-num {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.3s ease;
+    }
+
+    /* Grey-bar editorial lines */
+    .grey-bar {
+      background-color: #D4D4D8;
+      border-radius: 2px;
+    }
+    .grey-bar-dark {
+      background-color: #A1A1AA;
+      border-radius: 2px;
+    }
+  </style>
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+<!-- Google Tag Manager. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has a Google tag of its own is
+     left alone, so per-property container IDs survive. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQGGW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body class="bg-paper text-ink font-sans antialiased selection:bg-ink selection:text-paper overflow-x-hidden">
+
+  <!-- Sticky Stock-Market Ticker Header (Sub-Header Drops Cleanly on Scroll) -->
+  <header id="site-header" class="sticky top-0 z-50 bg-obsidian text-paper border-b border-stone-800">
+    <!-- Continuous Stock-Market Ticker Tape -->
+    <div class="tape-container overflow-hidden bg-[#060911] h-10 flex items-center select-none">
+      <div class="tape-track font-mono text-xs uppercase tracking-widest items-center">
+        <!-- Tape Sequence 1 -->
+        <div class="flex items-center gap-6 px-4 whitespace-nowrap">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            MON // CEOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            TUE // CROs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            WED // CTOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            THU // CFOs &amp; COOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+            <span class="w-1.5 h-1.5 bg-amber-300"></span>
+            FRI // ALL 'OBV 'EM
+          </span>
+          <span class="text-stone-700">|</span>
+        </div>
+
+        <!-- Tape Sequence 2 -->
+        <div class="flex items-center gap-6 px-4 whitespace-nowrap" aria-hidden="true">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            MON // CEOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            TUE // CROs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            WED // CTOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            THU // CFOs &amp; COOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+            <span class="w-1.5 h-1.5 bg-amber-300"></span>
+            FRI // ALL 'OBV 'EM
+          </span>
+          <span class="text-stone-700">|</span>
+        </div>
+
+        <!-- Tape Sequence 3 -->
+        <div class="flex items-center gap-6 px-4 whitespace-nowrap" aria-hidden="true">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            MON // CEOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            TUE // CROs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            WED // CTOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            THU // CFOs &amp; COOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+            <span class="w-1.5 h-1.5 bg-amber-300"></span>
+            FRI // ALL 'OBV 'EM
+          </span>
+          <span class="text-stone-700">|</span>
+        </div>
+
+        <!-- Tape Sequence 4 -->
+        <div class="flex items-center gap-6 px-4 whitespace-nowrap" aria-hidden="true">
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            MON // CEOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            TUE // CROs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            WED // CTOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-emerald-400 font-bold">
+            <span class="w-1.5 h-1.5 bg-emerald-400"></span>
+            THU // CFOs &amp; COOs
+          </span>
+          <span class="text-stone-700">|</span>
+
+          <span class="inline-flex items-center gap-1.5 text-amber-300 font-bold">
+            <span class="w-1.5 h-1.5 bg-amber-300"></span>
+            FRI // ALL 'OBV 'EM
+          </span>
+          <span class="text-stone-700">|</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible Sub-Header (Drops Away on Scroll, Leaving Ticker Following) -->
+    <div class="sub-masthead-wrap border-t border-stone-800 bg-obsidian">
+      <div class="sub-masthead-inner">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 h-14 flex items-center justify-between">
+          <a href="https://csuitemailer.com/" class="flex items-center gap-3 group">
+            <div class="w-7 h-7 bg-paper text-obsidian flex items-center justify-center font-serif text-lg italic font-bold transition-transform duration-300 ease-editorial group-hover:scale-105">
+              C
+            </div>
+            <div class="flex items-baseline gap-2.5">
+              <span class="font-bold tracking-tight text-sm sm:text-base text-white transition-colors duration-200 group-hover:text-amber-300">CSuiteMailer.com</span>
+              <span class="hidden md:inline-block font-mono text-[10px] text-stone-400 uppercase tracking-widest">// LIVE AD EXCHANGE</span>
+            </div>
+          </a>
+
+          <nav class="hidden lg:flex items-center gap-7 text-[11px] font-mono uppercase tracking-wider text-stone-300">
+            <a href="#lineup" class="relative py-1 hover:text-amber-300 transition-colors duration-200 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-amber-300 hover:after:w-full after:transition-all after:duration-300">01 / Weekly Lineup</a>
+            <a href="#placements" class="relative py-1 hover:text-amber-300 transition-colors duration-200 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-amber-300 hover:after:w-full after:transition-all after:duration-300">02 / Inbox Blueprint</a>
+            <a href="#how-it-works" class="relative py-1 hover:text-amber-300 transition-colors duration-200 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1px] after:bg-amber-300 hover:after:w-full after:transition-all after:duration-300">03 / How It Works</a>
+          </nav>
+
+          <div class="flex items-center gap-2.5">
+            <a href="#lineup" class="hidden sm:inline-block font-mono text-[11px] uppercase tracking-wider px-3.5 py-2 border border-stone-700 text-stone-200 hover:border-white hover:text-white transition-all duration-200">
+              View Audience Metrics
+            </a>
+            <a href="https://csuitemailer.com/#auction" class="font-mono text-[11px] uppercase tracking-wider font-bold px-4 py-2 bg-amber-300 text-obsidian hover:bg-white transition-colors duration-200">
+              Join Today’s Auction
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section: Editorial Broadsheet + Identical Gmail-Style Scrollable Top Creative -->
+  <section class="grid-bg border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
+        
+        <!-- Left Column: Editorial Headline & Copy -->
+        <div class="lg:col-span-6 lg:sticky lg:top-16 reveal-on-scroll is-visible">
+          <div class="inline-flex items-center gap-2.5 border border-ink bg-white px-3.5 py-1.5 mb-6 transition-colors duration-300 hover:bg-cream">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-widest text-ink">CSuiteMailer.com // Daily Executive Briefs</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl text-ink leading-[0.95] tracking-tight">
+            Get Inboxed, Where<br>
+            <em class="italic">Decisions</em> Are Made.
+          </h1>
+
+          <p class="mt-6 text-lg text-muted max-w-xl leading-relaxed font-normal">
+            Reach verified C-Suite executives every weekday with zero ad bloat. Bid in real-time on the exact day your message matters most—putting your brand front and center before the boardroom wakes up.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="https://csuitemailer.com/#auction" class="btn-editorial group inline-flex items-center justify-center gap-3 bg-ink text-paper border border-ink font-mono text-xs uppercase tracking-widest font-semibold px-7 py-4">
+              <span>Join Today’s Auction</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+            <a href="#lineup" class="inline-flex items-center justify-center bg-white text-ink border border-ink font-mono text-xs uppercase tracking-widest font-semibold px-7 py-4 hover:bg-cream transition-colors duration-200">
+              View Audience Metrics
+            </a>
+          </div>
+
+          <!-- Trust Strip -->
+          <div class="mt-9 pt-6 border-t border-hairline flex flex-wrap items-center gap-x-7 gap-y-2 text-xs font-mono text-muted">
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-ink"></span>
+              <span>DAY-OF SPOT AUCTIONS</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-ink"></span>
+              <span>ROLE-ISOLATED SENDS</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-1.5 h-1.5 bg-ink"></span>
+              <span>ZERO AD BLOAT</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Identical Gmail-Style Top Creative -->
+        <div class="lg:col-span-6 reveal-on-scroll is-visible" style="transition-delay: 120ms;">
+          <div class="bg-[#F6F8FC] border border-[#DADCE0] rounded-xl overflow-hidden flex flex-col max-h-[640px] shadow-sm">
+            <!-- Gmail Message Header Chrome (No Logo) -->
+            <div class="bg-white border-b border-[#E0E0E0] px-5 py-3.5 shrink-0">
+              <div class="text-base font-normal text-[#202124] mb-2.5">
+                Morning Executive Dispatch — Daily Decision Brief
+              </div>
+              <div class="flex items-start gap-3">
+                <div class="w-8 h-8 rounded-full bg-[#E8EAED] text-[#3C4043] flex items-center justify-center font-sans text-xs font-semibold shrink-0 mt-0.5">
+                  CS
+                </div>
+                <div class="flex-1 min-w-0 font-sans text-xs space-y-1">
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[#5F6368] w-14 shrink-0">from:</span>
+                    <span class="font-semibold text-[#202124] truncate">briefings@csuitemailer.com</span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[#5F6368] w-14 shrink-0">to:</span>
+                    <span class="text-[#202124] truncate">c-suite@executive-inbox.com</span>
+                  </div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-[#5F6368] w-14 shrink-0">subject:</span>
+                    <span class="font-medium text-[#202124] truncate">Morning Executive Dispatch — Daily Decision Brief</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scrollable Gmail Message Body -->
+            <div class="creative-scroll overflow-y-auto bg-white p-5 sm:p-6">
+              <!-- Grey-Barred Title & Subtitle -->
+              <div class="border-b border-[#E0E0E0] pb-3.5 mb-5 flex items-end justify-between select-none">
+                <div class="space-y-1.5 w-3/4">
+                  <div class="grey-bar h-2 w-28"></div>
+                  <div class="grey-bar-dark h-5 w-52"></div>
+                </div>
+                <div class="grey-bar h-2.5 w-20"></div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-start">
+                <!-- Left Column: 2 News Sections Above Centerpiece + Centerpiece Ad + 3 News Sections Below Centerpiece -->
+                <div class="sm:col-span-7 space-y-4">
+                  <!-- News Section 1 Above Centerpiece -->
+                  <div class="border-b border-[#E0E0E0] pb-3 select-none">
+                    <div class="grey-bar h-2 w-20 mb-2"></div>
+                    <div class="grey-bar-dark h-3 w-11/12 mb-1.5"></div>
+                    <div class="grey-bar h-2 w-full"></div>
+                  </div>
+
+                  <!-- News Section 2 Above Centerpiece -->
+                  <div class="border-b border-[#E0E0E0] pb-3 select-none">
+                    <div class="grey-bar h-2 w-24 mb-2"></div>
+                    <div class="grey-bar-dark h-3 w-4/5 mb-1.5"></div>
+                    <div class="grey-bar h-2 w-10/12"></div>
+                  </div>
+
+                  <!-- Centerpiece Ad Slot -->
+                  <div class="border-2 border-ink bg-amber-50 p-4">
+                    <div class="flex items-center justify-between mb-2">
+                      <span class="font-mono text-[10px] font-bold uppercase tracking-wider bg-ink text-paper px-2 py-0.5">1. CENTERPIECE</span>
+                      <span class="font-mono text-[10px] font-bold text-crimson">1 SPOT</span>
+                    </div>
+                    <h2 class="font-serif text-xl text-ink leading-tight mb-2.5">
+                      Sponsor Headline Above Hero Image
+                    </h2>
+                    <div class="w-full h-24 bg-obsidian border border-ink mb-2.5 flex items-center justify-center px-3 text-center">
+                      <span class="font-mono text-[10px] uppercase tracking-widest text-amber-300">
+                        HERO IMAGE CREATIVE
+                      </span>
+                    </div>
+                    <div class="space-y-1.5 text-[11px] text-ink/90 leading-snug mb-3">
+                      <p>First paragraph of native executive copy right in the main editorial flow.</p>
+                      <p>Second paragraph of high-intent value copy for decision-makers.</p>
+                    </div>
+                    <span class="block w-full text-center bg-ink text-paper font-mono text-[10px] font-bold uppercase tracking-widest py-2">
+                      CTA Button &rarr;
+                    </span>
+                  </div>
+
+                  <!-- 3 Sections Under the Centerpiece Ad -->
+                  <div class="space-y-3.5 pt-1 select-none">
+                    <div class="border-b border-[#E0E0E0] pb-3">
+                      <div class="grey-bar h-2 w-20 mb-1.5"></div>
+                      <div class="grey-bar-dark h-3 w-10/12 mb-1.5"></div>
+                      <div class="grey-bar h-2 w-full"></div>
+                    </div>
+                    <div class="border-b border-[#E0E0E0] pb-3">
+                      <div class="grey-bar h-2 w-24 mb-1.5"></div>
+                      <div class="grey-bar-dark h-3 w-9/12 mb-1.5"></div>
+                      <div class="grey-bar h-2 w-11/12"></div>
+                    </div>
+                    <div>
+                      <div class="grey-bar h-2 w-20 mb-1.5"></div>
+                      <div class="grey-bar-dark h-3 w-4/5 mb-1.5"></div>
+                      <div class="grey-bar h-2 w-full"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Right Column: 10 Right Rail Ads (1 Featured + 9 Grey-Barred) -->
+                <div class="sm:col-span-5 sm:border-l sm:border-[#E0E0E0] sm:pl-4 space-y-2.5">
+                  <div class="border-b border-[#E0E0E0] pb-1.5 select-none">
+                    <div class="grey-bar-dark h-2 w-20"></div>
+                  </div>
+
+                  <!-- Rail Ad #1 -->
+                  <div class="border-2 border-ink bg-emerald-50/70 p-2 flex flex-col items-center text-center">
+                    <div class="w-[88px] h-[88px] bg-white border-2 border-dashed border-ink flex flex-col items-center justify-center p-1">
+                      <span class="font-mono text-[10px] font-bold text-ink">150&times;150px</span>
+                      <span class="font-mono text-[7px] uppercase text-muted">THUMBNAIL</span>
+                    </div>
+                    <span class="mt-1.5 text-[10px] font-semibold text-ink underline leading-tight">
+                      One-line anchor text &rarr;
+                    </span>
+                  </div>
+
+                  <!-- Rail Ads #2-#10 -->
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-20"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-16"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-20"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-16"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-20"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-16"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-20"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-16"></div>
+                  </div>
+                  <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center select-none">
+                    <div class="w-12 h-12 grey-bar mb-1"></div>
+                    <div class="grey-bar-dark h-1.5 w-20"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 01: The Weekly Lineup -->
+  <section id="lineup" class="py-20 md:py-28 border-b border-hairline bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-14 reveal-on-scroll">
+        <div class="lg:col-span-7">
+          <span class="font-mono text-xs font-semibold uppercase tracking-widest text-muted block mb-3">01 / The Weekly Lineup</span>
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02]">
+            Precision Targeting, Built Into the Calendar.
+          </h2>
+        </div>
+        <div class="lg:col-span-5">
+          <p class="text-base sm:text-lg text-muted leading-relaxed">
+            We don’t blast generic lists. Every weekday is dedicated to a specific seat at the executive table, ensuring high open rates, zero noise, and immediate relevance.
+          </p>
+        </div>
+      </div>
+
+      <!-- High-Contrast Editorial Ledger -->
+      <div class="border-t-2 border-b-2 border-ink divide-y divide-hairline bg-white reveal-on-scroll">
+        
+        <!-- Row 1: Monday -->
+        <div class="ledger-row group grid grid-cols-1 md:grid-cols-12 items-center p-6 md:px-8 md:py-7 hover:bg-cream/80 hover:md:pl-10 gap-4">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-widest text-muted">
+            01 // MONDAY
+          </div>
+          <div class="md:col-span-3">
+            <span class="font-serif text-3xl text-ink">10k+ CEOs</span>
+          </div>
+          <div class="md:col-span-5 text-sm sm:text-base text-muted">
+            Vision, M&amp;A, market shifts, and board-level strategy.
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <a href="https://csuitemailer.com/#auction" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold border border-ink px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors duration-200">
+              <span>Bid Monday</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 2: Tuesday -->
+        <div class="ledger-row group grid grid-cols-1 md:grid-cols-12 items-center p-6 md:px-8 md:py-7 hover:bg-cream/80 hover:md:pl-10 gap-4">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-widest text-muted">
+            02 // TUESDAY
+          </div>
+          <div class="md:col-span-3">
+            <span class="font-serif text-3xl text-ink">10k+ CROs</span>
+          </div>
+          <div class="md:col-span-5 text-sm sm:text-base text-muted">
+            Pipeline velocity, enterprise sales tools, and revenue growth.
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <a href="https://csuitemailer.com/#auction" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold border border-ink px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors duration-200">
+              <span>Bid Tuesday</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 3: Wednesday -->
+        <div class="ledger-row group grid grid-cols-1 md:grid-cols-12 items-center p-6 md:px-8 md:py-7 hover:bg-cream/80 hover:md:pl-10 gap-4">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-widest text-muted">
+            03 // WEDNESDAY
+          </div>
+          <div class="md:col-span-3">
+            <span class="font-serif text-3xl text-ink">10k+ CTOs</span>
+          </div>
+          <div class="md:col-span-5 text-sm sm:text-base text-muted">
+            Infrastructure, AI integration, security, and tech stack ROI.
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <a href="https://csuitemailer.com/#auction" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold border border-ink px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors duration-200">
+              <span>Bid Wednesday</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 4: Thursday -->
+        <div class="ledger-row group grid grid-cols-1 md:grid-cols-12 items-center p-6 md:px-8 md:py-7 hover:bg-cream/80 hover:md:pl-10 gap-4">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-widest text-muted">
+            04 // THURSDAY
+          </div>
+          <div class="md:col-span-3">
+            <span class="font-serif text-3xl text-ink">20k+ CFOs &amp; COOs</span>
+          </div>
+          <div class="md:col-span-5 text-sm sm:text-base text-muted">
+            Margin optimization, operational efficiency, and risk management.
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <a href="https://csuitemailer.com/#auction" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold border border-ink px-3.5 py-2 hover:bg-ink hover:text-paper transition-colors duration-200">
+              <span>Bid Thursday</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Row 5: Friday (Highlighted Flagship Send) -->
+        <div class="group grid grid-cols-1 md:grid-cols-12 items-center p-6 md:px-8 md:py-8 bg-obsidian text-paper transition-colors duration-300 hover:bg-[#131929] gap-4">
+          <div class="md:col-span-2 font-mono text-xs uppercase tracking-widest text-amber-300">
+            05 // FRIDAY
+          </div>
+          <div class="md:col-span-3">
+            <span class="font-serif text-3xl sm:text-4xl text-white tracking-tight">All ALL 'OBV 'EM</span>
+          </div>
+          <div class="md:col-span-5 text-sm sm:text-base text-stone-300">
+            The executive wrap-up. Every C-Suite tier in one high-impact send.
+          </div>
+          <div class="md:col-span-2 md:text-right">
+            <a href="https://csuitemailer.com/#auction" class="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider font-semibold bg-amber-300 text-obsidian px-3.5 py-2 hover:bg-white transition-colors duration-200">
+              <span>Bid Friday</span>
+              <span class="arrow-nudge">&rarr;</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Ad Placements & Real-Time Bidding -->
+  <section id="placements" class="py-20 md:py-28 border-b border-hairline bg-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="max-w-3xl mb-14 reveal-on-scroll">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-muted block mb-3">02 / Ad Placements &amp; Real-Time Bidding</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02]">
+          One Day. Zero Long-Term Lock-Ins.
+        </h2>
+        <p class="mt-5 text-base sm:text-lg text-muted leading-relaxed">
+          Forget six-figure sponsorships and six-month contracts. Our day-of auction puts you in control of your budget and your timing. Bid at dawn, land in their inbox by morning.
+        </p>
+      </div>
+
+      <!-- Interactive Newsletter Anatomy + Placement Breakdown -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left 7 Cols: Identical Gmail-Style Scrollable Mock Newsletter Blueprint -->
+        <div class="lg:col-span-7 bg-[#F6F8FC] border border-[#DADCE0] rounded-xl overflow-hidden flex flex-col max-h-[680px] shadow-sm reveal-on-scroll">
+          <!-- Gmail Message Header Chrome (No Logo) -->
+          <div class="bg-white border-b border-[#E0E0E0] px-5 py-3.5 shrink-0">
+            <div class="text-base font-normal text-[#202124] mb-2.5">
+              Morning Executive Dispatch — Daily Decision Brief
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="w-8 h-8 rounded-full bg-[#E8EAED] text-[#3C4043] flex items-center justify-center font-sans text-xs font-semibold shrink-0 mt-0.5">
+                CS
+              </div>
+              <div class="flex-1 min-w-0 font-sans text-xs space-y-1">
+                <div class="flex items-baseline gap-2">
+                  <span class="text-[#5F6368] w-14 shrink-0">from:</span>
+                  <span class="font-semibold text-[#202124] truncate">briefings@csuitemailer.com</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-[#5F6368] w-14 shrink-0">to:</span>
+                  <span class="text-[#202124] truncate">c-suite@executive-inbox.com</span>
+                </div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-[#5F6368] w-14 shrink-0">subject:</span>
+                  <span class="font-medium text-[#202124] truncate">Morning Executive Dispatch — Daily Decision Brief</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="creative-scroll overflow-y-auto bg-white p-6 sm:p-8">
+            <!-- Grey-Barred Masthead Title, Subtitle & Issue Number -->
+            <div class="border-b border-[#E0E0E0] pb-4 mb-6 flex items-end justify-between select-none">
+              <div class="w-3/4 space-y-2">
+                <div class="grey-bar h-2.5 w-36"></div>
+                <div class="grey-bar-dark h-6 w-64"></div>
+              </div>
+              <div class="grey-bar h-3 w-24"></div>
+            </div>
+
+            <!-- Two-Column Newsletter Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-6">
+              
+              <!-- Main Editorial Flow (8 cols) -->
+              <div class="sm:col-span-8 space-y-5">
+                
+                <!-- Grey-Barred News Section 1 Above Centerpiece -->
+                <div class="border-b border-[#E0E0E0] pb-4 select-none">
+                  <div class="grey-bar h-2 w-24 mb-2.5"></div>
+                  <div class="grey-bar-dark h-3.5 w-11/12 mb-2"></div>
+                  <div class="grey-bar h-2 w-full mb-1.5"></div>
+                  <div class="grey-bar h-2 w-10/12"></div>
+                </div>
+
+                <!-- Grey-Barred News Section 2 Above Centerpiece -->
+                <div class="border-b border-[#E0E0E0] pb-4 select-none">
+                  <div class="grey-bar h-2 w-28 mb-2.5"></div>
+                  <div class="grey-bar-dark h-3.5 w-4/5 mb-2"></div>
+                  <div class="grey-bar h-2 w-full mb-1.5"></div>
+                  <div class="grey-bar h-2 w-9/12"></div>
+                </div>
+
+                <!-- Centerpiece Ad Slot: Title Above Hero Image, Two Paragraphs, CTA Button at Bottom -->
+                <div id="blueprint-centerpiece" onmouseenter="highlightSlot('centerpiece')" onmouseleave="clearHighlight()" class="blueprint-slot border-2 border-ink bg-amber-50 p-5">
+                  <div class="flex items-center justify-between mb-2.5">
+                    <span class="font-mono text-[10px] font-bold uppercase tracking-widest bg-ink text-paper px-2 py-0.5">1. CENTERPIECE</span>
+                    <span class="font-mono text-[10px] font-bold text-crimson">1 SPOT AVAILABLE</span>
+                  </div>
+
+                  <!-- Title ABOVE the Hero Image -->
+                  <h4 class="font-serif text-2xl text-ink leading-tight mb-3">
+                    Sponsor Headline Above Hero Image
+                  </h4>
+
+                  <!-- Centerpiece Hero Image Frame -->
+                  <div class="w-full h-32 bg-obsidian border border-ink mb-3.5 relative overflow-hidden flex flex-col items-center justify-center p-4 text-center">
+                    <svg class="w-full h-full absolute inset-0 opacity-20" viewBox="0 0 400 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <line x1="0" y1="35" x2="400" y2="35" stroke="#FAF9F6" stroke-width="1"/>
+                      <line x1="0" y1="70" x2="400" y2="70" stroke="#FAF9F6" stroke-width="1"/>
+                      <line x1="0" y1="105" x2="400" y2="105" stroke="#FAF9F6" stroke-width="1"/>
+                      <line x1="100" y1="0" x2="100" y2="140" stroke="#FAF9F6" stroke-width="1"/>
+                      <line x1="200" y1="0" x2="200" y2="140" stroke="#FAF9F6" stroke-width="1"/>
+                      <line x1="300" y1="0" x2="300" y2="140" stroke="#FAF9F6" stroke-width="1"/>
+                      <polyline points="20,115 95,88 165,94 245,45 315,52 380,20" stroke="#FCD34D" stroke-width="2.5" fill="none"/>
+                    </svg>
+                    <span class="relative z-10 font-mono text-[10px] uppercase tracking-widest text-amber-300 border border-amber-300/50 bg-obsidian/90 px-2.5 py-1">
+                      HERO IMAGE CREATIVE
+                    </span>
+                  </div>
+
+                  <!-- Two Paragraphs -->
+                  <div class="space-y-2 text-xs text-ink/90 leading-relaxed mb-4">
+                    <p>
+                      First paragraph of native executive copy right in the main editorial flow.
+                    </p>
+                    <p>
+                      Second paragraph of high-intent value copy for decision-makers.
+                    </p>
+                  </div>
+
+                  <!-- CTA Button at the Bottom of the Ad -->
+                  <div>
+                    <span class="inline-block w-full text-center bg-ink text-paper font-mono text-[11px] font-bold uppercase tracking-widest py-2.5 px-4">
+                      CTA Button &rarr;
+                    </span>
+                  </div>
+                </div>
+
+                <!-- 3 Grey-Barred News Sections Under the Centerpiece Ad -->
+                <div class="space-y-4 pt-1 select-none">
+                  <div class="border-b border-[#E0E0E0] pb-4">
+                    <div class="grey-bar h-2 w-24 mb-2"></div>
+                    <div class="grey-bar-dark h-3.5 w-11/12 mb-2"></div>
+                    <div class="grey-bar h-2 w-full mb-1.5"></div>
+                    <div class="grey-bar h-2 w-5/6"></div>
+                  </div>
+                  <div class="border-b border-[#E0E0E0] pb-4">
+                    <div class="grey-bar h-2 w-28 mb-2"></div>
+                    <div class="grey-bar-dark h-3.5 w-4/5 mb-2"></div>
+                    <div class="grey-bar h-2 w-full mb-1.5"></div>
+                    <div class="grey-bar h-2 w-9/12"></div>
+                  </div>
+                  <div>
+                    <div class="grey-bar h-2 w-24 mb-2"></div>
+                    <div class="grey-bar-dark h-3.5 w-3/4 mb-2"></div>
+                    <div class="grey-bar h-2 w-full mb-1.5"></div>
+                    <div class="grey-bar h-2 w-10/12"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Rail Column (4 cols): 10 Right Rail Ads Total -->
+              <div class="sm:col-span-4 sm:border-l sm:border-[#E0E0E0] sm:pl-5 flex flex-col justify-between">
+                <div>
+                  <div class="border-b border-[#E0E0E0] pb-2 mb-3 select-none space-y-1.5">
+                    <div class="grey-bar-dark h-2.5 w-24"></div>
+                    <div class="grey-bar h-2 w-20"></div>
+                  </div>
+                  
+                  <!-- Right Rail Ad #1 (Highlighted Slot) -->
+                  <div id="blueprint-rail" onmouseenter="highlightSlot('rail')" onmouseleave="clearHighlight()" class="blueprint-slot border-2 border-ink bg-emerald-50/70 p-3 mb-3 flex flex-col items-center text-center">
+                    <div class="w-[116px] h-[116px] bg-white border-2 border-dashed border-ink flex flex-col items-center justify-center p-2">
+                      <span class="font-mono text-[11px] font-bold text-ink">150&times;150px</span>
+                      <span class="font-mono text-[9px] uppercase tracking-wider text-muted mt-0.5">THUMBNAIL</span>
+                    </div>
+                    <span class="mt-2 text-[11px] font-semibold text-ink underline underline-offset-2 leading-tight">
+                      One-line anchor text &rarr;
+                    </span>
+                  </div>
+
+                  <!-- Right Rail Ads #2 through #10 (9 Additional Slots = 10 Total) -->
+                  <div class="space-y-2.5 select-none">
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-24"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-20"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-24"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-20"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-24"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-20"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-24"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-20"></div>
+                    </div>
+                    <div class="border border-[#E0E0E0] p-2 bg-[#FAFAFA] flex flex-col items-center text-center">
+                      <div class="w-14 h-14 grey-bar mb-1.5"></div>
+                      <div class="grey-bar-dark h-2 w-24"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 Cols: Detailed Spec Cards (Hover Highlights Blueprint Slot) -->
+        <div class="lg:col-span-5 space-y-6 reveal-on-scroll" style="transition-delay: 120ms;">
+          
+          <!-- Spec Card 1: 1. Centerpiece -->
+          <div id="card-centerpiece" onmouseenter="highlightSlot('centerpiece')" onmouseleave="clearHighlight()" class="cursor-pointer bg-white border-2 border-ink p-7 transition-all duration-300 ease-editorial hover:-translate-y-0.5 hover:bg-amber-50/50">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider bg-ink text-paper px-2.5 py-1">1. Centerpiece</span>
+              <span class="font-mono text-xs font-bold text-crimson">1 Spot Available</span>
+            </div>
+            <dl class="mt-5 space-y-3.5 text-sm border-t border-hairline pt-4">
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Placement</dt>
+                <dd class="text-ink font-medium mt-0.5">Dead-center in the main editorial flow of the daily brief.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Format</dt>
+                <dd class="text-ink font-medium mt-0.5">Headline above a full-width hero image, two body paragraphs, and a dedicated CTA button at the bottom.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Best For</dt>
+                <dd class="text-ink font-medium mt-0.5">Major product launches, category leadership, and high-ticket enterprise offers.</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Spec Card 2: 2. Right Rail -->
+          <div id="card-rail" onmouseenter="highlightSlot('rail')" onmouseleave="clearHighlight()" class="cursor-pointer bg-white border border-ink p-7 transition-all duration-300 ease-editorial hover:-translate-y-0.5 hover:bg-emerald-50/50">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider border border-ink text-ink px-2.5 py-1">2. Right Rail</span>
+              <span class="font-mono text-xs font-bold text-emerald">1 in 10 Spots Available</span>
+            </div>
+            <dl class="mt-5 space-y-3.5 text-sm border-t border-hairline pt-4">
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Placement</dt>
+                <dd class="text-ink font-medium mt-0.5">Dedicated sidebar column flanking the primary content.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Format</dt>
+                <dd class="text-ink font-medium mt-0.5">150&times;150px thumbnail image with one line of anchor text underneath.</dd>
+              </div>
+              <div>
+                <dt class="font-mono text-[11px] uppercase tracking-wider text-muted">Best For</dt>
+                <dd class="text-ink font-medium mt-0.5">Brand recall, whitepaper downloads, event invites, and targeted lead generation.</dd>
+              </div>
+            </dl>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Reach / Authority Banner -->
+  <section class="bg-obsidian text-paper border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-14 md:py-16 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 reveal-on-scroll">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-amber-300 block mb-2">Verified Reach. Real Authority.</span>
+        <p class="font-serif text-3xl sm:text-4xl text-white leading-tight">
+          <span class="italic text-amber-300">Zero Waste:</span> Pay only for the exact executive role you need to influence.
+        </p>
+      </div>
+      <a href="https://csuitemailer.com/#auction" class="group shrink-0 font-mono text-xs uppercase tracking-widest font-semibold bg-paper text-obsidian px-7 py-4 hover:bg-amber-300 transition-colors duration-200 inline-flex items-center gap-2">
+        <span>Enter Today’s Auction</span>
+        <span class="arrow-nudge">&rarr;</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Section 03: How It Works -->
+  <section id="how-it-works" class="py-20 md:py-28 border-b border-hairline bg-paper">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+      <div class="mb-14 reveal-on-scroll">
+        <span class="font-mono text-xs font-semibold uppercase tracking-widest text-muted block mb-3">03 / Auction Protocol</span>
+        <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[1.02]">
+          How It Works
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border-t-2 border-l-2 border-ink bg-white reveal-on-scroll">
+        
+        <!-- Step 1 -->
+        <div class="protocol-card p-8 border-r-2 border-b-2 border-ink flex flex-col justify-between hover:bg-cream/50">
+          <div>
+            <span class="step-num font-mono text-xs font-bold uppercase tracking-widest text-muted block mb-6">STEP 01</span>
+            <h3 class="font-serif text-3xl text-ink mb-3">Deposit Funds</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Deposit your funds ahead of time to secure your ability to bid.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-hairline font-mono text-[11px] uppercase tracking-wider text-ink">
+            PRE-FUNDED ESCROW
+          </div>
+        </div>
+
+        <!-- Step 2: Pick Your C-Suite -->
+        <div class="protocol-card p-8 border-r-2 border-b-2 border-ink flex flex-col justify-between hover:bg-cream/50">
+          <div>
+            <span class="step-num font-mono text-xs font-bold uppercase tracking-widest text-muted block mb-6">STEP 02</span>
+            <h3 class="font-serif text-3xl text-ink mb-3">Pick Your C-Suite</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Choose the executive persona that matches your buyer—or go all-in on Friday.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-hairline font-mono text-[11px] uppercase tracking-wider text-ink">
+            MON THROUGH FRI
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="protocol-card p-8 border-r-2 border-b-2 border-ink flex flex-col justify-between hover:bg-cream/50">
+          <div>
+            <span class="step-num font-mono text-xs font-bold uppercase tracking-widest text-muted block mb-6">STEP 03</span>
+            <h3 class="font-serif text-3xl text-ink mb-3">Place Your Bid</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Enter the day-of auction for either the Centerpiece or one of the 10 Right Rail slots.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-hairline font-mono text-[11px] uppercase tracking-wider text-ink">
+            REAL-TIME CLEARING
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="protocol-card p-8 border-r-2 border-b-2 border-ink flex flex-col justify-between bg-cream/60 hover:bg-amber-50/60">
+          <div>
+            <span class="step-num font-mono text-xs font-bold uppercase tracking-widest text-muted block mb-6">STEP 04</span>
+            <h3 class="font-serif text-3xl text-ink mb-3">Go Live</h3>
+            <p class="text-sm text-muted leading-relaxed">
+              Winning bids are locked in automatically, and your creative deploys directly into the day's newsletter.
+            </p>
+          </div>
+          <div class="mt-8 pt-4 border-t border-hairline font-mono text-[11px] uppercase tracking-wider text-emerald font-semibold">
+            MORNING INBOX DELIVERY
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA Banner & High-Impact Phone/SMS CTA -->
+  <section id="auction" class="py-20 md:py-28 grid-bg bg-cream">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8 reveal-on-scroll">
+      <div class="bg-white border-2 border-ink p-8 sm:p-14 md:p-16">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="inline-flex items-center gap-2 border border-ink bg-paper px-3 py-1 mb-6">
+            <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+            <span class="font-mono text-[11px] font-bold uppercase tracking-widest text-ink">CSuiteMailer.com // AUCTION LIVE</span>
+          </div>
+
+          <h2 class="font-serif text-4xl sm:text-5xl md:text-6xl text-ink leading-[0.98]">
+            Stop Pitching Gatekeepers. Start Reaching the C-Suite.
+          </h2>
+
+          <p class="mt-5 text-base sm:text-lg text-muted max-w-xl mx-auto leading-relaxed">
+            Today’s auction is live. See what’s on the block and claim your spot in tomorrow’s brief.
+          </p>
+
+          <!-- High-Impact Phone / SMS Payment Scheduling CTA -->
+          <div class="mt-9 max-w-2xl mx-auto bg-obsidian text-paper border-2 border-ink p-7 sm:p-9">
+            <p class="font-mono text-[11px] uppercase tracking-widest text-amber-300 font-bold mb-2">
+              LOCK IN YOUR BIDDING POWER NOW
+            </p>
+            <p class="font-serif text-3xl sm:text-4xl text-white leading-tight">
+              Text or Call to Schedule Payment
+            </p>
+            <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <a href="tel:+19252866589" class="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-amber-300 text-obsidian font-mono text-sm sm:text-base font-bold uppercase tracking-wider px-7 py-4 hover:bg-white transition-colors duration-200">
+                <span>Call (925) 286-6589</span>
+                <span class="arrow-nudge">&rarr;</span>
+              </a>
+              <a href="sms:+19252866589" class="group w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-transparent text-paper border border-paper font-mono text-sm sm:text-base font-bold uppercase tracking-wider px-7 py-4 hover:bg-paper hover:text-obsidian transition-colors duration-200">
+                <span>Text (925) 286-6589</span>
+                <span class="arrow-nudge">&rarr;</span>
+              </a>
+            </div>
+            <p class="mt-4 font-mono text-xs text-stone-300">
+              Text or call <span class="text-white font-bold">(925) 286-6589</span> to schedule payment before today’s dispatch locks.
+            </p>
+          </div>
+
+          <p class="mt-6 font-mono text-xs uppercase tracking-widest text-muted">
+            Verified executive reach.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minimalist Footer -->
+  <footer class="bg-paper border-t border-hairline py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-6 h-6 bg-ink text-paper flex items-center justify-center font-serif text-sm italic">
+          C
+        </div>
+        <span class="font-bold tracking-tight text-xs uppercase text-ink">CSuiteMailer.com</span>
+      </div>
+      <p class="font-mono text-[11px] uppercase tracking-wider text-muted">
+        &copy; 2026 CSuiteMailer.com. Verified Executive Reach.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Interactivity, Scroll-Reveal & Sticky Ticker Script -->
+  <script>
+    // Hysteresis scroll check so sub-header never flickers near threshold
+    let isHeaderCollapsed = false;
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      if (!isHeaderCollapsed && y > 48) {
+        isHeaderCollapsed = true;
+        document.body.classList.add('is-scrolled');
+      } else if (isHeaderCollapsed && y < 12) {
+        isHeaderCollapsed = false;
+        document.body.classList.remove('is-scrolled');
+      }
+    }, { passive: true });
+
+    // Intersection Observer for Choreographed Scroll Reveals
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal-on-scroll').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Hover on Spec Card Highlights Relevant Ad Slot in Blueprint
+    function highlightSlot(slot) {
+      const centerBlueprint = document.getElementById('blueprint-centerpiece');
+      const railBlueprint = document.getElementById('blueprint-rail');
+
+      if (slot === 'centerpiece') {
+        centerBlueprint.classList.add('is-highlighted', 'bg-amber-200/80', 'ring-4', 'ring-amber-400/60');
+        railBlueprint.classList.remove('is-highlighted', 'bg-emerald-200/80', 'ring-4', 'ring-emerald-500/50');
+        railBlueprint.classList.add('opacity-55');
+        centerBlueprint.classList.remove('opacity-55');
+      } else if (slot === 'rail') {
+        railBlueprint.classList.add('is-highlighted', 'bg-emerald-200/80', 'ring-4', 'ring-emerald-500/50');
+        centerBlueprint.classList.remove('is-highlighted', 'bg-amber-200/80', 'ring-4', 'ring-amber-400/60');
+        centerBlueprint.classList.add('opacity-55');
+        railBlueprint.classList.remove('opacity-55');
+      }
+    }
+
+    function clearHighlight() {
+      const centerBlueprint = document.getElementById('blueprint-centerpiece');
+      const railBlueprint = document.getElementById('blueprint-rail');
+
+      centerBlueprint.classList.remove('is-highlighted', 'bg-amber-200/80', 'ring-4', 'ring-amber-400/60', 'opacity-55');
+      railBlueprint.classList.remove('is-highlighted', 'bg-emerald-200/80', 'ring-4', 'ring-emerald-500/50', 'opacity-55');
+    }
+  </script>
+
+</body>
+</html>

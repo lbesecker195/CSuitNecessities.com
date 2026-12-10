@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<!-- scroll-pt-20: menu jumps to a section stop below the sticky header (h-20) instead of under it. -->
+<html lang="en" class="scroll-smooth scroll-pt-20">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Tag Manager (in the shared head partial, so every page gets it).
+       gtm.js starts downloading right away (preload) but only runs once the HTML has been parsed. GA's
+       built-in 90% scroll event measures the page the moment the tag starts, and while the page is still
+       loading it is only one screen tall, so running it any earlier reported "scrolled 90%" on arrival. -->
+  <link rel="preload" href="https://www.googletagmanager.com/gtm.js?id=GTM-PRM59MXZ" as="script" />
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    document.addEventListener('DOMContentLoaded', function () {
+      var gtm = document.createElement('script');
+      gtm.async = true;
+      gtm.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-PRM59MXZ';
+      document.head.appendChild(gtm);
+    });
+  </script>
+  <!-- Scroll-depth and time-on-page events for GA4 (sent through gtag above) -->
+  <script src="https://logans-sub.com/js/analytics.js?v=ea27d043cb" defer></script>
+  <title>Logans-Sub.com — Luxury Curated Lingerie &amp; Sub-Wear Subscription</title>
+  <meta name="description" content="Monthly curated lingerie parcels and intimate indulgences. Dress like you&#39;re Logan&#39;s Sub. 18+ members only." />
+  <link rel="canonical" href="https://logans-sub.com/" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@200..800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F5',
+            champagne: '#F4EFEA',
+            espresso: '#1C1715',
+            charcoal: '#2D2623',
+            burgundy: '#721827',
+            'burgundy-dark': '#58111D',
+            crimson: '#C93B54',
+            rosegold: '#B8846F',
+            'rosegold-light': '#D6A996',
+            sand: '#E4DCD1',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="https://logans-sub.com/css/site.css?v=ea27d043cb" />
+
+  <!-- TrafficJunky Infinity tag (must appear only once per page; the head partial guarantees that). -->
+  <script type="text/javascript" src="https://fl-cdn2.contentabc.com/delivery/idsync/idsync.min.js" defer></script>
+  <script>
+    // The code must always be executed inside "DOMContentLoaded".
+    document.addEventListener("DOMContentLoaded", function (event) {
+      // Instantiation code that must be present on every page load.
+      if (window.idsync && typeof window.idsync.config === 'function') {
+        try {
+          window.idsync.config(38389)
+            .fp_get()
+            .sync();
+        } catch {
+        }
+      }
+    });
+  </script>
+
+  <!-- Meta Pixel Code. Kept last in <head>: for visitors without JavaScript the <noscript> <img>
+       ends the head early, so nothing that belongs in the head may come after it. -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1698479135182534');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1698479135182534&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+</head>
+<body class="selection:bg-burgundy selection:text-ivory">
+
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="bg-[#1C1715] text-[#FAF8F5] text-xs tracking-[0.2em] uppercase py-2.5 px-4 text-center border-b border-charcoal">
+    <span>Email <span class="text-[#E0526B] font-semibold">SUB</span> to <a data-track="top_bar_email" href="mailto:me@LoganBesecker.com?subject=SUB" class="hover:text-[#E0526B] transition-colors">me@LoganBesecker.com</a> to <span class="text-[#E0526B] font-semibold">BEGIN</span> AIR <span class="text-[#E0526B] font-semibold underline decoration-[#E0526B] underline-offset-4">DROPPING YOUR PANTIES</span></span>
+  </div>
+
+  <!-- 2. STICKY HEADER NAVIGATION -->
+  <header class="sticky top-0 z-40 bg-[#FAF8F5] border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 max-[413px]:px-3 sm:px-6 xl:px-10 h-20 flex items-center justify-between gap-2 sm:gap-4">
+      
+      <!-- Left Brand Logo: Circular Double-Ring Medallion Crest + Single-Line Logans-Sub.com -->
+      <a data-track="header_logo" href="https://logans-sub.com/" aria-label="Logans-Sub.com: subscribe" class="flex items-center gap-2 sm:gap-3 group focus:outline-none shrink-0">
+        <!-- Circular Double-Ring Medallion Crest (Smaller LOGAN'S inside inner circle) -->
+        <div class="w-12 h-12 rounded-full border border-[#1C1715] p-0.5 bg-[#F4EFEA] group-hover:border-[#721827] transition-colors duration-300 flex items-center justify-center shrink-0">
+          <div class="w-full h-full rounded-full border border-[#721827]/60 flex flex-col items-center justify-center leading-none text-center px-1">
+            <span class="font-serif text-[5.5px] sm:text-[6px] font-bold tracking-[0.08em] text-[#1C1715] uppercase">LOGAN'S</span>
+            <span class="w-4 h-[1px] bg-[#B8846F] my-0.5"></span>
+            <span class="font-serif text-[9px] sm:text-[9.5px] font-bold tracking-[0.16em] text-[#721827] uppercase">SUB</span>
+          </div>
+        </div>
+        <!-- Brand Name Strictly on One Line, Tagline Beneath -->
+        <span class="flex flex-col">
+          <span class="font-serif text-lg max-[374px]:text-base sm:text-xl lg:text-2xl leading-tight tracking-tight text-[#1C1715] whitespace-nowrap">
+            <span class="text-[#721827] font-semibold">Logans-Sub</span>.com
+          </span>
+          <!-- Tagline: letters justified edge-to-edge under the brand name. w-0 + min-w-full lets the
+               brand name alone set the width, which the tagline then fills. -->
+          <span class="w-0 min-w-full mt-0.5 text-[9px] sm:text-[10px] leading-none uppercase text-[#2D2623]/70 font-medium">
+            <span class="sr-only">Powerful is Powerful</span>
+            <span aria-hidden="true" class="flex justify-between"><span>P</span><span>o</span><span>w</span><span>e</span><span>r</span><span>f</span><span>u</span><span>l</span><span> </span><span>i</span><span>s</span><span> </span><span>P</span><span>o</span><span>w</span><span>e</span><span>r</span><span>f</span><span>u</span><span>l</span></span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Center Menu Links -->
+      <nav class="hidden lg:flex items-center gap-5 xl:gap-8 text-xs uppercase tracking-[0.12em] xl:tracking-[0.16em] font-medium text-[#1C1715] whitespace-nowrap">
+        <a data-track="nav_your_box" href="#the-box" class="nav-link hover:text-[#721827] transition-colors">Your Box</a>
+        <a data-track="nav_tiers" href="#membership-tiers" class="nav-link hover:text-[#721827] transition-colors">Tiers of <span class="text-[#721827] font-semibold">Sub</span>mission</a>
+        <a data-track="nav_rites" href="#loyalty-milestones" class="nav-link hover:text-[#721827] transition-colors">Rites of Devotion</a>
+        <a data-track="nav_sub_a_friend" href="#sub-a-friend" class="nav-link hover:text-[#721827] transition-colors"><span class="text-[#721827] font-semibold">Sub</span> a Friend</a>
+      </nav>
+
+      <!-- Right CTA Button & Mobile Menu Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <!-- On screens under 414px the label stacks onto two lines ("Sub," over "Buy Now") so the logo,
+             this button and the menu toggle still fit across the header. -->
+        <a data-track="header_buy_now" href="https://logans-sub.com/" aria-label="Sub, Buy Now" class="max-[359px]:hidden inline-flex max-[413px]:flex-col items-center justify-center text-center leading-none whitespace-nowrap rounded-full bg-[#1C1715] hover:bg-[#721827] text-[#FAF8F5] px-4 sm:px-5 py-3 text-xs uppercase tracking-[0.12em] sm:tracking-[0.18em] font-medium transition-colors duration-300">
+          <span>Sub,</span><span class="ml-[0.4em] max-[413px]:ml-0 max-[413px]:mt-1">Buy Now</span>
+        </a>
+
+        <!-- Mobile Menu Toggle -->
+        <a data-track="menu_button" href="#mobile-menu" id="mobileMenuBtn" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-sand text-[#1C1715] hover:border-[#1C1715] transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5m-16.5 4.5h16.5" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer (Includes Lookbook & Slide into my DMs) -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-[#FAF8F5] border-b border-sand px-6 py-5 space-y-3">
+      <p class="font-serif italic text-sm text-[#1C1715] pb-2 border-b border-sand/60">“Dress like you’re <span class="text-[#721827] font-semibold whitespace-nowrap">Logan’s Sub</span>.”</p>
+      <div class="flex flex-col space-y-2.5 text-xs uppercase tracking-[0.18em] font-medium">
+        <a data-track="menu_your_box" href="#the-box" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]">Your Box</a>
+        <a data-track="menu_tiers" href="#membership-tiers" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]">Tiers of <span class="text-[#721827] font-semibold">Sub</span>mission</a>
+        <a data-track="menu_lookbook" href="#lookbook-portal" onclick="openLookbookModal(); return false;" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]">Lookbook</a>
+        <a data-track="menu_rites" href="#loyalty-milestones" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]">Rites of Devotion</a>
+        <a data-track="menu_sub_a_friend" href="#sub-a-friend" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]"><span class="text-[#721827] font-semibold">Sub</span> a Friend</a>
+        <a data-track="menu_dms" href="#sms-command-line" class="mobile-nav-link py-1.5 text-[#1C1715] hover:text-[#721827]">Slide into my DMs</a>
+      </div>
+    </div>
+  </header>
+
+
+<main>
+  <!-- 3. HERO SECTION -->
+  <section class="relative pt-7 pb-10 lg:pt-12 lg:pb-14 border-b border-sand overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-center">
+        
+        <!-- Left Editorial Copy (Centered on Mobile, Left-Aligned on Desktop) -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left flex flex-col items-center lg:items-start">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#F4EFEA] border border-sand text-[11px] uppercase tracking-[0.22em] text-[#1C1715] font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#721827]"></span>
+            <span>18+ Members-Only <span class="text-[#721827] font-semibold">Sub-Wear</span></span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-6xl lg:text-[66px] font-normal tracking-tight text-[#1C1715] leading-[1.08] text-center lg:text-left">
+            Dress Like You're<br><span class="text-[#721827] italic font-semibold whitespace-nowrap">Logan's Sub</span>
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/80 max-w-2xl leading-relaxed font-light">
+            Monthly curated lingerie parcels and intimate indulgences tailored to your submission—from bespoke silk and lace essentials to collector's milestone pieces.
+          </p>
+
+          <!-- Primary & Secondary CTA Links -->
+          <div class="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-4 w-full sm:w-auto">
+            <a data-track="hero_explore_tiers" href="#membership-tiers" class="inline-flex items-center justify-center text-center rounded-full bg-[#721827] hover:bg-[#58111D] text-[#FAF8F5] px-8 py-4 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300">
+              <span>Explore Tiers of <span class="text-[#D6A996] font-bold">Sub</span>mission</span>
+            </a>
+            <a data-track="hero_view_contents" href="#the-box" class="inline-flex items-center justify-center text-center rounded-full border border-[#1C1715]/30 hover:border-[#1C1715] bg-transparent hover:bg-[#F4EFEA] text-[#1C1715] px-8 py-4 text-xs uppercase tracking-[0.2em] font-medium transition-all duration-300">
+              View Parcel Contents
+            </a>
+          </div>
+
+          <!-- Compliance & Discretion Footnote -->
+          <div class="pt-2 flex items-center justify-center lg:justify-start gap-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/70 font-medium">
+            <span class="text-[#721827]">&#10022;</span>
+            <span>18+ Verified Membership &bull; Discreet Packaging</span>
+          </div>
+        </div>
+
+        <!-- Right Editorial Frame: Sub-Life Lookbook Photo -->
+        <div class="lg:col-span-5">
+          <div class="relative w-full max-w-md mx-auto lg:max-w-none rounded-3xl overflow-hidden border border-sand bg-gradient-to-b from-[#F4EFEA] via-[#FAF8F5] to-[#EFE6DC] aspect-[4/5]">
+            <img src="https://logans-sub.com/images/sub-life.jpg?v=ea27d043cb" width="598" height="800" fetchpriority="high" decoding="async"
+                 alt="Model lounging on a sofa in a pale blue lace corset bra and strappy lace thong set"
+                 class="absolute inset-0 w-full h-full object-cover" />
+            <div class="absolute inset-4 rounded-2xl border border-[#FAF8F5]/45 pointer-events-none"></div>
+
+            <!-- Floating Bottom Badge -->
+            <div class="absolute bottom-5 left-5 right-5 px-4 py-3 sm:px-5 sm:py-4 rounded-2xl bg-[#1C1715] text-[#FAF8F5] border border-charcoal flex flex-wrap sm:flex-nowrap items-center justify-between gap-x-3 gap-y-1">
+              <div>
+                <p class="text-[10px] uppercase tracking-[0.22em] text-[#D6A996] font-semibold">Monthly Curation &bull; Delivered Discreetly</p>
+                <p class="font-serif text-lg text-[#FAF8F5] mt-0.5">5 Curated <span class="text-[#C93B54] font-semibold">Sub-Wear</span> Pieces</p>
+              </div>
+              <span class="font-serif italic text-xl text-[#D6A996] shrink-0">From $100/mo</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SECTION 1 (#the-box): WHAT'S INSIDE EVERY SUB'S BOX -->
+  <section id="the-box" class="py-10 lg:py-14 border-b border-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
+        <div class="space-y-3 max-w-2xl">
+          <span class="text-xs uppercase tracking-[0.24em] text-[#721827] font-semibold">Monthly Parcel Breakdown</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-normal text-[#1C1715]">What's Inside Every <span class="whitespace-nowrap underline decoration-[#721827] decoration-[0.05em] underline-offset-[0.18em]"><span class="text-[#721827] font-semibold">Sub's</span> Box</span></h2>
+        </div>
+        <p class="text-sm text-charcoal/75 max-w-md font-light">
+          Every monthly parcel arrives in unbranded luxury packaging containing five Branded <span class="text-[#721827] font-semibold">Sub-Wear</span> essentials curated for your silhouette.
+        </p>
+      </div>
+
+      <!-- 5 Cards in a Clean Grid with Custom SVG Line-Art Icons (Bra First, Panties Second) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3 md:gap-5 mb-14">
+        
+        <!-- Card 1: 1 Bra (Ordered First) -->
+        <div class="editorial-card acc-item rounded-2xl bg-[#F4EFEA]/70 border border-sand p-5 max-md:p-0 flex flex-col justify-between">
+          <h3 class="md:hidden">
+            <a data-track="box_item_bra" href="#box-item-bra" aria-controls="box-item-bra" class="acc-toggle flex items-center gap-3 px-5 py-4">
+              <span class="font-serif italic text-lg text-[#721827]">01</span>
+              <span class="font-serif text-xl text-[#1C1715]">1 Bra</span>
+              <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </a>
+          </h3>
+          <div id="box-item-bra" class="acc-body grow flex flex-col justify-between max-md:px-5 max-md:pb-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="max-md:hidden font-serif italic text-lg text-[#721827]">01</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">Tailored Fit</span>
+              </div>
+              <div class="box-item-visual rounded-xl bg-[#FAF8F5] border border-sand/80 aspect-[4/3] mb-4 flex flex-col items-center justify-center p-4">
+                <!-- Lace Bra SVG -->
+                <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Lace Bra Line Art">
+                  <path d="M22 18V34" stroke="#721827" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M58 18V34" stroke="#721827" stroke-width="1.5" stroke-linecap="round" />
+                  <path d="M12 45C12 34 22 29 31 35C35 38 38 43 40 46C42 43 45 38 49 35C58 29 68 34 68 45C68 53 60 57 48 56C43 55.5 41 53 40 53C39 53 37 55.5 32 56C20 57 12 53 12 45Z" stroke="#721827" stroke-width="1.6" stroke-linejoin="round" />
+                  <path d="M16 47C22 52 31 52 38 47M42 47C49 52 58 52 64 47" stroke="#B8846F" stroke-width="1.2" stroke-linecap="round" />
+                  <circle cx="40" cy="49" r="1.5" fill="#721827" />
+                </svg>
+                <span class="mt-2 text-[9px] uppercase tracking-[0.22em] text-charcoal/65">Lace Bra</span>
+              </div>
+              <h3 class="max-md:hidden font-serif text-2xl text-[#1C1715] mb-2">1 Bra</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                Structured underwire silhouette crafted from delicate lace, custom-fitted to your exact measurements.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sand/80 text-[10px] uppercase tracking-[0.18em] text-charcoal/65">
+              Atelier Silhouette
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: 1 Pair of Panties (Ordered Second) -->
+        <div class="editorial-card acc-item rounded-2xl bg-[#F4EFEA]/70 border border-sand p-5 max-md:p-0 flex flex-col justify-between">
+          <h3 class="md:hidden">
+            <a data-track="box_item_panties" href="#box-item-panties" aria-controls="box-item-panties" class="acc-toggle flex items-center gap-3 px-5 py-4">
+              <span class="font-serif italic text-lg text-[#721827]">02</span>
+              <span class="font-serif text-xl text-[#1C1715]">1 Pair of Panties</span>
+              <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </a>
+          </h3>
+          <div id="box-item-panties" class="acc-body grow flex flex-col justify-between max-md:px-5 max-md:pb-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="max-md:hidden font-serif italic text-lg text-[#721827]">02</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">Intimates</span>
+              </div>
+              <div class="box-item-visual rounded-xl bg-[#FAF8F5] border border-sand/80 aspect-[4/3] mb-4 flex flex-col items-center justify-center p-4">
+                <!-- Delicate V-Front Lace Thong Silhouette SVG -->
+                <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Delicate V-Front Lace Thong Silhouette">
+                  <path d="M10 22C23 28 33 32 40 34C47 32 57 28 70 22" stroke="#721827" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M11 26C23 31 33 34.5 40 36C47 34.5 57 31 69 26" stroke="#B8846F" stroke-width="1.1" stroke-linecap="round" />
+                  <path d="M24 31C30 41 36 51 38.6 62C39.2 64.2 40.8 64.2 41.4 62C44 51 50 41 56 31" stroke="#721827" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M27 33C31.5 40 36 47 39 55M53 33C48.5 40 44 47 41 55" stroke="#B8846F" stroke-width="1.1" stroke-dasharray="2 2" stroke-linecap="round" />
+                  <path d="M40 33.5C37.5 31 35 32.5 36.8 34.5C38 35.5 39.5 34.5 40 33.5Z" stroke="#721827" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M40 33.5C42.5 31 45 32.5 43.2 34.5C42 35.5 40.5 34.5 40 33.5Z" stroke="#721827" stroke-width="1.2" stroke-linejoin="round" />
+                </svg>
+                <span class="mt-2 text-[9px] uppercase tracking-[0.22em] text-charcoal/65">Lace V-Front Thong</span>
+              </div>
+              <h3 class="max-md:hidden font-serif text-2xl text-[#1C1715] mb-2">1 Pair of Panties</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                Delicate lace-trimmed thong silhouettes, curated each month. Otherwise, <span class="underline decoration-[#721827] underline-offset-2">Logan picks your panties for you</span>.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sand/80 text-[10px] uppercase tracking-[0.18em] text-[#721827] font-semibold">
+              Branded Sub-Wear
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: 1 Thong Bikini -->
+        <div class="editorial-card acc-item rounded-2xl bg-[#F4EFEA]/70 border border-sand p-5 max-md:p-0 flex flex-col justify-between">
+          <h3 class="md:hidden">
+            <a data-track="box_item_bikini" href="#box-item-bikini" aria-controls="box-item-bikini" class="acc-toggle flex items-center gap-3 px-5 py-4">
+              <span class="font-serif italic text-lg text-[#721827]">03</span>
+              <span class="font-serif text-xl text-[#1C1715]">1 Thong Bikini</span>
+              <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </a>
+          </h3>
+          <div id="box-item-bikini" class="acc-body grow flex flex-col justify-between max-md:px-5 max-md:pb-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="max-md:hidden font-serif italic text-lg text-[#721827]">03</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">Resort Swim</span>
+              </div>
+              <div class="box-item-visual rounded-xl bg-[#FAF8F5] border border-sand/80 aspect-[4/3] mb-4 flex flex-col items-center justify-center p-4">
+                <!-- Clean Triangle Top and High-Cut Thong Bottom SVG -->
+                <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Triangle Bikini Top and High-Cut Thong Bottom">
+                  <path d="M27 20L24 12M53 20L56 12" stroke="#B8846F" stroke-width="1.25" stroke-linecap="round" />
+                  <path d="M27 20L19 36H36L27 20Z" stroke="#721827" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M53 20L44 36H61L53 20Z" stroke="#721827" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M14 36H66" stroke="#721827" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M16 45C27 49 53 49 64 45" stroke="#721827" stroke-width="1.4" stroke-linecap="round" />
+                  <path d="M21 46.5C29 52 36 57.5 38.7 65.5C39.2 67 40.8 67 41.3 65.5C44 57.5 51 52 59 46.5" stroke="#721827" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M16 45L12 49M64 45L68 49" stroke="#B8846F" stroke-width="1.2" stroke-linecap="round" />
+                </svg>
+                <span class="mt-2 text-[9px] uppercase tracking-[0.22em] text-charcoal/65">Thong Bikini</span>
+              </div>
+              <h3 class="max-md:hidden font-serif text-2xl text-[#1C1715] mb-2">1 Thong Bikini</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                Bespoke thong bikini tailored for poolside and private getaways, with rotating silhouettes and styles every month.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sand/80 text-[10px] uppercase tracking-[0.18em] text-charcoal/65">
+              Rotating Monthly Cuts
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 4: 1 Gift from Your Dom -->
+        <div class="editorial-card acc-item rounded-2xl bg-[#F4EFEA]/70 border border-sand p-5 max-md:p-0 flex flex-col justify-between">
+          <h3 class="md:hidden">
+            <a data-track="box_item_gift" href="#box-item-gift" aria-controls="box-item-gift" class="acc-toggle flex items-center gap-3 px-5 py-4">
+              <span class="font-serif italic text-lg text-[#721827]">04</span>
+              <span class="font-serif text-xl text-[#1C1715]">1 Gift from Your Dom</span>
+              <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </a>
+          </h3>
+          <div id="box-item-gift" class="acc-body grow flex flex-col justify-between max-md:px-5 max-md:pb-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="max-md:hidden font-serif italic text-lg text-[#721827]">04</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">Indulgence</span>
+              </div>
+              <div class="box-item-visual rounded-xl bg-[#FAF8F5] border border-sand/80 aspect-[4/3] mb-4 flex flex-col items-center justify-center p-4">
+                <!-- Sleek Luxury Keepsake Wellness Gift Box SVG -->
+                <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Luxury Keepsake Wellness Gift Box">
+                  <rect x="18" y="34" width="44" height="30" rx="3" stroke="#721827" stroke-width="1.55" />
+                  <rect x="15" y="27" width="50" height="7" rx="2" stroke="#721827" stroke-width="1.55" />
+                  <line x1="40" y1="27" x2="40" y2="64" stroke="#B8846F" stroke-width="1.5" />
+                  <path d="M40 27C34 27 27 22 30 17C33 13 39 19 40 27Z" stroke="#721827" stroke-width="1.5" stroke-linejoin="round" />
+                  <path d="M40 27C46 27 53 22 50 17C47 13 41 19 40 27Z" stroke="#721827" stroke-width="1.5" stroke-linejoin="round" />
+                </svg>
+                <span class="mt-2 text-[9px] uppercase tracking-[0.22em] text-charcoal/65">Keepsake Gift Box</span>
+              </div>
+              <h3 class="max-md:hidden font-serif text-2xl text-[#1C1715] mb-2">1 Gift from Your Dom</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                A curated intimate accessory or luxury wellness toy hand-selected each month to elevate your private collection.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sand/80 text-[10px] uppercase tracking-[0.18em] text-charcoal/65">
+              Hand-Selected Monthly
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 5: Logan's Sub Tattoo Stencil (centered on its own row in the two-column layout, 768–1023px) -->
+        <div class="editorial-card acc-item md:max-lg:col-span-2 md:max-lg:justify-self-center md:max-lg:w-[calc(50%-0.625rem)] rounded-2xl bg-[#F4EFEA]/70 border border-sand p-5 max-md:p-0 flex flex-col justify-between">
+          <h3 class="md:hidden">
+            <a data-track="box_item_tattoo" href="#box-item-tattoo" aria-controls="box-item-tattoo" class="acc-toggle flex items-center gap-3 px-5 py-4">
+              <span class="font-serif italic text-lg text-[#721827]">05</span>
+              <span class="font-serif text-xl text-[#1C1715]"><span class="text-[#721827] font-semibold">Logan's Sub</span> Tattoo Stencil</span>
+              <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+            </a>
+          </h3>
+          <div id="box-item-tattoo" class="acc-body grow flex flex-col justify-between max-md:px-5 max-md:pb-5">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <span class="max-md:hidden font-serif italic text-lg text-[#721827]">05</span>
+                <span class="text-[10px] uppercase tracking-[0.18em] text-charcoal/60">Body Art</span>
+              </div>
+              <div class="box-item-visual rounded-xl bg-[#FAF8F5] border border-sand/80 aspect-[4/3] mb-4 flex flex-col items-center justify-center p-3">
+                <!-- Wide Lower-Back Tramp-Stamp Filigree Scrollwork Crest SVG -->
+                <svg class="w-24 h-16" viewBox="0 0 120 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logan's Sub Lower-Back Tramp-Stamp Filigree Scrollwork Crest">
+                  <path d="M60 10L56.5 16H63.5L60 10Z" stroke="#721827" stroke-width="1.2" stroke-linejoin="round" />
+                  <path d="M40 24C27 16 12 18 7 26C4 31 9 36 16 34C21 32.5 22 27 17 26" stroke="#721827" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M36 33C23 32 11 36 9 43C7.5 48 13 51 19 48C23 46 23 41 19 41" stroke="#B8846F" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M44 43C33 47 23 52 19 57" stroke="#721827" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M80 24C93 16 108 18 113 26C116 31 111 36 104 34C99 32.5 98 27 103 26" stroke="#721827" stroke-width="1.35" stroke-linecap="round" />
+                  <path d="M84 33C97 32 109 36 111 43C112.5 48 107 51 101 48C97 46 97 41 101 41" stroke="#B8846F" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M76 43C87 47 97 52 101 57" stroke="#721827" stroke-width="1.2" stroke-linecap="round" />
+                  <path d="M60 18L82 36L60 54L38 36L60 18Z" stroke="#B8846F" stroke-width="1" stroke-dasharray="2 2" />
+                  <text x="60" y="34" text-anchor="middle" fill="#1C1715" font-family="Playfair Display, Georgia, serif" font-size="7.5" font-style="italic" font-weight="700" letter-spacing="0.6">LOGAN'S</text>
+                  <text x="60" y="44.5" text-anchor="middle" fill="#721827" font-family="Playfair Display, Georgia, serif" font-size="9.5" font-style="italic" font-weight="700" letter-spacing="1.4">SUB</text>
+                  <path d="M53 55L60 63L67 55" stroke="#721827" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="mt-1 text-[9px] uppercase tracking-[0.22em] text-charcoal/65">Filigree Crest Stencil</span>
+              </div>
+              <h3 class="max-md:hidden font-serif text-2xl text-[#1C1715] mb-2"><span class="text-[#721827] font-semibold">Logan's Sub</span> Tattoo Stencil</h3>
+              <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                A custom single-use lower-back body stencil featuring the signature <span class="text-[#721827] font-semibold">Logan's Sub</span> filigree emblem for temporary editorial body art.
+              </p>
+            </div>
+            <div class="mt-5 pt-3 border-t border-sand/80 text-[10px] uppercase tracking-[0.18em] text-charcoal/65">
+              Signature Crest
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Dark Espresso Callout Block (#1C1715): The Lookbook Selection Protocol -->
+      <div class="rounded-3xl bg-[#1C1715] text-[#FAF8F5] p-8 sm:p-10 lg:p-12 border border-charcoal">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <span class="inline-block text-xs uppercase tracking-[0.22em] text-[#D6A996] font-semibold">The Lookbook Selection Protocol</span>
+            <h3 class="font-serif text-2xl sm:text-4xl font-normal text-[#FAF8F5]">
+              Curated by Him, or Unlocked by You
+            </h3>
+            <p class="text-sm sm:text-base text-[#FAF8F5]/85 leading-relaxed font-light">
+              Submit an 18+ lookbook photo wearing a prior month’s Branded <span class="text-[#C93B54] font-semibold">Sub-Wear</span> to unlock custom panty selection from our seasonal lookbook. Otherwise <strong class="text-[#FAF8F5] font-medium">Logan picks your panties for you</strong>—and either way, letting Logan choose builds your <span class="text-[#C93B54] font-semibold">Good Sub</span> standing toward quarterly rewards.
+            </p>
+            <p class="text-xs text-[#FAF8F5]/60 pt-1">
+              *Eligibility &amp; Media License: Customers must be 18+ and submitted pictures are reusable royalty-free by Logan and Associated Partners.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex flex-col items-center justify-center gap-3 text-center">
+            <a data-track="box_submit_lookbook" href="#lookbook-portal" onclick="openLookbookModal(); return false;" class="mx-auto inline-flex items-center justify-center text-center rounded-full bg-[#B8846F] hover:bg-[#D6A996] text-[#1C1715] px-8 py-4 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300 cursor-pointer">
+              Submit Lookbook Photo
+            </a>
+            <span class="text-[11px] text-center text-[#FAF8F5]/60 tracking-wide">Unlocks next month’s full panty catalog</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SECTION 2 (#membership-tiers): CHOOSE YOUR SUBSCRIPTION TIER -->
+  <section id="membership-tiers" class="py-10 lg:py-14 border-b border-sand bg-[#F4EFEA]/50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#721827] font-semibold">Tiers of Submission</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-[#1C1715]">Choose Your <span class="text-[#721827] font-semibold">Sub</span>scription Tier</h2>
+        <p class="text-sm sm:text-base text-charcoal/75 font-light">
+          Each includes our signature 5-piece monthly Branded <span class="text-[#721827] font-semibold">Sub-Wear</span> parcel and eligibility for quarterly and anniversary milestone privileges.
+        </p>
+      </div>
+
+      <!-- Mandatory Initiation Banner (#F4EFEA with #721827 Border & Wide Flat Wooden Frat Paddle Icon) -->
+      <div class="max-w-3xl mx-auto mb-12">
+        <div class="rounded-2xl bg-[#F4EFEA] border-2 border-[#721827] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center justify-center text-center leading-none px-3.5 py-1.5 rounded-full bg-[#721827] text-[#FAF8F5] text-[10px] uppercase tracking-[0.18em] font-semibold">
+                Required Onboarding
+              </span>
+              <span class="text-xs uppercase tracking-[0.16em] font-semibold text-[#721827]">All New Members</span>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 class="font-serif text-2xl text-[#1C1715]">Mandatory Initiation</h3>
+              <!-- Wide Flat Rectangular Wooden Frat Paddle SVG Icon -->
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#FAF8F5] border border-[#721827]/35 text-[#721827]" title="Initiation Paddle">
+                <svg class="w-6 h-6" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Wooden Frat Paddle Icon">
+                  <!-- Wooden Handle & Leather Hanging Loop -->
+                  <path d="M5.5 30.5C4.2 31.8 2.8 31.2 3.4 29.8L6.2 27" stroke="#B8846F" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M6.2 29.8L13.5 22.5" stroke="#721827" stroke-width="2.6" stroke-linecap="round" />
+                  <!-- Wide Flat Rectangular Paddle Blade with Beveled Shoulder & Tip -->
+                  <path d="M12.5 18.8L22.5 8.8C23.4 7.9 24.9 7.9 25.8 8.8L29.2 12.2C30.1 13.1 30.1 14.6 29.2 15.5L19.2 25.5C18.3 26.4 16.8 26.4 15.9 25.5L12.5 22.1C11.6 21.2 11.6 19.7 12.5 18.8Z" fill="#FAF8F5" stroke="#721827" stroke-width="1.75" stroke-linejoin="round" />
+                  <!-- Inner Bevel Border & Ventilation Holes -->
+                  <path d="M14.8 19.5L23.2 11.1L26.9 14.8L18.5 23.2L14.8 19.5Z" stroke="#B8846F" stroke-width="0.9" stroke-linejoin="round" />
+                  <circle cx="19.3" cy="18.7" r="1.15" fill="#721827" />
+                  <circle cx="22.8" cy="15.2" r="1.15" fill="#721827" />
+                </svg>
+              </span>
+              <span class="font-serif text-xl sm:text-2xl text-[#1C1715]">— $150 One-Time Onboarding Fee</span>
+            </div>
+            <ul class="space-y-1.5 text-xs sm:text-sm text-charcoal/85 pt-0.5">
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#721827] mt-0.5">&#10022;</span>
+                <span><strong class="font-medium text-[#1C1715]">Signature Pearl Panties</strong></span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="text-[#721827] mt-0.5">&#10022;</span>
+                <span><strong class="font-medium text-[#1C1715]">1 Gift from your new Dom</strong></span>
+              </li>
+            </ul>
+          </div>
+          <div class="shrink-0 bg-[#FAF8F5] px-4 py-2.5 rounded-full border border-[#721827]/30 inline-flex items-center justify-center text-center leading-none">
+            <span class="text-xs uppercase tracking-[0.16em] font-semibold text-[#721827]">Included at Signup</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Tier Cards in a Clean 3-Column Grid. Each card's button stretches (::after, inset-0)
+           over the whole card on tablets and desktops, so a click anywhere on the card opens the mail-in
+           instructions for that tier. On phones each card is an accordion item that shows only its title and
+           badge (e.g. Annual Devotion / Best Value); tapping it shows the price, features and button. -->
+      <div class="grid grid-cols-1 md:grid-cols-[repeat(3,minmax(0,330px))] justify-center justify-items-center gap-4 md:gap-7 items-stretch">
+        
+        <!-- Tier 1: Annual Devotion ($100/mo) -->
+        <div data-track="tier_annual" class="editorial-card acc-item relative md:cursor-pointer w-full max-w-[330px] rounded-3xl bg-[#1C1715] text-[#FAF8F5] border border-[#1C1715] p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <a data-track="tier_annual_details" href="#tier-annual-details" aria-controls="tier-annual-details" class="acc-toggle block max-md:-m-6 max-md:p-6">
+              <div class="flex items-center gap-2 md:mb-6">
+                <span class="text-xs uppercase tracking-[0.2em] text-[#D6A996] font-medium">Annual Devotion</span>
+                <span class="ml-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center text-center leading-none px-3.5 py-1.5 rounded-full bg-[#721827] text-[#FAF8F5] text-[10px] uppercase tracking-[0.18em] font-semibold">
+                  Best Value
+                </span>
+                <svg class="acc-chevron md:hidden w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+              </div>
+            </a>
+            <div id="tier-annual-details" class="acc-body max-md:pt-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-serif text-5xl sm:text-6xl font-normal text-[#FAF8F5]">$100</span>
+                <span class="text-xs uppercase tracking-[0.16em] text-[#FAF8F5]/70">/ mo</span>
+              </div>
+              <p class="text-xs text-[#D6A996] mt-2 tracking-wide">Billed annually ($1,200/yr) saves 50% compared to monthly billing.</p>
+              <hr class="border-[#FAF8F5]/15 my-6" />
+          
+              <ul class="space-y-3.5 text-sm text-[#FAF8F5]/90 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#D6A996] mt-0.5">&#10022;</span>
+                  <span>Full 5-piece monthly Branded <span class="text-[#C93B54] font-semibold">Sub-Wear</span> parcel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#D6A996] mt-0.5">&#10022;</span>
+                  <span>Customizable bra &amp; panty sizing &amp; silhouette</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#D6A996] mt-0.5">&#10022;</span>
+                  <span>Qualifies for 1-Year Anniversary Milestone rewards after the 12-month waiting period</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#D6A996] mt-0.5">&#10022;</span>
+                  <span><span class="text-[#C93B54] font-semibold">Good Sub</span> Quarterly Bonus eligibility</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#D6A996] mt-0.5">&#10022;</span>
+                  <span>Dedicated concierge sizing &amp; styling profile</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <a data-track="tier_annual" href="https://logans-sub.com/" data-tier="annual" class="acc-body md:after:absolute md:after:inset-0 md:after:rounded-3xl mt-6 md:mt-8 w-full inline-flex items-center justify-center text-center rounded-full border border-[#D6A996] bg-[#D6A996] text-[#1C1715] hover:bg-[#721827] hover:border-[#721827] hover:text-white py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300">
+            Select Annual Plan
+          </a>
+        </div>
+
+        <!-- Tier 2: Monthly Submission ($200/mo) with Underlined "5-piece" -->
+        <div data-track="tier_monthly" class="editorial-card acc-item relative md:cursor-pointer w-full max-w-[330px] rounded-3xl bg-[#FAF8F5] text-[#1C1715] border border-sand hover:border-[#1C1715]/40 p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <a data-track="tier_monthly_details" href="#tier-monthly-details" aria-controls="tier-monthly-details" class="acc-toggle block max-md:-m-6 max-md:p-6">
+              <div class="flex items-center gap-2 md:mb-6">
+                <span class="text-xs uppercase tracking-[0.2em] text-[#721827] font-medium">Monthly <span class="text-[#721827] font-semibold">Sub</span>mission</span>
+                <span class="ml-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center text-center leading-none px-3.5 py-1.5 rounded-full bg-[#F4EFEA] text-charcoal text-[10px] uppercase tracking-[0.18em] font-medium">
+                  Most Flexible
+                </span>
+                <svg class="acc-chevron md:hidden w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+              </div>
+            </a>
+            <div id="tier-monthly-details" class="acc-body max-md:pt-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-serif text-5xl sm:text-6xl font-normal text-[#1C1715]">$200</span>
+                <span class="text-xs uppercase tracking-[0.16em] text-charcoal/65">/ mo</span>
+              </div>
+              <p class="text-xs text-charcoal/65 mt-2 tracking-wide">Billed monthly &bull; Cancel anytime</p>
+              <hr class="border-sand my-6" />
+          
+              <ul class="space-y-3.5 text-sm text-charcoal/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827] mt-0.5">&#10022;</span>
+                  <span>Full <span class="underline decoration-[#721827] underline-offset-4">5-piece</span> monthly Branded <span class="text-[#721827] font-semibold">Sub-Wear</span> parcel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827] mt-0.5">&#10022;</span>
+                  <span>One-size fits most sizing &amp; silhouette</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827] mt-0.5">&#10022;</span>
+                  <span>Standard lookbook submission access</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827] mt-0.5">&#10022;</span>
+                  <span><span class="text-[#721827] font-semibold">Good Sub</span> Quarterly Bonus eligibility (after 3 consecutive months)</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <a data-track="tier_monthly" href="https://logans-sub.com/" data-tier="monthly" class="acc-body md:after:absolute md:after:inset-0 md:after:rounded-3xl mt-6 md:mt-8 w-full inline-flex items-center justify-center text-center rounded-full border border-[#1C1715] bg-transparent hover:bg-[#721827] hover:border-[#721827] text-[#1C1715] hover:text-white py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300">
+            Select Monthly Plan
+          </a>
+        </div>
+
+        <!-- Tier 3: Quarterly Couture ($300/mo) -->
+        <div data-track="tier_quarterly" class="editorial-card acc-item relative md:cursor-pointer w-full max-w-[330px] rounded-3xl bg-[#FAF8F5] text-[#1C1715] border border-sand hover:border-[#1C1715]/40 p-6 md:p-8 flex flex-col justify-between">
+          <div>
+            <a data-track="tier_quarterly_details" href="#tier-quarterly-details" aria-controls="tier-quarterly-details" class="acc-toggle block max-md:-m-6 max-md:p-6">
+              <div class="flex items-center gap-2 md:mb-6">
+                <span class="text-xs uppercase tracking-[0.2em] text-[#B8846F] font-medium">Quarterly Couture</span>
+                <span class="ml-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center text-center leading-none px-3.5 py-1.5 rounded-full bg-[#F4EFEA] text-charcoal text-[10px] uppercase tracking-[0.18em] font-medium">
+                  Overly Expensive
+                </span>
+                <svg class="acc-chevron md:hidden w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+              </div>
+            </a>
+            <div id="tier-quarterly-details" class="acc-body max-md:pt-6">
+              <div class="flex items-baseline gap-1.5">
+                <span class="font-serif text-5xl sm:text-6xl font-normal text-[#1C1715]">$300</span>
+                <span class="text-xs uppercase tracking-[0.16em] text-charcoal/65">/ mo</span>
+              </div>
+              <p class="text-xs text-charcoal/65 mt-2 tracking-wide">Billed $900 every 3 months &bull; 3x more expensive than annual billing</p>
+              <hr class="border-sand my-6" />
+          
+              <ul class="space-y-3.5 text-sm text-charcoal/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#B8846F] mt-0.5">&#10022;</span>
+                  <span>Full 5-piece monthly Branded <span class="text-[#721827] font-semibold">Sub-Wear</span> parcel</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#B8846F] mt-0.5">&#10022;</span>
+                  <span>Customizable bra &amp; panty sizing &amp; silhouette</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#B8846F] mt-0.5">&#10022;</span>
+                  <span>Automatic 3-month <span class="text-[#721827] font-semibold">Good Sub</span> Quarterly Bonus window</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#B8846F] mt-0.5">&#10022;</span>
+                  <span>Priority seasonal capsule dispatch</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <a data-track="tier_quarterly" href="https://logans-sub.com/" data-tier="quarterly" class="acc-body md:after:absolute md:after:inset-0 md:after:rounded-3xl mt-6 md:mt-8 w-full inline-flex items-center justify-center text-center rounded-full border border-[#1C1715] bg-transparent hover:bg-[#721827] hover:border-[#721827] text-[#1C1715] hover:text-white py-3.5 px-6 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300">
+            Select Quarterly Plan
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. SECTION 3 (#loyalty-milestones): DEVOTION & SUBMISSION / LOYALTY & ANNIVERSARY MILESTONES -->
+  <section id="loyalty-milestones" class="py-10 lg:py-14 border-b border-sand bg-[#FAF8F5]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="max-w-3xl mx-auto text-center space-y-4 mb-12">
+        <span class="text-xs uppercase tracking-[0.24em] text-[#721827] font-semibold">Devotion &amp; Submission</span>
+        <h2 class="font-serif text-3xl sm:text-5xl font-normal text-[#1C1715]">Loyalty &amp; Anniversary Milestones</h2>
+        <p class="text-sm sm:text-base text-charcoal/75 font-light">
+          Consistent devotion and lookbook participation unlock seasonal capstones, bespoke jewelry, and decade-long collector tributes.
+        </p>
+      </div>
+
+      <!-- Interactive Milestone Tab Bar (<a href> links). Tablets and desktops only: on phones each panel
+           below is an accordion item with its own header instead. -->
+      <div class="max-md:hidden flex flex-wrap justify-center gap-2.5 sm:gap-3 mb-12" role="tablist" aria-label="Loyalty Milestones">
+        <a data-track="rites_tab_quarterly" href="#milestone-quarterly" id="tab-btn-quarterly" data-tab="quarterly" onclick="window.selectMilestone('quarterly'); return false;" class="milestone-tab active inline-flex items-center justify-center text-center rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium border border-[#1C1715] bg-[#1C1715] text-[#FAF8F5] transition-all duration-300 cursor-pointer">
+          <span><span class="text-[#C93B54] font-semibold">Good Sub</span> Quarterly Bonus</span>
+        </a>
+        <a data-track="rites_tab_1yr" href="#milestone-1yr" id="tab-btn-1yr" data-tab="1yr" onclick="window.selectMilestone('1yr'); return false;" class="milestone-tab inline-flex items-center justify-center text-center rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium border border-sand bg-[#FAF8F5] text-[#1C1715] hover:border-[#1C1715] transition-all duration-300 cursor-pointer">
+          <span>1 Year <span class="text-[#721827] font-semibold">Sub</span></span>
+        </a>
+        <a data-track="rites_tab_5yr" href="#milestone-5yr" id="tab-btn-5yr" data-tab="5yr" onclick="window.selectMilestone('5yr'); return false;" class="milestone-tab inline-flex items-center justify-center text-center rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium border border-sand bg-[#FAF8F5] text-[#1C1715] hover:border-[#1C1715] transition-all duration-300 cursor-pointer">
+          <span>5 Year <span class="text-[#721827] font-semibold">Sub</span></span>
+        </a>
+        <a data-track="rites_tab_10yr" href="#milestone-10yr" id="tab-btn-10yr" data-tab="10yr" onclick="window.selectMilestone('10yr'); return false;" class="milestone-tab inline-flex items-center justify-center text-center rounded-full px-6 py-3 text-xs uppercase tracking-[0.18em] font-medium border border-sand bg-[#FAF8F5] text-[#1C1715] hover:border-[#1C1715] transition-all duration-300 cursor-pointer">
+          <span>10 Year <span class="text-[#721827] font-semibold">Sub</span></span>
+        </a>
+      </div>
+
+      <!-- Tab Panel 1: Good Sub Quarterly Bonus -->
+      <div id="panel-quarterly" class="tab-panel active acc-item max-md:mb-3">
+        <h3 class="md:hidden">
+          <a data-track="rites_acc_quarterly" href="#panel-quarterly-body" aria-controls="panel-quarterly-body" class="acc-toggle flex items-center gap-3 rounded-2xl bg-[#F4EFEA]/65 border border-sand px-5 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#1C1715]">
+            <span><span class="text-[#C93B54] font-semibold">Good Sub</span> Quarterly Bonus</span>
+            <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </h3>
+        <div id="panel-quarterly-body" class="acc-body">
+          <div class="rounded-3xl bg-[#F4EFEA]/65 border border-sand p-8 sm:p-10">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-8 mb-8 border-b border-sand">
+              <div>
+                <span class="text-xs uppercase tracking-[0.2em] text-[#721827] font-semibold"><span class="text-[#721827] font-semibold">Good Sub</span> Quarterly Bonus</span>
+                <h3 class="font-serif text-3xl text-[#1C1715] mt-1">Four Seasonal Limited-Edition Capstones</h3>
+              </div>
+              <div class="rounded-2xl bg-[#FAF8F5] px-5 py-3.5 border border-sand text-xs text-charcoal/85 max-w-md leading-relaxed">
+                <strong class="text-[#1C1715] font-semibold">Qualification Criteria:</strong> Submit at least 1 lookbook photo in the last 3 months, maintain an active subscription for at least 3 months, and allow Logan to pick out your panties for you at least once.
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              <!-- Fall -->
+              <div class="editorial-card rounded-2xl bg-[#FAF8F5] border border-sand p-6">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#721827] font-semibold">Autumn Capstone</span>
+                <h4 class="font-serif text-2xl text-[#1C1715] mt-2 mb-2">Fall: Halloween Costume</h4>
+                <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                  Theatrical lace, velvet accents, and custom masquerade accessories designed for October evenings.
+                </p>
+              </div>
+              <!-- Winter -->
+              <div class="editorial-card rounded-2xl bg-[#FAF8F5] border border-sand p-6">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#721827] font-semibold">Holiday Capstone</span>
+                <h4 class="font-serif text-2xl text-[#1C1715] mt-2 mb-2">Winter: Mz. Clause Outfit</h4>
+                <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                  Plush crimson crushed velvet trimmed with faux-fur cuffs and satin ribbon detailing.
+                </p>
+              </div>
+              <!-- Spring -->
+              <div class="editorial-card rounded-2xl bg-[#FAF8F5] border border-sand p-6">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#721827] font-semibold">Romance Capstone</span>
+                <h4 class="font-serif text-2xl text-[#1C1715] mt-2 mb-2">Spring: Valentines Gift Set</h4>
+                <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                  Rose-embroidered sheer mesh ensemble paired with a collector rose butt plug keepsake.
+                </p>
+              </div>
+              <!-- Summer -->
+              <div class="editorial-card rounded-2xl bg-[#FAF8F5] border border-sand p-6">
+                <span class="text-[11px] uppercase tracking-[0.2em] text-[#721827] font-semibold">Summer Capstone</span>
+                <h4 class="font-serif text-2xl text-[#1C1715] mt-2 mb-2">Summer: 4th of July Uniform</h4>
+                <p class="text-xs text-charcoal/75 leading-relaxed font-light">
+                  Short Shorts paired with a fitted white boob-top with American Flag.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 2: 1 Year Sub -->
+      <div id="panel-1yr" class="tab-panel acc-item max-md:mb-3">
+        <h3 class="md:hidden">
+          <a data-track="rites_acc_1yr" href="#panel-1yr-body" aria-controls="panel-1yr-body" class="acc-toggle flex items-center gap-3 rounded-2xl bg-[#F4EFEA]/65 border border-sand px-5 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#1C1715]">
+            <span>1 Year <span class="text-[#721827] font-semibold">Sub</span></span>
+            <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </h3>
+        <div id="panel-1yr-body" class="acc-body">
+          <div class="rounded-3xl bg-[#F4EFEA]/65 border border-sand p-8 sm:p-12">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7 space-y-5">
+                <span class="text-xs uppercase tracking-[0.22em] text-[#721827] font-semibold">12 Months of Devotion</span>
+                <h3 class="font-serif text-3xl sm:text-4xl text-[#1C1715]">1 Year <span class="text-[#721827] font-semibold">Sub</span> Milestone</h3>
+                <p class="text-sm sm:text-base text-charcoal/80 font-light leading-relaxed">
+                  Celebrating your first full year in Logan’s inner circle with bespoke jewelry, collector-grade intimates, and private VIP access.
+                </p>
+                <ul class="space-y-4 pt-2">
+                  <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-full bg-[#721827]/15 text-[#721827] flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">1</span>
+                    <div>
+                      <h4 class="font-serif text-xl text-[#1C1715]">Tongue Ring</h4>
+                      <p class="text-xs text-charcoal/75">Precision-crafted hypoallergenic jewelry engraved with the signature <span class="text-[#721827] font-semibold whitespace-nowrap">Logan's Sub</span> branded emblem.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-full bg-[#721827]/15 text-[#721827] flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">2</span>
+                    <div>
+                      <h4 class="font-serif text-xl text-[#1C1715]">Invite Over*</h4>
+                      <p class="text-xs text-charcoal/75">*Submit a pic with your tongue ring out and Just The Tip in; pending approval.</p>
+                    </div>
+                  </li>
+                  <li class="flex items-start gap-3.5">
+                    <span class="w-6 h-6 rounded-full bg-[#721827]/15 text-[#721827] flex items-center justify-center text-xs font-semibold shrink-0 mt-0.5">3</span>
+                    <div>
+                      <h4 class="font-serif text-xl text-[#1C1715]">Just The Tip*</h4>
+                      <p class="text-xs text-charcoal/75">An elevated collector's edition panty featuring a Large-Bead Pearl statement piece.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="rounded-2xl bg-[#FAF8F5] border border-sand p-7 text-center space-y-4">
+                  <p class="font-serif italic text-2xl text-[#1C1715]">“One Year in <span class="text-[#721827] font-semibold">Sub-Wear</span>”</p>
+                  <p class="text-xs text-charcoal/75 leading-relaxed">
+                    All <span class="text-[#721827] font-semibold">sub</span>scribers qualify for 1-Year Anniversary Milestone rewards upon completing the 12-month waiting period.
+                  </p>
+                  <a data-track="rites_verify_milestone" href="#lookbook-portal" onclick="openLookbookModal(); return false;" class="inline-flex items-center justify-center text-center rounded-full bg-[#1C1715] text-[#FAF8F5] hover:bg-[#721827] px-6 py-3 text-xs uppercase tracking-[0.18em] transition-colors cursor-pointer">
+                    Verify Milestone Status
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 3: 5 Year Sub -->
+      <div id="panel-5yr" class="tab-panel acc-item max-md:mb-3">
+        <h3 class="md:hidden">
+          <a data-track="rites_acc_5yr" href="#panel-5yr-body" aria-controls="panel-5yr-body" class="acc-toggle flex items-center gap-3 rounded-2xl bg-[#F4EFEA]/65 border border-sand px-5 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#1C1715]">
+            <span>5 Year <span class="text-[#721827] font-semibold">Sub</span></span>
+            <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#721827]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </h3>
+        <div id="panel-5yr-body" class="acc-body">
+          <div class="rounded-3xl bg-[#F4EFEA]/65 border border-sand p-8 sm:p-12">
+            <div class="max-w-3xl mx-auto text-center space-y-5">
+              <span class="text-xs uppercase tracking-[0.22em] text-[#721827] font-semibold">60 Months &bull; Inner Circle</span>
+              <h3 class="font-serif text-3xl sm:text-5xl text-[#1C1715]">5 Year <span class="text-[#721827] font-semibold">Sub</span> Milestone</h3>
+              <p class="text-sm sm:text-base text-charcoal/85 font-light leading-relaxed">
+                An opportunity to put your brown ring around Dick* — private collector's invitation subject to 60-month continuous <span class="text-[#721827] font-semibold">Good Sub</span> standing and verification.
+              </p>
+              <div class="pt-4 flex flex-wrap justify-center gap-3 text-xs uppercase tracking-[0.16em] text-[#1C1715]">
+                <span class="px-4 py-2 rounded-full bg-[#FAF8F5] border border-sand">60-Month Continuous Standing</span>
+                <span class="px-4 py-2 rounded-full bg-[#FAF8F5] border border-sand">Private Collector's Invitation</span>
+                <span class="px-4 py-2 rounded-full bg-[#FAF8F5] border border-sand">Bespoke Couture Vault</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Panel 4: 10 Year Sub -->
+      <div id="panel-10yr" class="tab-panel acc-item max-md:mb-3">
+        <h3 class="md:hidden">
+          <a data-track="rites_acc_10yr" href="#panel-10yr-body" aria-controls="panel-10yr-body" class="acc-toggle flex items-center gap-3 rounded-2xl bg-[#1C1715] border border-charcoal px-5 py-4 text-xs uppercase tracking-[0.18em] font-medium text-[#FAF8F5]">
+            <span>10 Year <span class="text-[#C93B54] font-semibold">Sub</span></span>
+            <svg class="acc-chevron ml-auto w-4 h-4 shrink-0 text-[#D6A996]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6" /></svg>
+          </a>
+        </h3>
+        <div id="panel-10yr-body" class="acc-body">
+          <div class="rounded-3xl bg-[#1C1715] text-[#FAF8F5] border border-charcoal p-8 sm:p-12">
+            <div class="max-w-3xl mx-auto text-center space-y-5">
+              <span class="inline-block px-4 py-1.5 rounded-full bg-charcoal border border-[#D6A996]/30 text-xs uppercase tracking-[0.24em] text-[#D6A996] font-semibold">Invitation Only &bull; 120 Months</span>
+              <p class="font-serif italic text-3xl sm:text-5xl text-[#FAF8F5] leading-snug">
+                “One Pearl Necklace, cuming[sic] right up!” <span class="not-italic font-sans text-sm sm:text-base font-normal text-[#FAF8F5]/75 tracking-normal">-- Logan, at your 10-year anniversary as his <span class="text-[#C93B54] font-semibold whitespace-nowrap">Logan’s Sub</span></span>
+              </p>
+              <p class="text-sm text-[#FAF8F5]/80 font-light leading-relaxed pt-2">
+                Every ten-year member receives a collector freshwater pearl necklace finished with a custom 14k rose-gold <span class="text-[#C93B54] font-semibold whitespace-nowrap">Logan's Sub</span> branded clasp in an engraved velvet presentation case.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 7. SECTION 4 (#sub-a-friend): SUB A FRIEND & SMS COMMAND LINE -->
+  <section id="sub-a-friend" class="py-10 lg:py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Card: Sub a Friend Referral Form + Threesome Signup Bonus -->
+        <div class="lg:col-span-7 rounded-3xl bg-[#F4EFEA]/65 border border-sand p-8 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="text-xs uppercase tracking-[0.24em] text-[#721827] font-semibold">Invitation Only</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#1C1715]"><span class="text-[#721827] font-semibold">Sub</span> a Friend</h2>
+            <p class="text-sm text-charcoal/80 font-light leading-relaxed">
+              Introduce someone special to Branded <span class="text-[#721827] font-semibold">Sub-Wear</span>. Submit their email address and phone number to dispatch a private invitation.
+            </p>
+
+            <!-- Threesome Signup Bonus Callout -->
+            <div class="rounded-2xl bg-[#FAF8F5] border border-[#721827]/35 p-5 space-y-2.5">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#721827]"></span>
+                <h3 class="text-xs uppercase tracking-[0.2em] font-semibold text-[#1C1715]">Threesome Signup Bonus</h3>
+              </div>
+              <p class="text-xs text-charcoal/85 leading-relaxed">
+                <strong class="text-[#721827] font-semibold">Eligibility Requirement:</strong> Your referred friend must purchase an eligible subscription package for both of you to unlock:
+              </p>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-charcoal/85 font-light">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827]">&#10022;</span>
+                  <span>Each gets <strong class="font-medium text-[#1C1715]">one free bonus gift from her new Dom</strong></span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#721827]">&#10022;</span>
+                  <span><strong class="font-medium text-[#1C1715]">Opportunity to submit pictures to Logan</strong></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <form id="referralForm" class="relative space-y-4 pt-2">
+            <div class="absolute -left-[10000px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+  <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+</div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="friendEmail" class="block text-xs uppercase tracking-[0.16em] text-[#1C1715] font-medium mb-1.5">Friend's Email</label>
+                <input type="email" id="friendEmail" required placeholder="friend@example.com" class="w-full rounded-xl bg-[#FAF8F5] border border-sand focus:border-[#721827] focus:outline-none px-4 py-3 text-sm text-[#1C1715] transition-colors" />
+              </div>
+              <div>
+                <label for="friendPhone" class="block text-xs uppercase tracking-[0.16em] text-[#1C1715] font-medium mb-1.5">Friend's Phone Number</label>
+                <input type="tel" id="friendPhone" required placeholder="(555) 234-5678" class="w-full rounded-xl bg-[#FAF8F5] border border-sand focus:border-[#721827] focus:outline-none px-4 py-3 text-sm text-[#1C1715] transition-colors" />
+              </div>
+            </div>
+
+            <a data-track="referral_send_invite" href="#submit-referral" onclick="document.getElementById('referralForm').requestSubmit(); return false;" class="inline-flex items-center justify-center text-center rounded-full bg-[#1C1715] hover:bg-[#721827] text-[#FAF8F5] py-4 px-8 text-xs uppercase tracking-[0.2em] font-semibold transition-all duration-300 cursor-pointer">
+              Send Private Invitation
+            </a>
+
+            <div id="referralFeedback" class="hidden rounded-xl bg-[#FAF8F5] border border-[#721827]/35 p-4 text-xs text-[#1C1715] leading-relaxed"></div>
+          </form>
+        </div>
+
+        <!-- Right Card: Email Command Line / Direct Master Command (id kept for existing #sms-command-line links) -->
+        <div id="sms-command-line" class="lg:col-span-5 rounded-3xl bg-[#1C1715] text-[#FAF8F5] border border-charcoal p-8 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <span class="text-xs uppercase tracking-[0.24em] text-[#D6A996] font-semibold">Direct Master Command</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-normal text-[#FAF8F5]">Email Command Line</h2>
+            <p class="text-sm text-[#FAF8F5]/80 font-light leading-relaxed">
+              Email <span class="text-[#C93B54] font-semibold">SUB</span> to <a data-track="dms_email_link" href="mailto:me@LoganBesecker.com?subject=SUB" class="font-semibold text-[#FAF8F5] hover:text-[#C93B54] transition-colors">me@LoganBesecker.com</a> to <span class="text-[#C93B54] font-semibold">Begin</span> Air <span class="text-[#C93B54] font-semibold underline decoration-[#C93B54] underline-offset-4">DROPPING YOUR PANTIES</span><br><br>
+              Receive instant alerts for secret panty drops, lookbook casting calls, and seasonal bonus windows.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-charcoal/80 border border-[#FAF8F5]/10 p-6 space-y-3">
+            <span class="block text-[10px] uppercase tracking-[0.22em] text-[#D6A996]">Direct Submission Line</span>
+            <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
+              <a data-track="dms_email_address" href="mailto:me@LoganBesecker.com?subject=SUB" class="font-serif text-lg sm:text-2xl lg:text-xl xl:text-[26px] leading-tight tracking-wide text-[#FAF8F5] font-semibold hover:text-[#C93B54] transition-colors break-words">me@<wbr>LoganBesecker.com</a>
+              <span class="text-xs uppercase tracking-[0.18em] text-[#FAF8F5]/75 whitespace-nowrap">Passphrase: <span class="text-[#C93B54] font-bold">SUB</span></span>
+            </div>
+            <p class="text-[11px] text-[#FAF8F5]/60 leading-relaxed pt-1">
+              18+ subscribers only. Standard message and data rates may apply. Reply STOP at any time to opt out.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+  <!-- 8. FOOTER (3-Column Dark Espresso Layout) -->
+  <footer class="bg-[#140D0B] text-[#FAF8F5] border-t border-charcoal">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 py-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12 pb-12 border-b border-[#FAF8F5]/10">
+        
+        <!-- Column 1: Circular Double-Ring LOGAN'S / SUB Medallion Crest + Single-Line Brand Name + Tagline + Instagram Badge -->
+        <div class="md:col-span-5 space-y-5">
+          <a data-track="footer_logo" href="https://logans-sub.com/" aria-label="Logans-Sub.com: subscribe" class="inline-flex items-center gap-3.5 group focus:outline-none">
+            <div class="w-12 h-12 rounded-full border border-[#FAF8F5]/30 p-0.5 bg-[#1C1715] group-hover:border-[#C93B54] transition-colors duration-300 flex items-center justify-center shrink-0">
+              <div class="w-full h-full rounded-full border border-[#C93B54]/60 flex flex-col items-center justify-center leading-none text-center px-1">
+                <span class="font-serif text-[6px] font-bold tracking-[0.08em] text-[#FAF8F5] uppercase">LOGAN'S</span>
+                <span class="w-4 h-[1px] bg-[#B8846F] my-0.5"></span>
+                <span class="font-serif text-[9.5px] font-bold tracking-[0.16em] text-[#C93B54] uppercase">SUB</span>
+              </div>
+            </div>
+            <span class="font-serif text-2xl tracking-tight text-[#FAF8F5] whitespace-nowrap">
+              <span class="text-[#C93B54] font-semibold">Logans-Sub</span>.com
+            </span>
+          </a>
+
+          <p class="font-serif text-base text-[#FAF8F5]/80 leading-relaxed max-w-sm">
+            &ldquo;Dress like you&rsquo;re <span class="text-[#C93B54] font-semibold whitespace-nowrap">Logan&rsquo;s Sub</span>.&rdquo;
+          </p>
+
+          <div class="inline-flex items-center gap-2.5 rounded-full bg-[#1C1715] border border-[#FAF8F5]/15 px-4 py-2 text-xs tracking-[0.16em]">
+            <span class="text-[#D6A996] font-semibold">@LogansSub</span>
+            <span class="text-[#FAF8F5]/40">&bull;</span>
+            <span class="text-[#FAF8F5]/80">#LogansSub</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Navigation -->
+        <div class="md:col-span-3 space-y-4">
+          <h3 class="text-xs uppercase tracking-[0.22em] text-[#D6A996] font-semibold">Navigation</h3>
+          <ul class="space-y-3 text-sm text-[#FAF8F5]/80 font-light">
+            <li>
+              <a data-track="footer_subscribe" href="https://logans-sub.com/" class="hover:text-[#FAF8F5] transition-colors"><span class="text-[#C93B54] font-semibold">Sub</span>, <span class="text-[#C93B54] font-semibold">Sub</span>scribe</a>
+            </li>
+            <li>
+              <a data-track="footer_your_box"href="#the-box" class="hover:text-[#FAF8F5] transition-colors">Your Box</a>
+            </li>
+            <li>
+              <a data-track="footer_tiers" href="#membership-tiers" class="hover:text-[#FAF8F5] transition-colors">Tiers of <span class="text-[#C93B54] font-semibold">Sub</span>mission</a>
+            </li>
+            <li>
+              <a data-track="footer_lookbook" href="#lookbook-portal" onclick="openLookbookModal(); return false;" class="hover:text-[#FAF8F5] transition-colors cursor-pointer">Lookbook Portal</a>
+            </li>
+            <li>
+              <a data-track="footer_rites" href="#loyalty-milestones" class="hover:text-[#FAF8F5] transition-colors">Rites of Devotion</a>
+            </li>
+            <li>
+              <a data-track="footer_sub_a_friend" href="#sub-a-friend" class="hover:text-[#FAF8F5] transition-colors"><span class="text-[#C93B54] font-semibold">Sub</span> a Friend</a>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Concierge & Legal -->
+        <div class="md:col-span-4 space-y-4">
+          <h3 class="text-xs uppercase tracking-[0.22em] text-[#D6A996] font-semibold">Concierge &amp; Legal</h3>
+          <ul class="space-y-3 text-sm text-[#FAF8F5]/80 font-light">
+            <li>
+              <a data-track="footer_email" href="mailto:me@LoganBesecker.com?subject=SUB" class="hover:text-[#FAF8F5] transition-colors"><span class="text-[#C93B54] font-semibold">SUB</span> to me@LoganBesecker.com</a>
+            </li>
+            <li>
+              <a data-track="footer_lookbook_rules" href="#lookbook-portal" onclick="openLookbookModal(); return false;" class="hover:text-[#FAF8F5] transition-colors cursor-pointer">Lookbook Submission Guidelines</a>
+            </li>
+          </ul>
+          <p class="text-[11px] text-[#FAF8F5]/55 leading-relaxed pt-2">
+            Customers required to be 18+ and pictures are to be reusable royalty free by Logan and Associated Partners.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-xs text-[#FAF8F5]/60">
+        <p>&copy; 2026 <span class="text-[#C93B54] font-semibold">Logans-Sub</span>.com. All rights reserved. Must be 18+ to subscribe.</p>
+        <p class="text-[#FAF8F5]/70 tracking-wide">Discreet Unbranded Packaging &bull; Worldwide Panty Delivery</p>
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- 9. HIDDEN-BY-DEFAULT INTERACTIVE MODAL -->
+
+  <!-- Lookbook Portal Modal -->
+  <div data-track="lookbook_backdrop" id="lookbookModal" aria-hidden="true" class="modal-backdrop hidden fixed inset-0 z-50 bg-[#1C1715]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-[#FAF8F5] border border-sand p-7 sm:p-9 text-[#1C1715] relative">
+      <a data-track="lookbook_close" href="#close" onclick="closeModal('lookbookModal'); return false;" aria-label="Close lookbook portal" class="absolute top-6 right-6 w-9 h-9 rounded-full border border-sand inline-flex items-center justify-center text-charcoal hover:border-[#1C1715] transition-colors cursor-pointer">
+        &#10005;
+      </a>
+
+      <span class="text-[11px] uppercase tracking-[0.22em] text-[#721827] font-semibold">Member Lookbook Portal</span>
+      <h3 class="font-serif text-3xl text-[#1C1715] mt-1">Submit Your <span class="text-[#721827] font-semibold">Sub-Wear</span> Photo</h3>
+      <p class="text-xs text-charcoal/75 mt-1 pb-5 border-b border-sand">
+        Upload an 18+ photo wearing a prior month’s Branded <span class="text-[#721827] font-semibold">Sub-Wear</span> to unlock custom panty selection from next month’s lookbook.
+      </p>
+
+      <form id="lookbookForm" class="relative space-y-4 mt-5">
+        <div class="absolute -left-[10000px] top-auto w-px h-px overflow-hidden" aria-hidden="true">
+  <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+</div>
+
+        <div>
+          <label for="lookbookEmail" class="block text-[11px] uppercase tracking-[0.16em] text-[#1C1715] font-medium mb-1.5">Member Email</label>
+          <input type="email" id="lookbookEmail" required autocomplete="email" placeholder="member@example.com" class="w-full rounded-xl bg-[#F4EFEA] border border-sand px-3.5 py-3 text-sm text-[#1C1715] focus:outline-none focus:border-[#721827]" />
+        </div>
+
+        <div>
+          <label for="lookbookFile" class="block text-[11px] uppercase tracking-[0.16em] text-[#1C1715] font-medium mb-1.5">Prior Month’s Sub-Wear Photo <span class="normal-case tracking-normal text-charcoal/60">(JPEG, PNG, WebP, GIF or HEIC, up to 15 MB)</span></label>
+          <input data-track="lookbook_choose_photo" type="file" id="lookbookFile" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" required class="w-full rounded-xl bg-[#F4EFEA] border border-sand px-3.5 py-2.5 text-xs text-[#1C1715] file:mr-3 file:rounded-full file:border-0 file:bg-[#1C1715] file:px-4 file:py-1.5 file:text-[11px] file:uppercase file:tracking-wider file:text-[#FAF8F5] hover:file:bg-[#721827] cursor-pointer" />
+        </div>
+
+        <label class="flex items-start gap-2.5 text-xs text-charcoal/80 pt-1 cursor-pointer">
+          <input data-track="lookbook_age_checkbox" type="checkbox" id="lookbookAge" required class="mt-0.5 accent-[#721827]" />
+          <span>I confirm I am 18+ and grant Logan and Associated Partners a royalty-free, reusable license to these submitted pictures.</span>
+        </label>
+
+        <a data-track="lookbook_submit" href="#submit-lookbook" onclick="document.getElementById('lookbookForm').requestSubmit(); return false;" class="w-full inline-flex items-center justify-center text-center rounded-full bg-[#1C1715] hover:bg-[#721827] text-[#FAF8F5] py-4 px-6 text-xs uppercase tracking-[0.2em] font-semibold transition-colors cursor-pointer">
+          Submit Photo &amp; Unlock Catalog
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mail-in Subscription Modal. Opened by every href="https://logans-sub.com/" link (the logos, the header's
+       "Sub, Buy Now" button, the footer's "Sub, Subscribe" link and the tier cards). A tier card's
+       data-tier highlights that tier's row (see openSubscribeModal in site.js). -->
+  <div data-track="subscribe_backdrop" id="subscribeModal" role="dialog" aria-modal="true" aria-labelledby="subscribeTitle" aria-hidden="true" class="modal-backdrop hidden fixed inset-0 z-50 bg-[#1C1715]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="modal-panel w-full max-w-lg max-h-[calc(100dvh-2rem)] overflow-y-auto rounded-3xl bg-[#FAF8F5] border border-sand p-7 sm:p-9 text-[#1C1715] relative">
+      <a data-track="subscribe_close" href="#close" onclick="closeModal('subscribeModal'); return false;" aria-label="Close subscription instructions" class="absolute top-6 right-6 w-9 h-9 rounded-full border border-sand inline-flex items-center justify-center text-charcoal hover:border-[#1C1715] transition-colors">
+        &#10005;
+      </a>
+
+      <span class="text-[11px] uppercase tracking-[0.22em] text-[#721827] font-semibold">Mail-In Membership</span>
+      <h3 id="subscribeTitle" class="font-serif text-3xl text-[#1C1715] mt-1 pr-10">Begin Your <span class="text-[#721827] font-semibold">Sub</span>scription</h3>
+      <p class="text-xs text-charcoal/75 mt-1 pb-5 border-b border-sand">
+        <span class="text-[#721827] font-semibold">Sub</span>scriptions begin by mail. Choose your tier and how long you're paying for, then send cash or a check for the total to the address below.
+      </p>
+
+      <!-- Tier + length pickers; updateSubscribeTotal() in site.js works out the total due. -->
+      <fieldset class="mt-5">
+        <legend class="text-[11px] uppercase tracking-[0.18em] text-charcoal/70 font-semibold mb-2">Choose your tier</legend>
+        <div class="space-y-2">
+          <label data-tier-row="annual" class="tier-row flex items-center gap-3 rounded-xl border border-sand px-4 py-3 cursor-pointer">
+            <input data-track="subscribe_tier_annual" type="radio" name="subscribeTier" value="annual" class="shrink-0 accent-[#721827]" />
+            <span class="flex-1 text-xs uppercase tracking-[0.16em] font-medium">Annual Devotion</span>
+            <span class="text-xs text-charcoal/70 whitespace-nowrap"><span class="font-serif text-lg text-[#1C1715]">$1,200</span> / year</span>
+          </label>
+          <label data-tier-row="monthly" class="tier-row flex items-center gap-3 rounded-xl border border-sand px-4 py-3 cursor-pointer">
+            <input data-track="subscribe_tier_monthly" type="radio" name="subscribeTier" value="monthly" class="shrink-0 accent-[#721827]" />
+            <span class="flex-1 text-xs uppercase tracking-[0.16em] font-medium">Monthly <span class="text-[#721827] font-semibold">Sub</span>mission</span>
+            <span class="text-xs text-charcoal/70 whitespace-nowrap"><span class="font-serif text-lg text-[#1C1715]">$200</span> / month</span>
+          </label>
+          <label data-tier-row="quarterly" class="tier-row flex items-center gap-3 rounded-xl border border-sand px-4 py-3 cursor-pointer">
+            <input data-track="subscribe_tier_quarterly" type="radio" name="subscribeTier" value="quarterly" class="shrink-0 accent-[#721827]" />
+            <span class="flex-1 text-xs uppercase tracking-[0.16em] font-medium">Quarterly Couture</span>
+            <span class="text-xs text-charcoal/70 whitespace-nowrap"><span class="font-serif text-lg text-[#1C1715]">$900</span> / 3 months</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="mt-4 flex items-center justify-between gap-3">
+        <label for="subscribeQty" class="text-[11px] uppercase tracking-[0.18em] text-charcoal/70 font-semibold">Paying for</label>
+        <select data-track="subscribe_length" id="subscribeQty" disabled class="min-w-0 flex-1 max-w-[14rem] rounded-xl bg-[#F4EFEA] border border-sand px-3.5 py-2.5 text-sm text-[#1C1715] focus:outline-none focus:border-[#721827] disabled:opacity-50">
+          <option>Choose a tier first</option>
+        </select>
+      </div>
+
+      <!-- Total due = tier price × length + the one-time Mandatory Initiation fee (the banner above the
+           tier cards). Shaped like a credit card: ISO/IEC 7810 ID-1, 85.60 × 53.98 mm (about 1.586:1). -->
+      <div class="mt-4 aspect-[85.6/53.98] flex flex-col justify-between rounded-2xl bg-[#1C1715] text-[#FAF8F5] px-5 py-4" aria-live="polite">
+        <dl class="space-y-1.5 text-xs text-[#FAF8F5]/75 pb-3 border-b border-[#FAF8F5]/15">
+          <div class="flex justify-between gap-3">
+            <dt id="subscribeSummary">Choose a tier above</dt>
+            <dd id="subscribeSubtotal" class="whitespace-nowrap">—</dd>
+          </div>
+          <div class="flex justify-between gap-3">
+            <dt>
+              Mandatory Initiation
+              <!-- Same paddle icon as the Mandatory Initiation banner above the tier cards, scaled down. -->
+              <span class="inline-flex items-center justify-center align-middle w-5 h-5 mx-0.5 rounded-full bg-[#FAF8F5] border border-[#721827]/35" title="Initiation Paddle">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M5.5 30.5C4.2 31.8 2.8 31.2 3.4 29.8L6.2 27" stroke="#B8846F" stroke-width="1.3" stroke-linecap="round" />
+                  <path d="M6.2 29.8L13.5 22.5" stroke="#721827" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M12.5 18.8L22.5 8.8C23.4 7.9 24.9 7.9 25.8 8.8L29.2 12.2C30.1 13.1 30.1 14.6 29.2 15.5L19.2 25.5C18.3 26.4 16.8 26.4 15.9 25.5L12.5 22.1C11.6 21.2 11.6 19.7 12.5 18.8Z" fill="#FAF8F5" stroke="#721827" stroke-width="1.75" stroke-linejoin="round" />
+                  <path d="M14.8 19.5L23.2 11.1L26.9 14.8L18.5 23.2L14.8 19.5Z" stroke="#B8846F" stroke-width="0.9" stroke-linejoin="round" />
+                  <circle cx="19.3" cy="18.7" r="1.15" fill="#721827" />
+                  <circle cx="22.8" cy="15.2" r="1.15" fill="#721827" />
+                </svg>
+              </span>
+              <span class="text-[#FAF8F5]/55">(one-time onboarding fee)</span>
+            </dt>
+            <dd class="whitespace-nowrap">$150</dd>
+          </div>
+        </dl>
+        <div class="flex items-baseline justify-between gap-3">
+          <span class="text-[11px] uppercase tracking-[0.22em] text-[#D6A996] font-semibold">Total due</span>
+          <span id="subscribeTotal" class="font-serif text-3xl">—</span>
+        </div>
+      </div>
+
+      <ol class="mt-6 space-y-4 text-sm text-charcoal/85">
+        <li class="flex gap-3">
+          <span class="shrink-0 w-6 h-6 rounded-full bg-[#1C1715] text-[#FAF8F5] text-[11px] font-semibold inline-flex items-center justify-center">1</span>
+          <span class="pt-0.5">Make checks payable to <strong class="font-semibold text-[#1C1715]">Logan Besecker</strong>.</span>
+        </li>
+        <li class="flex gap-3">
+          <span class="shrink-0 w-6 h-6 rounded-full bg-[#1C1715] text-[#FAF8F5] text-[11px] font-semibold inline-flex items-center justify-center">2</span>
+          <div class="pt-0.5 flex-1">
+            Mail your cash or check for the total due to:
+            <address class="not-italic mt-2 rounded-xl bg-[#F4EFEA] border border-sand px-4 py-3 text-[#1C1715] font-medium leading-relaxed">
+              Logan Besecker<br />
+              Logans-Sub.com<br />
+              41 Layman Ct.<br />
+              Walnut Creek, CA 94596
+            </address>
+          </div>
+        </li>
+        <li class="flex gap-3">
+          <span class="shrink-0 w-6 h-6 rounded-full bg-[#1C1715] text-[#FAF8F5] text-[11px] font-semibold inline-flex items-center justify-center">3</span>
+          <span class="pt-0.5">Include a note with your name, email, shipping address and <span id="subscribeNoteTier">the tier you chose</span>.</span>
+        </li>
+      </ol>
+
+      <p class="text-[11px] text-charcoal/60 mt-6 pt-4 border-t border-sand">18+ members only.</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner (Hidden until triggered) -->
+  <div id="toastBanner" role="status" aria-live="polite" class="toast-banner hidden fixed bottom-5 right-5 left-5 sm:left-auto sm:max-w-md z-50 rounded-2xl bg-[#1C1715] text-[#FAF8F5] border border-[#B8846F]/40 px-5 py-4 shadow-xl">
+    <p id="toastMessage" class="text-xs leading-relaxed text-[#FAF8F5]"></p>
+  </div>
+
+  <script src="https://logans-sub.com/js/site.js?v=ea27d043cb"></script>
+</body>
+</html>
