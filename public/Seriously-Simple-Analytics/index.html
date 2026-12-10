@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeriouslySimpleAnalytics | Enterprise Intelligence, Zero Overhead</title>
+    <link rel="canonical" href="https://seriouslysimpleanalytics.com/">
+    <meta property="og:url" content="https://seriouslysimpleanalytics.com/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        slate: {
+                            850: '#151e2e',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+<!-- Google Tag Manager. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has a Google tag of its own is
+     left alone, so per-property container IDs survive. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQGGW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-slate-900 selection:text-white">
+
+    <!-- Navigation -->
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-lg bg-slate-900 flex items-center justify-center text-white font-serif font-bold text-xl shadow-sm">
+                        S
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-slate-900 block leading-none">SeriouslySimpleAnalytics</span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">Enterprise Telemetry</span>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#executive-overview" class="hover:text-slate-900 transition-colors">Strategic Value</a>
+                    <a href="#telemetry-preview" class="hover:text-slate-900 transition-colors">Executive Dashboard</a>
+                    <a href="#ai-intelligence" class="hover:text-slate-900 transition-colors">AI Visibility</a>
+                    <a href="#governance" class="hover:text-slate-900 transition-colors">Privacy & Compliance</a>
+                </nav>
+
+                <!-- Actions -->
+                <div class="flex items-center space-x-4">
+                    <button onclick="openModal('signin')" class="hidden sm:inline-block text-sm font-medium text-slate-700 hover:text-slate-900 transition-colors px-3 py-2">
+                        Executive Login
+                    </button>
+                    <button onclick="openModal('deploy')" class="bg-slate-900 hover:bg-slate-800 text-white text-sm font-medium px-5 py-2.5 rounded-lg shadow-sm transition-all duration-200 flex items-center space-x-2">
+                        <span>Deploy Free</span>
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-slate-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-slate-800">
+        <!-- Subtle Executive Grid Pattern -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] opacity-25"></div>
+        
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center space-x-2 bg-slate-900/90 border border-slate-700/80 rounded-full px-4 py-1.5 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Zero Licensing Fees · Unmetered Scale · Privacy-First</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+                    Boardroom-Ready Web Intelligence. <br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-amber-200">Zero Engineering Tax.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 font-light leading-relaxed max-w-3xl mx-auto mb-10">
+                    Eliminate six-figure analytics contracts, complex tagging plans, and compliance liabilities. Deploy one lightweight script to capture true user engagement, conversion friction, and AI crawler footprint across every domain—completely free, forever.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <button onclick="openModal('deploy')" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-8 py-4 rounded-xl shadow-lg shadow-amber-500/10 transition-all duration-200 text-base">
+                        Create Enterprise Account
+                    </button>
+                    <a href="#telemetry-preview" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium px-8 py-4 rounded-xl transition-all duration-200 text-base">
+                        Inspect Live Telemetry
+                    </a>
+                </div>
+
+                <!-- C-Suite KPI Bar -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-slate-800/80 text-left">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Total Cost of Ownership</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1">$0 <span class="text-sm font-normal text-slate-400">/ unlimited</span></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Implementation Time</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1">&lt; 60 sec <span class="text-sm font-normal text-slate-400">1 tag</span></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Data Sampling</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1">0% <span class="text-sm font-normal text-slate-400">100% fidelity</span></p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">AI Bot Recognition</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1">14+ LLMs <span class="text-sm font-normal text-slate-400">auto-isolated</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Strategic Value Pillars (Tailored for CEO, CFO, CTO, CMO) -->
+    <section id="executive-overview" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">The Executive Mandate</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">
+                    Built for Capital Efficiency and Operational Clarity
+                </h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    Traditional enterprise analytics platforms penalize growth with tiered event quotas and require dedicated engineering headcount to maintain brittle tracking plans. We replaced the entire stack with a single autonomous tag.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- CFO Card -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-slate-300 transition-all shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm mb-5">
+                        CFO
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Zero SaaS Bloat</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Unmetered traffic across all corporate domains. No event quotas, no overage penalties, and no data sampling thresholds—completely free at any scale.
+                    </p>
+                </div>
+
+                <!-- CTO Card -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-slate-300 transition-all shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm mb-5">
+                        CTO
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Zero Tagging Debt</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        One <code class="text-xs bg-slate-200 px-1.5 py-0.5 rounded text-slate-800">&lt;script&gt;</code> tag automatically captures clicks, outbound links, scroll depth, and form drop-offs using existing DOM identifiers. Zero code annotations.
+                    </p>
+                </div>
+
+                <!-- CMO Card -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-slate-300 transition-all shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm mb-5">
+                        CMO
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">True Attention Metrics</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Distinguish passive open tabs from genuine executive attention. Dwell time is strictly separated from active engagement, paired with field-level form abandonment.
+                    </p>
+                </div>
+
+                <!-- CISO / General Counsel Card -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 hover:border-slate-300 transition-all shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-slate-900 text-amber-400 flex items-center justify-center font-bold text-sm mb-5">
+                        CISO
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Privacy by Architecture</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Full IP addresses never touch the database. Passwords are masked client-side, and a single first-party cookie rotates daily via salted hashing.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Executive Dashboard Preview -->
+    <section id="telemetry-preview" class="py-20 lg:py-28 bg-slate-100 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Unified Command Center</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2">
+                        Signal Over Noise, From Day One
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        Interactive preview of the live executive telemetry suite. Toggle timeframes to inspect human conversion journeys isolated from automated AI scrapers.
+                    </p>
+                </div>
+
+                <!-- Interactive Timeframe Switcher -->
+                <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm self-start">
+                    <button onclick="switchTimeframe('24h')" id="btn-24h" class="tf-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">24 Hours</button>
+                    <button onclick="switchTimeframe('7d')" id="btn-7d" class="tf-btn px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:text-slate-900 transition-all">7 Days</button>
+                    <button onclick="switchTimeframe('30d')" id="btn-30d" class="tf-btn px-4 py-2 rounded-lg text-sm font-semibold bg-slate-900 text-white shadow-sm transition-all">30 Days</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Frame -->
+            <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xl overflow-hidden">
+                <!-- Top Window Bar -->
+                <div class="bg-slate-900 px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-slate-800">
+                    <div class="flex items-center space-x-3">
+                        <div class="flex space-x-1.5">
+                            <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                            <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                            <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                        </div>
+                        <span class="text-xs font-mono text-slate-400">enterprise.seriouslysimpleanalytics.com / executive-view</span>
+                    </div>
+                    <div class="flex items-center space-x-2 text-xs text-emerald-400 font-medium bg-emerald-950/60 border border-emerald-800/60 px-3 py-1 rounded-full">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                        <span>Impossible Dwell & Bot Junk Filtered Automatically</span>
+                    </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Top 4 KPI Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Verified Sessions</span>
+                                <span id="kpi-sessions-delta" class="text-xs font-semibold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">+18%</span>
+                            </div>
+                            <p id="kpi-sessions" class="text-3xl font-bold text-slate-900 mt-2">15,603</p>
+                            <p id="kpi-peak" class="text-xs text-slate-500 mt-1">Peak velocity: 1,112 / hour</p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Unique Decision Makers</span>
+                                <span id="kpi-visitors-pct" class="text-xs font-semibold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full">66% ratio</span>
+                            </div>
+                            <p id="kpi-visitors" class="text-3xl font-bold text-slate-900 mt-2">10,298</p>
+                            <p class="text-xs text-slate-500 mt-1">100% human traffic (AI excluded)</p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Pageviews</span>
+                                <span id="kpi-pv-ratio" class="text-xs font-semibold text-slate-700 bg-slate-200 px-2 py-0.5 rounded-full">1.3 / session</span>
+                            </div>
+                            <p id="kpi-pageviews" class="text-3xl font-bold text-slate-900 mt-2">20,611</p>
+                            <p class="text-xs text-slate-500 mt-1">Unmetered & unsampled</p>
+                        </div>
+
+                        <div class="p-5 rounded-xl bg-slate-900 text-white border border-slate-800">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Dwell vs. Active Time</span>
+                                <span class="text-xs font-semibold text-slate-300 bg-slate-800 px-2 py-0.5 rounded-full">Separated</span>
+                            </div>
+                            <p id="kpi-dwell" class="text-3xl font-bold text-white mt-2">2m 41s</p>
+                            <p id="kpi-active" class="text-xs text-amber-300 mt-1">1m 09s verified active engagement</p>
+                        </div>
+                    </div>
+
+                    <!-- Middle Grid: Busiest Pages & AI Crawlers Named -->
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                        <!-- Busiest Pages -->
+                        <div class="rounded-xl border border-slate-200 p-6">
+                            <div class="flex items-center justify-between mb-5">
+                                <h3 class="font-bold text-slate-900">High-Intent Entry & Conversion Pages</h3>
+                                <span class="text-xs text-slate-500 font-medium">Share of Traffic</span>
+                            </div>
+                            <div id="busiest-pages-list" class="space-y-4">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+
+                        <!-- AI Crawlers Named -->
+                        <div class="rounded-xl border border-slate-200 p-6 bg-slate-50/50">
+                            <div class="flex items-center justify-between mb-5">
+                                <div>
+                                    <h3 class="font-bold text-slate-900">AI Crawlers, Named & Quarantined</h3>
+                                    <p class="text-xs text-slate-500">Kept out of human visitor counts; reported separately</p>
+                                </div>
+                                <span id="ai-total-badge" class="text-xs font-bold text-amber-800 bg-amber-100 border border-amber-200 px-2.5 py-1 rounded-lg">4,682 visits</span>
+                            </div>
+                            <div id="ai-crawlers-list" class="space-y-4">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Page-to-Page Conversion Flow -->
+                    <div class="rounded-xl border border-slate-200 p-6 bg-slate-50">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-4 gap-2">
+                            <div>
+                                <h3 class="font-bold text-slate-900">Executive Conversion Journey (Page-to-Page Flow)</h3>
+                                <p class="text-xs text-slate-500">Auto-mapped route progression without manual funnel configuration</p>
+                            </div>
+                            <span class="text-xs font-semibold text-slate-600">Primary Revenue Path</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
+                            <div class="bg-white border border-slate-300 px-4 py-2.5 rounded-lg shadow-sm font-mono text-xs sm:text-sm font-semibold text-slate-800">/ (Landing)</div>
+                            <span class="text-slate-400 font-bold">→</span>
+                            <div class="bg-white border border-slate-300 px-4 py-2.5 rounded-lg shadow-sm font-mono text-xs sm:text-sm font-semibold text-slate-800">/pricing</div>
+                            <span class="text-slate-400 font-bold">→</span>
+                            <div class="bg-white border border-slate-300 px-4 py-2.5 rounded-lg shadow-sm font-mono text-xs sm:text-sm font-semibold text-slate-800">/docs</div>
+                            <span class="text-slate-400 font-bold">→</span>
+                            <div class="bg-white border border-slate-300 px-4 py-2.5 rounded-lg shadow-sm font-mono text-xs sm:text-sm font-semibold text-slate-800">/signup</div>
+                            <span class="text-slate-400 font-bold">→</span>
+                            <div class="bg-emerald-600 text-white px-4 py-2.5 rounded-lg shadow-sm text-xs sm:text-sm font-bold flex items-center space-x-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"></path></svg>
+                                <span>Converted</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Crawler & Agent Telemetry Strategy -->
+    <section id="ai-intelligence" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-600">AI Governance & GEO Strategy</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-5">
+                        Know Which AI Models Are Ingesting Your Intellectual Property
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-6">
+                        Generative AI engines are now the primary research layer for B2B buyers. Legacy analytics either fail to detect LLM crawlers or pollute your executive KPIs with synthetic traffic.
+                    </p>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                        SeriouslySimpleAnalytics automatically isolates 14+ major AI user-agents—showing your leadership team exactly which pages they index, at what frequency, and when ingestion began.
+                    </p>
+
+                    <!-- AI Crawler Pills -->
+                    <div class="flex flex-wrap gap-2 mb-8">
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">GPTBot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">ChatGPT-User</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">OAI-SearchBot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">ClaudeBot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Claude-User</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">PerplexityBot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Google-Extended</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Applebot-Extended</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Meta-ExternalAgent</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Bytespider</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">CCBot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Amazonbot</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">cohere-ai</span>
+                        <span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-mono font-semibold text-slate-800">Diffbot</span>
+                    </div>
+                </div>
+
+                <!-- Right Column: AI Agent Instrumentation Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-950 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-2xl">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">AI Product Telemetry</span>
+                                <h3 class="text-lg font-bold text-white mt-0.5">Building an AI Product, Not Just a Website?</h3>
+                            </div>
+                            <span class="px-2.5 py-1 rounded bg-slate-900 border border-slate-700 font-mono text-xs text-slate-300">llms.txt native</span>
+                        </div>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-5">
+                            Your coding agents can self-instrument your AI workflows via <code class="text-amber-300">/llms.txt</code>—tracking run outcomes, tool calls, and error taxonomy with zero credential or prompt leakage.
+                        </p>
+                        <div class="bg-slate-900 rounded-xl p-4 font-mono text-xs text-slate-300 space-y-2.5 border border-slate-800">
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span>✓ GET /llms.txt</span>
+                                <span class="text-emerald-400">Contract verified</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span>✓ POST /api/v1/accounts</span>
+                                <span class="text-emerald-400">Provisioned autonomously</span>
+                            </div>
+                            <div class="flex items-center justify-between text-slate-400">
+                                <span>✓ GET /api/ping</span>
+                                <span class="text-amber-300">run_started · tool_called · run_completed</span>
+                            </div>
+                            <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-emerald-400 font-semibold">
+                                <span>0 credentials, prompts, or completions transmitted</span>
+                                <span>100% Compliant</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Complete Feature Matrix & Privacy Architecture -->
+    <section id="governance" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-amber-600">Comprehensive Instrumentation</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900 mt-2 mb-4">
+                    Everything Captured From a Single Line of Code
+                </h2>
+                <p class="text-slate-600">
+                    Full-funnel behavioral telemetry paired with strict data minimization standards designed to pass legal and security review on the first pass.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Dwell vs. Engaged Time</h4>
+                    <p class="text-sm text-slate-600">Counted separately. A background tab left open all afternoon logs dwell time without inflating engagement metrics.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Max Scroll Depth</h4>
+                    <p class="text-sm text-slate-600">Measure exact content consumption down every executive brief, product page, and pricing tier.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Outbound Click Capture</h4>
+                    <p class="text-sm text-slate-600">Intercepted reliably on <code class="text-xs bg-slate-100 px-1 rounded">mousedown</code> before the browser tears the session down.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Every Button & Link</h4>
+                    <p class="text-sm text-slate-600">Automatically grouped by the ID, class, and visible text already present on your DOM elements.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Field-Level Form Friction</h4>
+                    <p class="text-sm text-slate-600">Pinpoint exact fields where enterprise leads abandon forms. Sensitive inputs like passwords are masked in-browser.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">IP-Masked Geolocation</h4>
+                    <p class="text-sm text-slate-600">City, county, state, and country resolved at ingest. IPs are masked (<code class="text-xs bg-slate-100 px-1 rounded">203.•••.•••.42</code>) before storage.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Transparent Junk Filtering</h4>
+                    <p class="text-sm text-slate-600">Anomalous dwell times and bot noise are quarantined by default—with audit reasons shown and a toggle to inspect.</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+                    <h4 class="font-bold text-slate-900 mb-2">Daily Rotating Session Hash</h4>
+                    <p class="text-sm text-slate-600">One first-party cookie holding a random ID paired with a daily-rotating salted hash. Zero cross-site tracking.</p>
+                </div>
+            </div>
+
+            <!-- Live Session Audit Box -->
+            <div class="bg-slate-900 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+                    <div>
+                        <div class="inline-flex items-center space-x-2 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                            <span>Live Client-Side Telemetry Audit</span>
+                        </div>
+                        <h3 class="text-xl font-bold">Inspect What Our Script Records on Your Current Session</h3>
+                    </div>
+                    <span class="text-xs text-slate-400 font-mono">Zero PII · 100% Transparent</span>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-4 pt-6">
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Dwell Time</span>
+                        <span id="live-dwell" class="text-lg font-bold text-white mt-0.5 block">0s</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Scroll Depth</span>
+                        <span id="live-scroll" class="text-lg font-bold text-amber-400 mt-0.5 block">0%</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Auto-Clicks</span>
+                        <span id="live-clicks" class="text-lg font-bold text-white mt-0.5 block">0</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Viewport</span>
+                        <span id="live-viewport" class="text-sm font-mono font-semibold text-slate-200 mt-1 block">—</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Time Zone</span>
+                        <span id="live-tz" class="text-xs font-mono font-semibold text-slate-200 mt-1.5 block truncate">—</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Locale</span>
+                        <span id="live-locale" class="text-sm font-mono font-semibold text-slate-200 mt-1 block">—</span>
+                    </div>
+                    <div class="bg-slate-800/70 p-3.5 rounded-xl border border-slate-700/70 col-span-2 sm:col-span-1">
+                        <span class="text-[11px] uppercase tracking-wider text-slate-400 block">IP Storage</span>
+                        <span class="text-xs font-mono font-semibold text-emerald-400 mt-1.5 block">203.•••.•••.42</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Executive CTA Section -->
+    <section class="py-20 lg:py-24 bg-slate-950 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Immediate Deployment</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold mt-3 mb-6">
+                Start Collecting Enterprise Telemetry in Under 60 Seconds
+            </h2>
+            <p class="text-lg text-slate-300 mb-10 max-w-2xl mx-auto">
+                Create an account, copy your single-line snippet, and paste it into your <code class="bg-slate-900 border border-slate-700 px-2 py-0.5 rounded text-amber-300 text-base">&lt;head&gt;</code>. No procurement cycle, no credit card, and no traffic limits.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openModal('deploy')" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg transition-all text-base">
+                    Provision Free Account
+                </button>
+                <button onclick="openModal('briefing')" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-medium px-8 py-4 rounded-xl transition-all text-base">
+                    Business Development Inquiries
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-3">
+                <div class="w-7 h-7 rounded bg-slate-800 flex items-center justify-center text-white font-serif font-bold text-sm">S</div>
+                <span class="font-semibold text-slate-200 text-sm">SeriouslySimpleAnalytics</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 text-xs font-medium">
+                <a href="https://seriouslysimpleanalytics.com/" class="hover:text-white transition-colors">Website Analytics</a>
+                <a href="https://seriouslysimpleanalytics.com/analytics-mcp-server" class="hover:text-white transition-colors">AI Tool Analytics</a>
+                <a href="https://seriouslysimpleanalytics.com/dashboard" class="hover:text-white transition-colors">Executive Dashboard</a>
+                <a href="https://seriouslysimpleanalytics.com/AI-Analytics-llms-txt" class="hover:text-white transition-colors">llms.txt</a>
+                <button onclick="openModal('briefing')" class="hover:text-white transition-colors">Business Development Inquiries</button>
+            </div>
+            <p class="text-xs text-slate-500">© 2026 SeriouslySimpleAnalytics. Unmetered & Free.</p>
+        </div>
+    </footer>
+
+    <!-- Executive Action Modal (Replaces alert() cleanly) -->
+    <div id="exec-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+            
+            <div id="modal-content-deploy" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Zero-Friction Onboarding</span>
+                <h3 class="font-serif text-2xl font-bold text-slate-900 mt-1 mb-2">Deploy Your Enterprise Snippet</h3>
+                <p class="text-sm text-slate-600 mb-5">Paste this single tag into your site <code class="bg-slate-100 px-1 rounded">&lt;head&gt;</code>. Unlimited domains and traffic included automatically.</p>
+                
+                <div class="bg-slate-950 text-amber-300 font-mono text-xs p-4 rounded-xl mb-4 flex items-center justify-between gap-2 overflow-x-auto">
+                    <code id="snippet-text">&lt;script defer src="https://seriouslysimpleanalytics.com/ssa.js" data-domain="yourcompany.com"&gt;&lt;/script&gt;</code>
+                </div>
+
+                <div class="flex items-center justify-between gap-3">
+                    <button onclick="copySnippet()" id="copy-btn" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 px-4 rounded-xl text-sm transition-colors">
+                        Copy Script Tag
+                    </button>
+                </div>
+            </div>
+
+            <div id="modal-content-signin" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Executive Portal</span>
+                <h3 class="font-serif text-2xl font-bold text-slate-900 mt-1 mb-2">Sign In to SeriouslySimpleAnalytics</h3>
+                <p class="text-sm text-slate-600 mb-5">Access real-time telemetry across all registered corporate domains.</p>
+                <form onsubmit="handleFormSubmit(event, 'Authentication link dispatched to your corporate inbox.')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Corporate Email</label>
+                        <input type="email" required placeholder="exec@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                        Continue to Dashboard
+                    </button>
+                </form>
+            </div>
+
+            <div id="modal-content-briefing" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Strategic Partnerships</span>
+                <h3 class="font-serif text-2xl font-bold text-slate-900 mt-1 mb-2">Business Development Inquiries</h3>
+                <p class="text-sm text-slate-600 mb-5">Connect directly with our leadership team regarding custom enterprise governance, AI agent telemetry, or strategic partnerships.</p>
+                <form onsubmit="handleFormSubmit(event, 'Your inquiry has been routed to our Executive Partnerships desk.')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Work Email</label>
+                        <input type="email" required placeholder="name@enterprise.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Organization & Scope</label>
+                        <textarea rows="3" required placeholder="Tell us about your domain portfolio or AI product telemetry needs..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                        Submit Executive Inquiry
+                    </button>
+                </form>
+            </div>
+
+            <div id="modal-feedback" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        // Dataset matching real telemetry metrics from SeriouslySimpleAnalytics
+        const telemetryData = {
+            '24h': {
+                sessions: '1,420',
+                delta: '+22%',
+                peak: 'Peak velocity: 118 / hour',
+                visitors: '984',
+                ratio: '69% ratio',
+                pageviews: '1,910',
+                pvRatio: '1.3 / session',
+                dwell: '2m 54s',
+                active: '1m 18s verified active engagement',
+                aiTotal: '412 visits',
+                pages: [
+                    { path: '/', count: '860', pct: 45 },
+                    { path: '/pricing', count: '458', pct: 24 },
+                    { path: '/docs/quickstart', count: '305', pct: 16 },
+                    { path: '/blog/why-llms-txt', count: '191', pct: 10 },
+                    { path: '/changelog', count: '96', pct: 5 }
+                ],
+                crawlers: [
+                    { name: 'ClaudeBot', count: '169', pct: 41 },
+                    { name: 'GPTBot', count: '128', pct: 31 },
+                    { name: 'PerplexityBot', count: '66', pct: 16 },
+                    { name: 'Bytespider', count: '33', pct: 8 },
+                    { name: 'CCBot', count: '16', pct: 4 }
+                ]
+            },
+            '7d': {
+                sessions: '6,840',
+                delta: '+15%',
+                peak: 'Peak velocity: 640 / hour',
+                visitors: '4,514',
+                ratio: '66% ratio',
+                pageviews: '9,120',
+                pvRatio: '1.3 / session',
+                dwell: '2m 38s',
+                active: '1m 06s verified active engagement',
+                aiTotal: '1,940 visits',
+                pages: [
+                    { path: '/', count: '4,195', pct: 46 },
+                    { path: '/pricing', count: '2,098', pct: 23 },
+                    { path: '/docs/quickstart', count: '1,459', pct: 16 },
+                    { path: '/blog/why-llms-txt', count: '912', pct: 10 },
+                    { path: '/changelog', count: '456', pct: 5 }
+                ],
+                crawlers: [
+                    { name: 'ClaudeBot', count: '757', pct: 39 },
+                    { name: 'GPTBot', count: '621', pct: 32 },
+                    { name: 'PerplexityBot', count: '310', pct: 16 },
+                    { name: 'Bytespider', count: '155', pct: 8 },
+                    { name: 'CCBot', count: '97', pct: 5 }
+                ]
+            },
+            '30d': {
+                sessions: '15,603',
+                delta: '+18%',
+                peak: 'Peak velocity: 1,112 / hour',
+                visitors: '10,298',
+                ratio: '66% ratio',
+                pageviews: '20,611',
+                pvRatio: '1.3 / session',
+                dwell: '2m 41s',
+                active: '1m 09s verified active engagement',
+                aiTotal: '4,682 visits',
+                pages: [
+                    { path: '/', count: '9,412', pct: 46 },
+                    { path: '/pricing', count: '4,806', pct: 23 },
+                    { path: '/docs/quickstart', count: '3,271', pct: 16 },
+                    { path: '/blog/why-llms-txt', count: '2,118', pct: 10 },
+                    { path: '/changelog', count: '1,004', pct: 5 }
+                ],
+                crawlers: [
+                    { name: 'ClaudeBot', count: '1,842', pct: 39 },
+                    { name: 'GPTBot', count: '1,506', pct: 32 },
+                    { name: 'PerplexityBot', count: '744', pct: 16 },
+                    { name: 'Bytespider', count: '389', pct: 8 },
+                    { name: 'CCBot', count: '201', pct: 4 }
+                ]
+            }
+        };
+
+        function switchTimeframe(tf) {
+            const data = telemetryData[tf];
+            if (!data) return;
+
+            // Update active button state
+            document.querySelectorAll('.tf-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-sm');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById(`btn-${tf}`);
+            activeBtn.classList.add('bg-slate-900', 'text-white', 'shadow-sm');
+            activeBtn.classList.remove('text-slate-600');
+
+            // Update KPI numbers
+            document.getElementById('kpi-sessions').textContent = data.sessions;
+            document.getElementById('kpi-sessions-delta').textContent = data.delta;
+            document.getElementById('kpi-peak').textContent = data.peak;
+            document.getElementById('kpi-visitors').textContent = data.visitors;
+            document.getElementById('kpi-visitors-pct').textContent = data.ratio;
+            document.getElementById('kpi-pageviews').textContent = data.pageviews;
+            document.getElementById('kpi-pv-ratio').textContent = data.pvRatio;
+            document.getElementById('kpi-dwell').textContent = data.dwell;
+            document.getElementById('kpi-active').textContent = data.active;
+            document.getElementById('ai-total-badge').textContent = data.aiTotal;
+
+            // Render Busiest Pages
+            const pagesContainer = document.getElementById('busiest-pages-list');
+            pagesContainer.innerHTML = data.pages.map(p => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1">
+                        <span class="font-mono font-semibold text-slate-800">${p.path}</span>
+                        <span class="text-slate-600 font-medium">${p.count} <span class="text-slate-400">(${p.pct}%)</span></span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="bg-slate-900 h-2 rounded-full transition-all duration-300" style="width: ${p.pct}%"></div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Render AI Crawlers
+            const crawlersContainer = document.getElementById('ai-crawlers-list');
+            crawlersContainer.innerHTML = data.crawlers.map(c => `
+                <div>
+                    <div class="flex justify-between text-xs sm:text-sm mb-1">
+                        <span class="font-mono font-semibold text-slate-800">${c.name}</span>
+                        <span class="text-slate-600 font-medium">${c.count} <span class="text-slate-400">(${c.pct}%)</span></span>
+                    </div>
+                    <div class="w-full bg-slate-200/80 rounded-full h-2 overflow-hidden">
+                        <div class="bg-amber-500 h-2 rounded-full transition-all duration-300" style="width: ${c.pct}%"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Live Client-Side Telemetry Audit Simulation (mirrors homepage feature)
+        let secondsOnPage = 0;
+        let maxScroll = 0;
+        let clickCount = 0;
+
+        function initLiveTelemetry() {
+            document.getElementById('live-viewport').textContent = `${window.innerWidth}×${window.innerHeight}`;
+            try {
+                document.getElementById('live-tz').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+            } catch (e) {
+                document.getElementById('live-tz').textContent = 'UTC';
+            }
+            document.getElementById('live-locale').textContent = navigator.language || 'en-US';
+
+            setInterval(() => {
+                if (!document.hidden) {
+                    secondsOnPage++;
+                    document.getElementById('live-dwell').textContent = `${secondsOnPage}s`;
+                }
+            }, 1000);
+
+            window.addEventListener('scroll', () => {
+                const scrollTop = window.scrollY;
+                const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                if (docHeight > 0) {
+                    const pct = Math.min(100, Math.round((scrollTop / docHeight) * 100));
+                    if (pct > maxScroll) {
+                        maxScroll = pct;
+                        document.getElementById('live-scroll').textContent = `${maxScroll}%`;
+                    }
+                }
+            }, { passive: true });
+
+            document.addEventListener('click', () => {
+                clickCount++;
+                document.getElementById('live-clicks').textContent = clickCount;
+            });
+        }
+
+        // Modal Handlers
+        function openModal(type) {
+            const modal = document.getElementById('exec-modal');
+            ['deploy', 'signin', 'briefing'].forEach(id => {
+                document.getElementById(`modal-content-${id}`).classList.add('hidden');
+            });
+            document.getElementById('modal-feedback').classList.add('hidden');
+            document.getElementById(`modal-content-${type}`).classList.remove('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('exec-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copySnippet() {
+            const text = document.getElementById('snippet-text').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('copy-btn');
+                btn.textContent = 'Copied to Clipboard ✓';
+                btn.classList.replace('bg-slate-900', 'bg-emerald-600');
+                setTimeout(() => {
+                    btn.textContent = 'Copy Script Tag';
+                    btn.classList.replace('bg-emerald-600', 'bg-slate-900');
+                }, 2500);
+            } catch (err) {
+                console.error('Copy failed', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function handleFormSubmit(e, message) {
+            e.preventDefault();
+            const feedback = document.getElementById('modal-feedback');
+            feedback.textContent = message;
+            feedback.classList.remove('hidden');
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            switchTimeframe('30d');
+            initLiveTelemetry();
+        });
+    </script>
+</body>
+</html>

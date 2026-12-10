@@ -20,7 +20,7 @@ import yaml
 SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KEY = os.environ.get("UNSPLASH_ACCESS_KEY", "").strip()
 APP = "C-Suit%20Necessities"           # utm_source, per Unsplash guidelines
-UA = "CSuitNecessities/1.0"
+UA = "CSuiteNecessities/1.0"
 
 if not KEY:
     sys.exit("Set UNSPLASH_ACCESS_KEY first (https://unsplash.com/developers -> New Application)")

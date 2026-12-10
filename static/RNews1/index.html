@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RNews1 — Real News, Made for One | Executive Intelligence</title>
+    <link rel="canonical" href="https://www.rnews1.com/">
+    <meta property="og:url" content="https://www.rnews1.com/">
+    <meta name="description" content="Every story here is written for one reader at a time. Verified 1-minute executive briefings and automated industry newsletters for C-Suite leaders.">
+
+    <!-- Google Fonts: Newsreader (Editorial Serif), Inter (UI Sans), JetBrains Mono (Data & Metrics) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paper: '#FAF9F6',
+                        paperDark: '#F2EFE9',
+                        ink: '#0F172A',
+                        inkMuted: '#475569',
+                        crimson: '#8B1E1E',
+                        gold: '#9A6B19',
+                        rule: '#DCD7CD',
+                    },
+                    fontFamily: {
+                        serif: ['Newsreader', 'Georgia', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Minimal Custom Scrollbar & Editorial Hairline Utilities -->
+    <style>
+        body {
+            background-color: #FAF9F6;
+            color: #0F172A;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* Hide scrollbar for horizontal category bar on mobile while retaining scroll */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+<!-- Google Tag Manager. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has a Google tag of its own is
+     left alone, so per-property container IDs survive. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQGGW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body class="bg-paper text-ink font-sans selection:bg-crimson selection:text-white">
+
+    <!-- Top Institutional Utility & Edition Bar -->
+    <div class="border-b border-rule bg-paperDark/80 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <span class="font-mono uppercase tracking-wider text-inkMuted flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-crimson inline-block animate-pulse"></span>
+                    <span>EXECUTIVE EDITION</span>
+                </span>
+                <span class="hidden md:inline text-rule">|</span>
+                <span id="live-date" class="hidden md:inline font-mono text-inkMuted">WEDNESDAY, DECEMBER 9, 2026</span>
+            </div>
+
+            <!-- Interactive 12-Language Switcher -->
+            <div class="relative flex items-center space-x-3">
+                <span class="hidden sm:inline text-inkMuted">Edition:</span>
+                <div class="relative">
+                    <button id="lang-dropdown-btn" type="button" aria-expanded="false" class="flex items-center space-x-1.5 font-medium text-ink hover:text-crimson transition-colors py-1 px-2.5 rounded-md border border-rule bg-paper">
+                        <svg class="w-3.5 h-3.5 text-inkMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />
+                        </svg>
+                        <span id="current-lang-label">English</span>
+                        <svg class="w-3 h-3 text-inkMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+
+                    <!-- Dropdown Menu for all 12 RNews1 Languages -->
+                    <div id="lang-dropdown-menu" class="hidden absolute right-0 mt-1.5 w-48 rounded-lg bg-paper shadow-xl border border-rule py-1.5 z-50">
+                        <div class="px-3 py-1 text-[10px] font-mono uppercase tracking-widest text-inkMuted border-b border-rule/60 mb-1">
+                            12 Global Editions
+                        </div>
+                        <div id="lang-list" class="max-h-64 overflow-y-auto divide-y divide-rule/30">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Editorial Header / Navigation -->
+    <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur-md border-b border-rule">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Wordmark -->
+                <a href="https://www.rnews1.com/" class="flex items-baseline space-x-3 group">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-ink">
+                        RNews<span class="text-crimson">1</span>
+                    </span>
+                    <span class="hidden lg:inline-block text-xs font-serif italic text-inkMuted border-l border-rule pl-3">
+                        Real News, made for One.
+                    </span>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-inkMuted">
+                    <a href="#methodology" class="hover:text-ink transition-colors">Executive Thesis</a>
+                    <a href="#intelligence-wire" class="hover:text-ink transition-colors">1-Min Briefings</a>
+                    <a href="#enterprise" class="hover:text-ink transition-colors">Enterprise Newsletters</a>
+                    <a href="#verticals" class="hover:text-ink transition-colors">12 Verticals</a>
+                </nav>
+
+                <!-- Primary C-Suite CTA -->
+                <div class="flex items-center space-x-3">
+                    <a href="#enterprise" class="hidden sm:inline-flex items-center px-3.5 py-2 text-xs font-medium text-ink border border-rule rounded-lg hover:bg-paperDark transition-colors">
+                        For Enterprises
+                    </a>
+                    <a href="#subscribe" class="inline-flex items-center px-4 py-2.5 text-xs sm:text-sm font-medium text-white bg-ink rounded-lg hover:bg-crimson transition-colors shadow-sm">
+                        <span>Morning Briefing</span>
+                        <svg class="w-3.5 h-3.5 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION: Institutional Executive Positioning & Interactive Role Briefing Preview -->
+    <section class="relative border-b border-rule pt-12 pb-16 lg:pt-20 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Active Edition Notice Banner (dynamically reflects selected language) -->
+            <div id="edition-banner" class="mb-8 inline-flex items-center space-x-2.5 px-3.5 py-1.5 rounded-full bg-paperDark border border-rule text-xs text-inkMuted">
+                <span class="font-mono font-semibold text-crimson">EDITION: ENGLISH</span>
+                <span>•</span>
+                <span id="edition-greeting">Synthesizing verified global reporting for executive leadership.</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-start">
+                <!-- Left Column: Editorial Headline & C-Suite Value Proposition -->
+                <div class="lg:col-span-7 space-y-7">
+                    <div class="space-y-4">
+                        <p class="font-mono text-xs uppercase tracking-[0.2em] text-crimson font-semibold">
+                            Strategic Intelligence • Zero Noise
+                        </p>
+                        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.08] tracking-tight text-ink">
+                            Every story here is written for <span class="italic font-normal underline decoration-crimson/40 decoration-2 underline-offset-8">one reader</span> at a time.
+                        </h1>
+                    </div>
+
+                    <p class="text-lg sm:text-xl text-inkMuted leading-relaxed max-w-2xl font-normal">
+                        C-Suite leaders don’t suffer from a lack of information—they suffer from signal dilution. RNews1 synthesizes verified published reporting into disciplined, 60-second executive briefings and automated industry intelligence tailored to your exact mandate.
+                    </p>
+
+                    <!-- Key Institutional Metrics Strip -->
+                    <div class="grid grid-cols-3 gap-4 pt-2 pb-4 border-y border-rule">
+                        <div>
+                            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink">60 sec</div>
+                            <div class="text-xs sm:text-sm text-inkMuted mt-0.5">Average Brief Read Time</div>
+                        </div>
+                        <div class="border-l border-rule pl-4">
+                            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink">12</div>
+                            <div class="text-xs sm:text-sm text-inkMuted mt-0.5">Global Language Editions</div>
+                        </div>
+                        <div class="border-l border-rule pl-4">
+                            <div class="font-mono text-2xl sm:text-3xl font-semibold text-ink">100%</div>
+                            <div class="text-xs sm:text-sm text-inkMuted mt-0.5">Verified Source Synthesis</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-3.5 pt-1">
+                        <a href="#subscribe" class="inline-flex justify-center items-center px-6 py-3.5 text-sm font-medium text-white bg-ink rounded-lg hover:bg-crimson transition-all shadow-sm">
+                            Receive the Daily Morning Brief
+                        </a>
+                        <a href="#intelligence-wire" class="inline-flex justify-center items-center px-6 py-3.5 text-sm font-medium text-ink bg-paperDark border border-rule rounded-lg hover:border-ink transition-all">
+                            Read Today's 1-Min Wire
+                        </a>
+                    </div>
+
+                    <p class="text-xs text-inkMuted flex items-center gap-2">
+                        <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                        <span>One email each morning: the day’s stories, and the highlight of the week. One click to unsubscribe.</span>
+                    </p>
+                </div>
+
+                <!-- Right Column: Interactive C-Suite Dossier Simulator -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-xl border border-rule shadow-lg overflow-hidden">
+                        <!-- Dossier Header -->
+                        <div class="bg-ink text-paper px-5 py-4 flex items-center justify-between">
+                            <div>
+                                <span class="font-mono text-[10px] uppercase tracking-widest text-amber-300 block">Interactive Dossier Preview</span>
+                                <h2 class="font-serif text-lg font-medium">Tailored For One Executive</h2>
+                            </div>
+                            <span class="font-mono text-xs px-2.5 py-1 rounded bg-white/10 text-paper">
+                                06:00 EST DISPATCH
+                            </span>
+                        </div>
+
+                        <!-- Role Selector Tabs -->
+                        <div class="bg-paperDark px-4 py-2.5 border-b border-rule flex items-center gap-1.5 overflow-x-auto no-scrollbar" role="tablist" aria-label="Select Executive Persona">
+                            <button type="button" data-role="ceo" class="role-tab active px-3 py-1.5 rounded-md text-xs font-mono font-medium bg-ink text-white transition-all whitespace-nowrap">
+                                CEO / Strategy
+                            </button>
+                            <button type="button" data-role="ciso" class="role-tab px-3 py-1.5 rounded-md text-xs font-mono font-medium text-inkMuted hover:text-ink transition-all whitespace-nowrap">
+                                CISO / Risk
+                            </button>
+                            <button type="button" data-role="cto" class="role-tab px-3 py-1.5 rounded-md text-xs font-mono font-medium text-inkMuted hover:text-ink transition-all whitespace-nowrap">
+                                CTO / AI & Tech
+                            </button>
+                        </div>
+
+                        <!-- Dynamic Dossier Content -->
+                        <div id="dossier-content" class="p-6 space-y-5">
+                            <!-- Populated by JS based on active C-Suite role -->
+                        </div>
+
+                        <!-- Dossier Footer -->
+                        <div class="px-6 py-3.5 bg-paperDark/60 border-t border-rule flex items-center justify-between text-xs text-inkMuted">
+                            <span class="font-mono">SOURCE: VERIFIED REPORTING</span>
+                            <button type="button" id="open-dossier-modal-btn" class="font-medium text-crimson hover:underline flex items-center gap-1">
+                                <span>Open Full 60s Brief</span>
+                                <span>&rarr;</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE THESIS / METHODOLOGY SECTION -->
+    <section id="methodology" class="py-16 lg:py-24 border-b border-rule bg-paperDark/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <p class="font-mono text-xs uppercase tracking-[0.2em] text-crimson font-semibold mb-3">
+                    The RNews1 Editorial Standard
+                </p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+                    Built for leaders whose scarcest asset is uninterrupted attention.
+                </h2>
+                <p class="mt-4 text-base sm:text-lg text-inkMuted leading-relaxed">
+                    Traditional financial wires optimize for volume and outrage. RNews1 operates as an institutional filter—distilling complex regulatory filings, market shifts, and technological breakthroughs into verifiable single-minute intelligence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1 -->
+                <div class="bg-paper p-7 rounded-xl border border-rule flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-ink text-paper font-mono text-sm flex items-center justify-center mb-6">
+                            01
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                            Synthesized Verified Reporting
+                        </h3>
+                        <p class="text-sm text-inkMuted leading-relaxed">
+                            No unverified rumors or algorithmic clickbait. Every RNews1 briefing is grounded in primary regulatory disclosures, earnings data, and verified reporting from established global bureaus.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-rule font-mono text-xs text-inkMuted">
+                        PRIMARY SOURCE ATTRIBUTION
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="bg-paper p-7 rounded-xl border border-rule flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-ink text-paper font-mono text-sm flex items-center justify-center mb-6">
+                            02
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                            The 60-Second Discipline
+                        </h3>
+                        <p class="text-sm text-inkMuted leading-relaxed">
+                            Each story is engineered to be read and internalized in under one minute. Executive context, material impact, and bottom-line implications—stripped of editorial filler.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-rule font-mono text-xs text-inkMuted">
+                        HIGH SIGNAL-TO-TIME RATIO
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="bg-paper p-7 rounded-xl border border-rule flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-lg bg-ink text-paper font-mono text-sm flex items-center justify-center mb-6">
+                            03
+                        </div>
+                        <h3 class="font-serif text-2xl font-semibold text-ink mb-3">
+                            Written For One Reader
+                        </h3>
+                        <p class="text-sm text-inkMuted leading-relaxed">
+                            Whether delivered to your personal inbox at dawn or deployed across your enterprise in 12 languages, RNews1 adapts to the sectors and jurisdictions that govern your decisions.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-rule font-mono text-xs text-inkMuted">
+                        BESPOKE & MULTILINGUAL
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE INTELLIGENCE WIRE (Authentic RNews1 Stories) -->
+    <section id="intelligence-wire" class="py-16 lg:py-24 border-b border-rule">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-crimson font-semibold mb-2">
+                        Live Executive Wire
+                    </p>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink tracking-tight">
+                        Today’s 1-Minute Intelligence Briefings
+                    </h2>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="wire-filters">
+                    <button type="button" data-filter="All" class="wire-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-ink text-white transition-colors whitespace-nowrap">
+                        All Verticals
+                    </button>
+                    <button type="button" data-filter="Business" class="wire-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-paperDark text-inkMuted hover:text-ink border border-rule transition-colors whitespace-nowrap">
+                        Business
+                    </button>
+                    <button type="button" data-filter="AI" class="wire-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-paperDark text-inkMuted hover:text-ink border border-rule transition-colors whitespace-nowrap">
+                        AI
+                    </button>
+                    <button type="button" data-filter="Compliance" class="wire-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-paperDark text-inkMuted hover:text-ink border border-rule transition-colors whitespace-nowrap">
+                        Compliance
+                    </button>
+                    <button type="button" data-filter="Technology" class="wire-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium bg-paperDark text-inkMuted hover:text-ink border border-rule transition-colors whitespace-nowrap">
+                        Technology
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid of Authentic RNews1 Stories -->
+            <div id="stories-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Stories dynamically rendered via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- B2B / ENTERPRISE AUTOMATED COMPANY NEWSLETTERS SECTION -->
+    <section id="enterprise" class="py-16 lg:py-24 bg-ink text-paper border-b border-rule">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Enterprise Copy -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-mono text-amber-300">
+                        <span>RNEWS1 ENTERPRISE SOLUTIONS</span>
+                    </div>
+
+                    <h2 class="font-serif text-3xl sm:text-5xl font-semibold leading-tight text-white">
+                        Automated, tailored industry newsletters for your company.
+                    </h2>
+
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        Equip your board, executive committee, and global business units with a private, white-labeled morning intelligence briefing. RNews1 automates the synthesis of sector-specific regulatory shifts, competitor moves, and macroeconomic signals—delivered directly to your team in up to 12 languages.
+                    </p>
+
+                    <ul class="space-y-4 pt-2 text-sm text-slate-200">
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span><strong class="text-white">Board & C-Suite Alignment:</strong> Ensure every decision-maker enters Monday morning reviews with identical, verified situational awareness.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span><strong class="text-white">Cross-Border Multilingual Delivery:</strong> Automatically distribute localized editions across offices in North America, Europe, MENA, and APAC.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <svg class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                            </svg>
+                            <span><strong class="text-white">Zero Editorial Overhead:</strong> Fully automated curation calibrated to your company’s specific vertical taxonomy and risk profile.</span>
+                        </li>
+                    </ul>
+
+                    <div class="pt-4">
+                        <a href="#subscribe" onclick="selectFormMode('enterprise')" class="inline-flex items-center px-6 py-3.5 text-sm font-medium text-ink bg-paper rounded-lg hover:bg-amber-300 transition-colors">
+                            <span>Request Enterprise Briefing Deployment</span>
+                            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Enterprise Architecture Visual Card -->
+                <div class="lg:col-span-6">
+                    <div class="bg-slate-900/90 border border-slate-700/80 rounded-xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <div>
+                                <div class="font-mono text-xs text-slate-400">AUTOMATED ENTERPRISE PIPELINE</div>
+                                <div class="font-serif text-xl text-white mt-0.5">Custom Corporate Intelligence Feed</div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded text-xs font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                                ACTIVE SYNC
+                            </span>
+                        </div>
+
+                        <!-- Simulated Department Routing -->
+                        <div class="space-y-3">
+                            <div class="p-4 rounded-lg bg-slate-800/70 border border-slate-700/70 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-xs text-amber-300">06:30 UTC • BOARD & STRATEGY</div>
+                                    <div class="text-sm font-medium text-white mt-0.5">Global M&A, S&P 500 Earnings & Macro Outlook</div>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400 shrink-0">EN / ZH / FR</span>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-slate-800/70 border border-slate-700/70 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-xs text-rose-300">06:30 UTC • LEGAL, RISK & COMPLIANCE</div>
+                                    <div class="text-sm font-medium text-white mt-0.5">GDPR Enforcement, SEC Filings & Breach Disclosures</div>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400 shrink-0">EN / IT / ES</span>
+                            </div>
+
+                            <div class="p-4 rounded-lg bg-slate-800/70 border border-slate-700/70 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="font-mono text-xs text-sky-300">06:30 UTC • PRODUCT & ENGINEERING</div>
+                                    <div class="text-sm font-medium text-white mt-0.5">Frontier AI Benchmarks, Semiconductor & Cloud Shifts</div>
+                                </div>
+                                <span class="font-mono text-xs text-slate-400 shrink-0">EN / HI / BN</span>
+                            </div>
+                        </div>
+
+                        <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs font-mono text-slate-400">
+                            <span>DELIVERY: EMAIL / SLACK / EXECUTIVE PORTAL</span>
+                            <span>1-MIN FORMAT</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ALL 12 INTELLIGENCE VERTICALS DIRECTORY -->
+    <section id="verticals" class="py-16 lg:py-20 border-b border-rule bg-paper">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+                <div>
+                    <p class="font-mono text-xs uppercase tracking-[0.2em] text-crimson font-semibold mb-2">
+                        Comprehensive Coverage
+                    </p>
+                    <h2 class="font-serif text-3xl font-semibold text-ink">
+                        12 Core Intelligence Verticals
+                    </h2>
+                </div>
+                <p class="text-sm text-inkMuted max-w-md">
+                    Every vertical follows the same strict editorial discipline: verified sources distilled into one-minute executive briefs.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                <!-- 12 Verticals matching www.rnews1.com -->
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">01</div>
+                    <div class="font-serif text-lg font-semibold text-ink">AI</div>
+                    <p class="text-xs text-inkMuted mt-1">Foundation models, benchmarks & enterprise deployment.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">02</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Business</div>
+                    <p class="text-xs text-inkMuted mt-1">Corporate earnings, capital markets & M&A strategy.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">03</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Compliance</div>
+                    <p class="text-xs text-inkMuted mt-1">Data privacy rulings, cyber disclosures & regulatory risk.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">04</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Technology</div>
+                    <p class="text-xs text-inkMuted mt-1">Semiconductors, hardware infrastructure & labor shifts.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">05</div>
+                    <div class="font-serif text-lg font-semibold text-ink">World</div>
+                    <p class="text-xs text-inkMuted mt-1">Geopolitics, trade corridors & sovereign policy.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">06</div>
+                    <div class="font-serif text-lg font-semibold text-ink">USA</div>
+                    <p class="text-xs text-inkMuted mt-1">Federal policy, macro indicators & domestic markets.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">07</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Crypto</div>
+                    <p class="text-xs text-inkMuted mt-1">Digital asset regulation, institutional custody & protocols.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">08</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Health</div>
+                    <p class="text-xs text-inkMuted mt-1">Biotech trials, healthcare systems & regulatory approvals.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">09</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Science</div>
+                    <p class="text-xs text-inkMuted mt-1">Peer-reviewed breakthroughs, energy & climate research.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">10</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Cosmos</div>
+                    <p class="text-xs text-inkMuted mt-1">Orbital infrastructure, commercial launch & astrophysics.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">11</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Entertainment</div>
+                    <p class="text-xs text-inkMuted mt-1">Media consolidation, streaming economics & IP rights.</p>
+                </div>
+                <div class="p-4 rounded-xl border border-rule bg-paperDark/30 hover:border-ink transition-colors">
+                    <div class="font-mono text-xs text-crimson mb-1">12</div>
+                    <div class="font-serif text-lg font-semibold text-ink">Sports</div>
+                    <p class="text-xs text-inkMuted mt-1">Global franchises, broadcast rights & institutional capital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXECUTIVE SUBSCRIPTION & ENTERPRISE INQUIRY SECTION -->
+    <section id="subscribe" class="py-16 lg:py-24 bg-paperDark/50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-2xl border border-rule shadow-xl overflow-hidden">
+                <!-- Top Toggle Tabs: Individual C-Suite Brief vs. Company Automated Newsletter -->
+                <div class="grid grid-cols-2 border-b border-rule bg-paperDark">
+                    <button type="button" id="tab-individual" onclick="selectFormMode('individual')" class="py-4 px-4 text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider bg-white text-ink border-b-2 border-crimson transition-all">
+                        01. Daily Executive Email
+                    </button>
+                    <button type="button" id="tab-enterprise" onclick="selectFormMode('enterprise')" class="py-4 px-4 text-xs sm:text-sm font-mono font-semibold uppercase tracking-wider text-inkMuted hover:text-ink transition-all">
+                        02. Automated Company Newsletter
+                    </button>
+                </div>
+
+                <div class="p-8 sm:p-12">
+                    <!-- Mode 1: Individual Daily Morning Briefing -->
+                    <div id="panel-individual">
+                        <div class="max-w-2xl">
+                            <span class="font-mono text-xs text-crimson uppercase tracking-widest font-semibold">Complimentary Executive Access</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">
+                                Start your morning with RNews1.
+                            </h2>
+                            <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">
+                                One email each morning: the day’s stories, and the highlight of the week. Written in 60-second briefings so you stay decisively informed before your first meeting.
+                            </p>
+                        </div>
+
+                        <form id="individual-form" class="mt-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="exec-email" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Executive Work Email *</label>
+                                    <input type="email" id="exec-email" required placeholder="name@company.com" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                </div>
+                                <div>
+                                    <label for="exec-lang" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Preferred Language Edition</label>
+                                    <select id="exec-lang" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                        <!-- Populated via JS with all 12 languages -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <span class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-2">Primary Focus Verticals (Optional)</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <label class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border border-rule bg-paper text-xs cursor-pointer hover:border-ink">
+                                        <input type="checkbox" checked class="accent-crimson">
+                                        <span>Business & Markets</span>
+                                    </label>
+                                    <label class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border border-rule bg-paper text-xs cursor-pointer hover:border-ink">
+                                        <input type="checkbox" checked class="accent-crimson">
+                                        <span>AI & Technology</span>
+                                    </label>
+                                    <label class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border border-rule bg-paper text-xs cursor-pointer hover:border-ink">
+                                        <input type="checkbox" checked class="accent-crimson">
+                                        <span>Compliance & Risk</span>
+                                    </label>
+                                    <label class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-lg border border-rule bg-paper text-xs cursor-pointer hover:border-ink">
+                                        <input type="checkbox" class="accent-crimson">
+                                        <span>World & Geopolitics</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <button type="submit" class="px-7 py-3.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-crimson transition-colors shadow-sm">
+                                    Subscribe to Morning Briefing
+                                </button>
+                                <span class="text-xs text-inkMuted">
+                                    Zero spam. One click to unsubscribe, any time.
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Mode 2: Enterprise Automated Newsletter Deployment -->
+                    <div id="panel-enterprise" class="hidden">
+                        <div class="max-w-2xl">
+                            <span class="font-mono text-xs text-crimson uppercase tracking-widest font-semibold">Enterprise Intelligence Deployment</span>
+                            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-ink mt-2">
+                                Custom automated briefings for your organization.
+                            </h2>
+                            <p class="text-sm sm:text-base text-inkMuted mt-3 leading-relaxed">
+                                Deploy automated, tailored industry newsletters across your leadership team, board of directors, or global departments in up to 12 languages.
+                            </p>
+                        </div>
+
+                        <form id="enterprise-form" class="mt-8 space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="ent-name" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Your Name & Title *</label>
+                                    <input type="text" id="ent-name" required placeholder="Jane Doe, Chief Strategy Officer" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                </div>
+                                <div>
+                                    <label for="ent-email" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Corporate Email *</label>
+                                    <input type="email" id="ent-email" required placeholder="j.doe@enterprise.com" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="ent-company" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Organization *</label>
+                                    <input type="text" id="ent-company" required placeholder="Acme Global Holdings" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                </div>
+                                <div>
+                                    <label for="ent-seats" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Executive / Team Distribution Size</label>
+                                    <select id="ent-seats" class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+                                        <option>Board & C-Suite (5–25 leaders)</option>
+                                        <option>Departmental / VP Tier (25–150 leaders)</option>
+                                        <option>Enterprise-Wide (150+ employees)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="ent-notes" class="block text-xs font-mono uppercase tracking-wider text-inkMuted mb-1.5">Target Industries, Competitors, or Languages</label>
+                                <textarea id="ent-notes" rows="2" placeholder="e.g., European fintech compliance, enterprise AI infrastructure, delivered in English, French, and Spanish..." class="w-full px-4 py-3 rounded-lg border border-rule bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm"></textarea>
+                            </div>
+
+                            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                                <button type="submit" class="px-7 py-3.5 rounded-lg bg-ink text-white text-sm font-medium hover:bg-crimson transition-colors shadow-sm">
+                                    Request Custom Briefing Sample
+                                </button>
+                                <span class="text-xs text-inkMuted">
+                                    Direct response from the RNews1 Enterprise Desk within 1 business day.
+                                </span>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Inline Confirmation Message Box (Replaces any browser alert) -->
+                    <div id="form-confirmation" class="hidden mt-6 p-6 rounded-xl bg-paperDark border border-ink/20">
+                        <div class="flex items-start gap-4">
+                            <div class="w-8 h-8 rounded-full bg-ink text-paper flex items-center justify-center shrink-0 mt-0.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                                </svg>
+                            </div>
+                            <div class="space-y-1">
+                                <h4 id="confirm-title" class="font-serif text-xl font-semibold text-ink">Briefing Confirmed</h4>
+                                <p id="confirm-message" class="text-sm text-inkMuted leading-relaxed"></p>
+                                <button type="button" onclick="resetForms()" class="mt-3 inline-block text-xs font-mono uppercase tracking-wider text-crimson hover:underline">
+                                    &larr; Configure another briefing
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSTITUTIONAL FOOTER (Matching RNews1 Sections & 12 Languages) -->
+    <footer class="bg-paper border-t border-rule pt-14 pb-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-rule">
+                <!-- Brand Column -->
+                <div class="md:col-span-4 space-y-4">
+                    <div class="font-serif text-3xl font-bold text-ink">
+                        RNews<span class="text-crimson">1</span>
+                    </div>
+                    <p class="font-serif italic text-base text-inkMuted">
+                        Real News, made for One.
+                    </p>
+                    <p class="text-xs text-inkMuted leading-relaxed max-w-sm">
+                        Every story here is written for one reader at a time. Synthesizing verified published reporting into 1-minute executive briefings and automated company newsletters.
+                    </p>
+                </div>
+
+                <!-- 12 Sections Column -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-ink font-semibold">
+                        Sections
+                    </h3>
+                    <div class="grid grid-cols-3 gap-2 text-xs text-inkMuted">
+                        <a href="#intelligence-wire" class="hover:text-crimson transition-colors">AI</a>
+                        <a href="#intelligence-wire" class="hover:text-crimson transition-colors">Business</a>
+                        <a href="#intelligence-wire" class="hover:text-crimson transition-colors">Compliance</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Cosmos</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Crypto</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Entertainment</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Health</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Science</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">Sports</a>
+                        <a href="#intelligence-wire" class="hover:text-crimson transition-colors">Technology</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">USA</a>
+                        <a href="#verticals" class="hover:text-crimson transition-colors">World</a>
+                    </div>
+                </div>
+
+                <!-- 12 Global Languages Column -->
+                <div class="md:col-span-4 space-y-3">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-ink font-semibold">
+                        Global Editions (12 Languages)
+                    </h3>
+                    <div id="footer-langs" class="grid grid-cols-3 gap-2 text-xs text-inkMuted">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-inkMuted">
+                <div>
+                    &copy; 2026 RNews1 (www.rnews1.com). All rights reserved. Synthesized from verified published reporting.
+                </div>
+                <div class="flex items-center space-x-6 font-mono">
+                    <a href="#methodology" class="hover:text-ink">Editorial Standards</a>
+                    <a href="#enterprise" class="hover:text-ink">Enterprise API</a>
+                    <a href="#subscribe" class="hover:text-ink">Morning Dispatch</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DISTRACTION-FREE 60-SECOND BRIEFING READER MODAL -->
+    <div id="brief-modal" class="hidden fixed inset-0 z-50 overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Backdrop -->
+        <div id="modal-backdrop" class="fixed inset-0 bg-ink/70 backdrop-blur-sm transition-opacity"></div>
+
+        <!-- Modal Panel -->
+        <div class="flex min-h-full items-center justify-center p-4 sm:p-6">
+            <div class="relative w-full max-w-2xl rounded-2xl bg-paper border border-rule shadow-2xl overflow-hidden my-8">
+                <!-- Top Modal Bar -->
+                <div class="bg-paperDark px-6 py-4 border-b border-rule flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <span id="modal-category" class="px-2.5 py-0.5 rounded text-xs font-mono font-semibold bg-crimson text-white uppercase">
+                            CATEGORY
+                        </span>
+                        <span id="modal-readtime" class="font-mono text-xs text-inkMuted">
+                            1 MIN READ • ~160 WORDS
+                        </span>
+                    </div>
+                    <button type="button" id="close-modal-btn" class="p-1.5 rounded-lg text-inkMuted hover:text-ink hover:bg-paper transition-colors" aria-label="Close briefing">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Briefing Content -->
+                <div class="p-6 sm:p-10 space-y-6">
+                    <div class="font-mono text-xs text-inkMuted" id="modal-dateline">
+                        SYNTHESIZED BRIEFING • VERIFIED REPORTING
+                    </div>
+
+                    <h3 id="modal-title" class="font-serif text-2xl sm:text-3xl font-semibold text-ink leading-tight">
+                        Briefing Headline
+                    </h3>
+
+                    <div id="modal-body" class="space-y-4 text-base text-ink/90 leading-relaxed font-sans">
+                        <!-- Full 1-minute synthesized executive paragraphs -->
+                    </div>
+
+                    <!-- Executive Takeaway Box -->
+                    <div class="p-4 rounded-xl bg-paperDark border-l-4 border-crimson">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-crimson font-semibold mb-1">
+                            C-Suite Strategic Implication
+                        </div>
+                        <p id="modal-takeaway" class="text-sm text-ink font-medium leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="px-6 py-4 bg-paperDark border-t border-rule flex flex-wrap items-center justify-between gap-3">
+                    <button type="button" id="copy-brief-btn" class="inline-flex items-center space-x-2 px-4 py-2 rounded-lg border border-rule bg-paper text-xs font-mono font-medium text-ink hover:border-ink transition-colors">
+                        <svg class="w-4 h-4 text-inkMuted" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+                        </svg>
+                        <span id="copy-brief-label">Copy Executive Brief</span>
+                    </button>
+
+                    <a href="#subscribe" onclick="closeBriefModal()" class="inline-flex items-center px-4 py-2 rounded-lg bg-ink text-white text-xs font-medium hover:bg-crimson transition-colors">
+                        Get Daily Briefings via Email &rarr;
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        // 1. All 12 Global Language Editions from www.rnews1.com
+        const RNEWS_LANGUAGES = [
+            { name: 'English', native: 'English', greeting: 'Synthesizing verified global reporting for executive leadership.' },
+            { name: 'Arabic', native: 'العربية', greeting: 'تلخيص التقارير الموثقة في موجز تنفيذي لمدة دقيقة واحدة.' },
+            { name: 'Bengali', native: 'বাংলা', greeting: 'নির্বাহী নেতৃত্বের জন্য যাচাইকৃত সংবাদের ১-মিনিটের সারসংক্ষেপ।' },
+            { name: 'Spanish', native: 'Español', greeting: 'Síntesis de informes verificados en lecturas ejecutivas de un minuto.' },
+            { name: 'French', native: 'Français', greeting: 'Synthèse d’informations vérifiées en notes exécutives d’une minute.' },
+            { name: 'Hindi', native: 'हिन्दी', greeting: 'शीर्ष नेतृत्व के लिए सत्यापित रिपोर्टिंग का 1-मिनट का कार्यकारी सारांश।' },
+            { name: 'Italian', native: 'Italiano', greeting: 'Sintesi di notizie verificate in briefing esecutivi da un minuto.' },
+            { name: 'Latin', native: 'Latina', greeting: 'Nuntii veri, uni lectori singulatim scripti et breviati.' },
+            { name: 'Portuguese', native: 'Português', greeting: 'Síntese de reportagens verificadas em briefings executivos de 1 minuto.' },
+            { name: 'Russian', native: 'Русский', greeting: 'Синтез проверенных новостей в одноминутных сводках для руководителей.' },
+            { name: 'Urdu', native: 'اردو', greeting: 'ایگزیکٹو قیادت کے لیے تصدیق شدہ خبروں کا ایک منٹ کا خلاصہ۔' },
+            { name: 'Chinese', native: '中文', greeting: '为高管决策者提炼的经核实的一分钟全球商业与科技简报。' }
+        ];
+
+        // 2. Authentic RNews1 Stories from www.rnews1.com with full 60-second executive synthesis
+        const RNEWS_STORIES = [
+            {
+                id: 'sp500-2027',
+                category: 'Business',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from verified market & earnings reporting',
+                headline: 'S&P 500 Profit Growth Seen Slowing Sharply in 2027',
+                summary: 'A record profit surge is lifting US companies, but slowing earnings growth and tighter financing could test the narrow stock-market rally.',
+                fullParagraphs: [
+                    'Corporate earnings across the S&P 500 are currently benefiting from a historic profit expansion, driven largely by mega-cap technology margins and resilient enterprise pricing power.',
+                    'However, institutional consensus models indicate a pronounced deceleration in earnings growth heading into 2027. Higher-for-longer refinancing costs and normalizing capital expenditure cycles are expected to compress net margins outside the top decile of index constituents.',
+                    'With market breadth remaining unusually concentrated, equity strategists warn that even modest downward revisions to 2027 guidance could trigger valuation multiple compression across industrial and consumer discretionary sectors.'
+                ],
+                takeaway: 'CFOs and Boards should stress-test 2027 debt refinancing schedules and prioritize organic margin durability over top-line multiple expansion.'
+            },
+            {
+                id: 'gpt6-astra',
+                category: 'AI',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from verified AI evaluation & benchmark reporting',
+                headline: 'GPT-6 Astra Sets New ARC-AGI-3 Benchmark Record',
+                summary: 'OpenAI’s GPT-6 Astra leads ARC-AGI-3 by a wide margin, though its results vary sharply depending on how the evaluation preserves reasoning state.',
+                fullParagraphs: [
+                    'OpenAI’s latest frontier system, GPT-6 Astra, has established a decisive lead on the ARC-AGI-3 abstract reasoning benchmark, outperforming competing frontier models by a substantial margin.',
+                    'Technical analysis of the evaluation logs reveals a critical architectural nuance: model accuracy fluctuates sharply depending on whether intermediate reasoning state is preserved across multi-step inference turns.',
+                    'When stateful memory scaffolding is constrained, performance regresses toward prior-generation baselines—highlighting that enterprise agent reliability depends as much on orchestration architecture as raw model weights.'
+                ],
+                takeaway: 'CTOs and AI architecture leads should audit stateful context-retention pipelines when evaluating frontier models for autonomous multi-step workflows.'
+            },
+            {
+                id: 'iqvia-italy',
+                category: 'Compliance',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from European data protection regulatory filings',
+                headline: 'Italy orders IQVIA to pay €7m over patient database',
+                summary: 'Italy’s privacy regulator says IQVIA treated identifiable health information as anonymous after collecting records from about one million patients.',
+                fullParagraphs: [
+                    'Italy’s data protection authority (Garante) has imposed a €7 million administrative fine on healthcare analytics provider IQVIA following an investigation into its longitudinal patient database.',
+                    'Regulators concluded that datasets encompassing roughly one million Italian patients were processed under the assumption of full anonymization, whereas technical audits demonstrated the records remained pseudonymized and potentially re-identifiable.',
+                    'The ruling reinforces strict European enforcement boundaries around secondary commercial use of clinical data and the legal threshold required to claim true anonymization under GDPR.'
+                ],
+                takeaway: 'Chief Legal and Privacy Officers operating in the EU must verify that third-party data vendors meet cryptographic anonymization—not merely pseudonymization—standards.'
+            },
+            {
+                id: 'ai-hardware-hiring',
+                category: 'Technology',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from TrueUp labor data & Business Insider reporting',
+                headline: 'AI Investment Shifts Tech Hiring Toward Hardware Roles',
+                summary: 'TrueUp data reviewed by Business Insider shows rising tech vacancies alongside slower layoffs, with hardware engineering leading demand in 2026.',
+                fullParagraphs: [
+                    'Labor market telemetry compiled by TrueUp and reviewed by Business Insider indicates a structural inflection in technology hiring: total open vacancies are climbing while sector-wide layoff velocity has cooled markedly.',
+                    'Unlike the software-centric hiring cycles of the previous decade, 2026 demand is disproportionately concentrated in hardware engineering, silicon design, thermal systems, and data-center power infrastructure.',
+                    'As hyperscalers and enterprise buyers deploy record capital expenditures into physical AI compute clusters, competition for specialized electrical and systems engineers has tightened globally.'
+                ],
+                takeaway: 'CHROs and Technology VPs should anticipate elevated compensation benchmarks and longer lead times for silicon, systems, and infrastructure engineering talent.'
+            },
+            {
+                id: 'ca-breach-filings',
+                category: 'Compliance',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from California Attorney General breach disclosures',
+                headline: 'Four California breach filings point to single-account exposure',
+                summary: 'Notices from three professional-services firms describe documents accessed after attackers compromised individual accounts, while a fourth filing remains unreadable.',
+                fullParagraphs: [
+                    'Recent mandatory data-breach disclosures submitted to the California Attorney General reveal a recurring attack vector targeting professional-services organizations: targeted compromise of single employee email or cloud accounts.',
+                    'Three firms confirmed that unauthorized actors accessed sensitive client documents stored within individual mailboxes, underscoring how identity-based intrusion bypasses perimeter defenses.',
+                    'A fourth concurrent filing was uploaded in an unreadable format, drawing scrutiny from compliance observers tracking statutory transparency requirements under California privacy law.'
+                ],
+                takeaway: 'CISOs should enforce phishing-resistant MFA (FIDO2/passkeys) and automated data-loss prevention limits on individual executive and client-facing mailboxes.'
+            },
+            {
+                id: 'accenture-indian-it',
+                category: 'Business',
+                readTime: '1 min read',
+                sourceAttribution: 'Synthesized from corporate earnings & equity market reporting',
+                headline: 'Accenture outlook lifts hopes for Indian IT stocks',
+                summary: 'Accenture’s stronger revenue forecast has improved sentiment around Indian technology companies, even as AI-driven pricing pressure and cautious client spending cloud the sector’s outlook.',
+                fullParagraphs: [
+                    'Upward revenue guidance from global consultancy bellwether Accenture has sparked a relief rally across major Indian IT services equities, signaling stabilizing enterprise demand for large-scale digital transformation.',
+                    'Despite the near-term sentiment lift, industry analysts note persistent structural headwinds: generative AI automation is compressing legacy application-maintenance pricing while Fortune 500 CIOs remain selective on discretionary consulting spend.',
+                    'Tier-one IT providers are increasingly pivoting contract structures toward outcome-based AI integration to defend operating margins.'
+                ],
+                takeaway: 'CIOs and Procurement leaders renegotiating managed-services contracts in 2026 have substantial leverage to demand AI-driven productivity pass-throughs.'
+            }
+        ];
+
+        // 3. C-Suite Role Dossier Configurations for the Hero Interactive Card
+        const ROLE_DOSSIERS = {
+            ceo: {
+                roleLabel: 'CHIEF EXECUTIVE OFFICER • MORNING BRIEF',
+                storyId: 'sp500-2027',
+                category: 'Business',
+                headline: 'S&P 500 Profit Growth Seen Slowing Sharply in 2027',
+                bullet1: 'Record corporate profit surge is currently lifting US large-caps, led by mega-cap margin expansion.',
+                bullet2: 'Consensus models project sharp earnings deceleration in 2027 as tighter financing tests the narrow equity rally.',
+                implication: 'Prioritize capital allocation discipline and stress-test 2027 debt refinancing assumptions.'
+            },
+            ciso: {
+                roleLabel: 'CHIEF INFORMATION SECURITY OFFICER • RISK BRIEF',
+                storyId: 'ca-breach-filings',
+                category: 'Compliance',
+                headline: 'Four California breach filings point to single-account exposure',
+                bullet1: 'Three professional-services firms disclosed document exposure stemming from single compromised user accounts.',
+                bullet2: 'Identity-level mailbox compromise continues to serve as the primary breach vector across advisory firms.',
+                implication: 'Audit conditional-access policies and enforce hardware-bound MFA across high-privilege accounts.'
+            },
+            cto: {
+                roleLabel: 'CHIEF TECHNOLOGY OFFICER • AI & INFRASTRUCTURE',
+                storyId: 'gpt6-astra',
+                category: 'AI',
+                headline: 'GPT-6 Astra Sets New ARC-AGI-3 Benchmark Record',
+                bullet1: 'OpenAI’s GPT-6 Astra leads ARC-AGI-3 by a wide margin over competing frontier architectures.',
+                bullet2: 'Benchmark results vary sharply depending on how evaluation harnesses preserve intermediate reasoning state.',
+                implication: 'Standardize stateful memory orchestration before deploying reasoning models into production.'
+            }
+        };
+
+        let activeRole = 'ceo';
+        let currentModalStory = null;
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            populateLanguages();
+            renderDossier('ceo');
+            renderStories('All');
+            setupEventListeners();
+        });
+
+        // Populate 12 Languages in Header Dropdown, Subscription Select, and Footer
+        function populateLanguages() {
+            const langList = document.getElementById('lang-list');
+            const execLangSelect = document.getElementById('exec-lang');
+            const footerLangs = document.getElementById('footer-langs');
+
+            RNEWS_LANGUAGES.forEach((lang, index) => {
+                // Header dropdown item
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'w-full text-left px-3 py-2 text-xs hover:bg-paperDark flex items-center justify-between transition-colors';
+                btn.innerHTML = `<span class="font-medium text-ink">${lang.native}</span><span class="text-[10px] font-mono text-inkMuted">${lang.name}</span>`;
+                btn.addEventListener('click', () => selectLanguage(lang));
+                langList.appendChild(btn);
+
+                // Subscription select option
+                const opt = document.createElement('option');
+                opt.value = lang.name;
+                opt.textContent = `${lang.native} (${lang.name})`;
+                if (index === 0) opt.selected = true;
+                execLangSelect.appendChild(opt);
+
+                // Footer link
+                const fLink = document.createElement('button');
+                fLink.type = 'button';
+                fLink.className = 'text-left hover:text-crimson transition-colors';
+                fLink.textContent = lang.native;
+                fLink.addEventListener('click', () => {
+                    selectLanguage(lang);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+                footerLangs.appendChild(fLink);
+            });
+        }
+
+        // Switch Global Edition Language
+        function selectLanguage(lang) {
+            document.getElementById('current-lang-label').textContent = lang.native;
+            document.getElementById('edition-banner').innerHTML = `
+                <span class="font-mono font-semibold text-crimson">EDITION: ${lang.name.toUpperCase()} (${lang.native})</span>
+                <span>•</span>
+                <span>${lang.greeting}</span>
+            `;
+            document.getElementById('exec-lang').value = lang.name;
+            document.getElementById('lang-dropdown-menu').classList.add('hidden');
+        }
+
+        // Render Hero Interactive C-Suite Dossier
+        function renderDossier(roleKey) {
+            activeRole = roleKey;
+            const data = ROLE_DOSSIERS[roleKey];
+            const container = document.getElementById('dossier-content');
+
+            // Update tab button styles
+            document.querySelectorAll('.role-tab').forEach(tab => {
+                if (tab.dataset.role === roleKey) {
+                    tab.classList.add('bg-ink', 'text-white');
+                    tab.classList.remove('text-inkMuted');
+                } else {
+                    tab.classList.remove('bg-ink', 'text-white');
+                    tab.classList.add('text-inkMuted');
+                }
+            });
+
+            container.innerHTML = `
+                <div class="flex items-center justify-between text-xs font-mono">
+                    <span class="text-crimson font-semibold">${data.roleLabel}</span>
+                    <span class="px-2 py-0.5 rounded bg-paperDark text-ink font-medium">1 MIN READ</span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-ink leading-snug">
+                    ${data.headline}
+                </h3>
+                <ul class="space-y-2.5 text-sm text-inkMuted leading-relaxed">
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson mt-2 shrink-0"></span>
+                        <span>${data.bullet1}</span>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-crimson mt-2 shrink-0"></span>
+                        <span>${data.bullet2}</span>
+                    </li>
+                </ul>
+                <div class="p-3.5 rounded-lg bg-paper border border-rule">
+                    <div class="font-mono text-[10px] uppercase tracking-wider text-gold font-semibold">Executive Action Signal</div>
+                    <p class="text-xs text-ink font-medium mt-1 leading-relaxed">${data.implication}</p>
+                </div>
+            `;
+        }
+
+        // Render Filterable 1-Minute Stories Wire
+        function renderStories(filterCategory) {
+            const grid = document.getElementById('stories-grid');
+            grid.innerHTML = '';
+
+            const filtered = filterCategory === 'All'
+                ? RNEWS_STORIES
+                : RNEWS_STORIES.filter(s => s.category === filterCategory);
+
+            filtered.forEach(story => {
+                const card = document.createElement('article');
+                card.className = 'group bg-white rounded-xl border border-rule p-6 flex flex-col justify-between hover:border-ink hover:shadow-md transition-all cursor-pointer';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between text-xs font-mono mb-4">
+                            <span class="font-semibold uppercase tracking-wider text-crimson">${story.category}</span>
+                            <span class="text-inkMuted px-2 py-0.5 rounded bg-paperDark">${story.readTime}</span>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-semibold text-ink leading-snug group-hover:text-crimson transition-colors mb-3">
+                            ${story.headline}
+                        </h3>
+                        <p class="text-sm text-inkMuted leading-relaxed">
+                            ${story.summary}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-rule flex items-center justify-between text-xs font-mono">
+                        <span class="text-inkMuted">VERIFIED BRIEF</span>
+                        <span class="font-semibold text-ink group-hover:translate-x-0.5 transition-transform">Read 60s Brief &rarr;</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => openBriefModal(story.id));
+                grid.appendChild(card);
+            });
+        }
+
+        // Open Distraction-Free 60-Second Briefing Reader Modal
+        function openBriefModal(storyId) {
+            const story = RNEWS_STORIES.find(s => s.id === storyId);
+            if (!story) return;
+
+            currentModalStory = story;
+            document.getElementById('modal-category').textContent = story.category;
+            document.getElementById('modal-readtime').textContent = `${story.readTime.toUpperCase()} • EXECUTIVE SYNTHESIS`;
+            document.getElementById('modal-dateline').textContent = story.sourceAttribution.toUpperCase();
+            document.getElementById('modal-title').textContent = story.headline;
+            document.getElementById('modal-takeaway').textContent = story.takeaway;
+            document.getElementById('copy-brief-label').textContent = 'Copy Executive Brief';
+
+            const bodyContainer = document.getElementById('modal-body');
+            bodyContainer.innerHTML = story.fullParagraphs
+                .map(p => `<p>${p}</p>`)
+                .join('');
+
+            document.getElementById('brief-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeBriefModal() {
+            document.getElementById('brief-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Switch Subscription Form Mode (Individual vs. Enterprise)
+        function selectFormMode(mode) {
+            const tabInd = document.getElementById('tab-individual');
+            const tabEnt = document.getElementById('tab-enterprise');
+            const panelInd = document.getElementById('panel-individual');
+            const panelEnt = document.getElementById('panel-enterprise');
+            const confirmBox = document.getElementById('form-confirmation');
+
+            confirmBox.classList.add('hidden');
+
+            if (mode === 'individual') {
+                tabInd.classList.add('bg-white', 'text-ink', 'border-b-2', 'border-crimson');
+                tabInd.classList.remove('text-inkMuted');
+                tabEnt.classList.remove('bg-white', 'text-ink', 'border-b-2', 'border-crimson');
+                tabEnt.classList.add('text-inkMuted');
+                panelInd.classList.remove('hidden');
+                panelEnt.classList.add('hidden');
+            } else {
+                tabEnt.classList.add('bg-white', 'text-ink', 'border-b-2', 'border-crimson');
+                tabEnt.classList.remove('text-inkMuted');
+                tabInd.classList.remove('bg-white', 'text-ink', 'border-b-2', 'border-crimson');
+                tabInd.classList.add('text-inkMuted');
+                panelEnt.classList.remove('hidden');
+                panelInd.classList.add('hidden');
+            }
+        }
+
+        function resetForms() {
+            document.getElementById('form-confirmation').classList.add('hidden');
+            document.getElementById('individual-form').reset();
+            document.getElementById('enterprise-form').reset();
+        }
+
+        // Setup All Interactive Event Listeners
+        function setupEventListeners() {
+            // Language Dropdown Toggle
+            const langBtn = document.getElementById('lang-dropdown-btn');
+            const langMenu = document.getElementById('lang-dropdown-menu');
+
+            langBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                langMenu.classList.toggle('hidden');
+            });
+
+            document.addEventListener('click', () => {
+                langMenu.classList.add('hidden');
+            });
+
+            // Hero Dossier Role Tabs
+            document.querySelectorAll('.role-tab').forEach(tab => {
+                tab.addEventListener('click', () => renderDossier(tab.dataset.role));
+            });
+
+            // Open Modal from Hero Dossier
+            document.getElementById('open-dossier-modal-btn').addEventListener('click', () => {
+                const storyId = ROLE_DOSSIERS[activeRole].storyId;
+                openBriefModal(storyId);
+            });
+
+            // Wire Category Filter Buttons
+            document.querySelectorAll('.wire-filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.wire-filter-btn').forEach(b => {
+                        b.classList.remove('bg-ink', 'text-white');
+                        b.classList.add('bg-paperDark', 'text-inkMuted', 'border', 'border-rule');
+                    });
+                    btn.classList.add('bg-ink', 'text-white');
+                    btn.classList.remove('bg-paperDark', 'text-inkMuted', 'border', 'border-rule');
+                    renderStories(btn.dataset.filter);
+                });
+            });
+
+            // Modal Close Handlers
+            document.getElementById('close-modal-btn').addEventListener('click', closeBriefModal);
+            document.getElementById('modal-backdrop').addEventListener('click', closeBriefModal);
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeBriefModal();
+            });
+
+            // Copy Executive Brief to Clipboard (using execCommand fallback for iframe compatibility)
+            document.getElementById('copy-brief-btn').addEventListener('click', () => {
+                if (!currentModalStory) return;
+                const textToCopy = `RNews1 Executive Brief (${currentModalStory.category} • ${currentModalStory.readTime})\n\n${currentModalStory.headline}\n\n${currentModalStory.fullParagraphs.join('\n\n')}\n\nStrategic Implication: ${currentModalStory.takeaway}\n— Synthesized via RNews1 (www.rnews1.com)`;
+
+                const tempTextArea = document.createElement('textarea');
+                tempTextArea.value = textToCopy;
+                tempTextArea.style.position = 'fixed';
+                tempTextArea.style.left = '-9999px';
+                document.body.appendChild(tempTextArea);
+                tempTextArea.select();
+                try {
+                    document.execCommand('copy');
+                    document.getElementById('copy-brief-label').textContent = 'Copied to Clipboard ✓';
+                } catch (err) {
+                    document.getElementById('copy-brief-label').textContent = 'Press Ctrl+C to Copy';
+                }
+                document.body.removeChild(tempTextArea);
+            });
+
+            // Individual Subscription Form Submission
+            document.getElementById('individual-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const email = document.getElementById('exec-email').value;
+                const lang = document.getElementById('exec-lang').value;
+                document.getElementById('confirm-title').textContent = 'Morning Executive Briefing Activated';
+                document.getElementById('confirm-message').textContent = `Confirmed for ${email} (${lang} Edition). Tomorrow morning at 06:00, you will receive your synthesized 1-minute stories and weekly executive highlight.`;
+                document.getElementById('form-confirmation').classList.remove('hidden');
+            });
+
+            // Enterprise Newsletter Form Submission
+            document.getElementById('enterprise-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('ent-name').value;
+                const company = document.getElementById('ent-company').value;
+                const email = document.getElementById('ent-email').value;
+                document.getElementById('confirm-title').textContent = 'Enterprise Briefing Request Logged';
+                document.getElementById('confirm-message').textContent = `Thank you, ${name}. Our Enterprise Intelligence Desk is preparing a custom automated newsletter sample for ${company} and will reach out to ${email} within one business day.`;
+                document.getElementById('form-confirmation').classList.remove('hidden');
+            });
+        }
+    </script>
+</body>
+</html>

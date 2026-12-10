@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-632F1T5SQ2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-632F1T5SQ2');
+</script>
+<script>
+(function () {
+  "use strict";
+
+  // Strip the query and fragment. Absolute or relative, same rule.
+  //
+  // A mailto is reported as "mailto:" and nothing more. `pathname` on a
+  // mailto URL is the address itself, so once the buy buttons became mailto
+  // links every CTA click was posting an email address into the analytics
+  // property — which is the exact thing the query-string rule below exists
+  // to prevent. Ours rather than a visitor's, but it does not belong there
+  // either, and the next such link might not be ours.
+  function path(url) {
+    if (!url) return "";
+    try {
+      var parsed = new URL(url, window.location.origin);
+      return parsed.protocol === "http:" || parsed.protocol === "https:"
+        ? parsed.pathname
+        : parsed.protocol;
+    }
+    catch (e) { return ""; }
+  }
+
+  function text(el) {
+    return (el.textContent || "").replace(/ +/g, " ").trim().slice(0, 80);
+  }
+
+  document.addEventListener("click", function (event) {
+    var el = event.target.closest && event.target.closest("a, button");
+
+    // What was being bought, said by the markup rather than guessed from
+    // the URL. The two offers are $999 and $29.99 and they convert at very
+    // different rates, so "somebody clicked a checkout link" is not an
+    // answer worth having. `data-cta` survives a change of processor or of
+    // route; a path does not, and this site has changed both twice.
+    //
+    // And it is the whole test of whether a click is reported at all: a
+    // link or button with no CTA on or around it is navigation, not intent.
+    var offer = el && el.closest("[data-cta]");
+    if (!offer || typeof window.gtag !== "function") return;
+
+    var href = el.getAttribute("href") || "";
+    var external = /^https?:/i.test(href) &&
+                   href.indexOf(window.location.origin) !== 0;
+
+    var event = {
+      element: el.tagName.toLowerCase(),
+      link_text: text(el),
+      link_id: el.id || "",
+      link_classes: (el.className || "").toString().slice(0, 60),
+      link_path: external ? href.split("?")[0] : path(href),
+      outbound: external,
+      page_path: window.location.pathname
+    };
+
+    event.cta = offer.getAttribute("data-cta");
+
+    // GA4 treats `value` as money when `currency` is alongside it, which
+    // turns a click count into a pipeline figure without any reporting
+    // work.
+    var usd = parseFloat(offer.getAttribute("data-cta-usd"));
+    if (!isNaN(usd)) {
+      event.value = usd;
+      event.currency = "USD";
+    }
+
+    window.gtag("event", "cta_click", event);
+  }, true);
+})();
+</script>
+
+<script>
+(function () {
+  "use strict";
+
+  if (typeof window.gtag !== "function" && !window.dataLayer) return;
+
+  function send(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params);
+  }
+
+  // ---- how far down they read -----------------------------------------
+  var depths = [25, 50, 75, 90];
+  var seenDepth = {};
+
+  function depth() {
+    var doc = document.documentElement;
+    var scrollable = doc.scrollHeight - window.innerHeight;
+    // A page shorter than the window is fully read the moment it loads;
+    // reporting 0% for it would drag every average down.
+    var pct = scrollable <= 0 ? 100 : ((window.scrollY / scrollable) * 100);
+
+    for (var i = 0; i < depths.length; i++) {
+      var mark = depths[i];
+      if (pct >= mark && !seenDepth[mark]) {
+        seenDepth[mark] = true;
+        send("scroll_depth", { percent: mark, page_path: window.location.pathname });
+      }
+    }
+  }
+
+  window.addEventListener("scroll", depth, { passive: true });
+  depth();
+
+  // ---- how long they stayed -------------------------------------------
+  //
+  // One event a second, on the second. The first tick waits for the next
+  // whole second so every visitor's events land on the same boundaries, and
+  // two sessions compare without allowing for when each happened to begin.
+  //
+  // The cost is real and is accepted deliberately: GA4 caps a session at
+  // 500 events, so a visit past roughly eight minutes stops recording
+  // anything further — cta_click included.
+  var marks = [15, 30, 60, 120];
+  var reached = 0;
+  var seconds = 0;
+  var timer = null;
+
+  // The budget is per SESSION, not per page, because that is how GA4's cap
+  // works — it drops everything after the 500th event in a session.
+  //
+  // This counter used to live in the page, so every navigation handed the
+  // visitor a fresh 400. Three pages at four minutes each is over seven
+  // hundred dwell events, GA4 keeps the first five hundred, and the events
+  // that arrive late are exactly the ones worth having: a cta_click lands
+  // after the dwell ticks that preceded it, so the clicks were what got
+  // dropped. It looked like clicks had stopped registering; what had
+  // happened is that the counter ate the session.
+  //
+  // 300 leaves roughly 200 for page views, scroll depth, reading marks and
+  // every click across a whole visit.
+  var BUDGET = 300;
+  var KEY = "csf_dwell_sent";
+
+  // sessionStorage throws outright in some privacy modes. Falling back to a
+  // page-local count keeps today's behaviour rather than breaking the timer.
+  var local = 0;
+
+  function spent() {
+    try {
+      var raw = window.sessionStorage.getItem(KEY);
+      return raw ? (parseInt(raw, 10) || 0) : 0;
+    } catch (e) { return local; }
+  }
+
+  function spend(total) {
+    local = total;
+    try { window.sessionStorage.setItem(KEY, String(total)); } catch (e) {}
+  }
+
+  function stop() {
+    if (timer) { window.clearInterval(timer); timer = null; }
+  }
+
+  function tick() {
+    // Only while the tab is in front. GA4 counts engagement the same way,
+    // and a tab left open overnight is not two hours of reading.
+    if (document.visibilityState !== "visible") return;
+
+    var used = spent();
+    if (used >= BUDGET) {
+      stop();
+
+      // Once per session rather than once per page, or the marker itself
+      // becomes the thing filling the budget.
+      try {
+        if (!window.sessionStorage.getItem(KEY + "_capped")) {
+          window.sessionStorage.setItem(KEY + "_capped", "1");
+          send("dwell_capped", { seconds: used, page_path: window.location.pathname });
+        }
+      } catch (e) {}
+
+      return;
+    }
+
+    spend(used + 1);
+    seconds += 1;
+
+    // `seconds: 1` is the increment, not the running total, and that is
+    // the whole point: GA4 aggregates a custom metric by sum or average,
+    // never by max. A cumulative counter therefore reads wrong in every
+    // default view — a thirty-second visit sends 1..30, which sums to 465
+    // and averages to 15.5, and only the maximum is the real answer.
+    //
+    // Sent as an increment, all three readings agree: the sum is the dwell
+    // in seconds, the event count is the dwell in seconds, and `elapsed`
+    // still carries the running total for anyone who wants the shape of a
+    // single visit.
+    send("dwell_time", {
+      seconds: 1,
+      elapsed: seconds,
+      page_path: window.location.pathname
+    });
+
+    while (reached < marks.length && seconds >= marks[reached]) {
+      send("time_on_page", {
+        seconds: marks[reached],
+        page_path: window.location.pathname
+      });
+      reached += 1;
+    }
+
+  }
+
+  window.setTimeout(function () {
+    tick();
+    timer = window.setInterval(tick, 1000);
+  }, 1000 - (Date.now() % 1000));
+})();
+</script>
+
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+
+<title>CSuiteFinder — reach the decision-maker</title>
+    <link rel="canonical" href="https://csuitefinder.com/">
+    <meta property="og:url" content="https://csuitefinder.com/">
+<link rel="icon" href="https://csuitefinder.com/favicon.ico" sizes="32x32">
+<link rel="icon" href="https://csuitefinder.com/images/csuitefinder/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="https://csuitefinder.com/images/csuitefinder/apple-touch-icon.png">
+<meta name="description" content="Turn a name and a company into a verified work email address. $1,000 a seat a month for sales teams.">
+<style>
+  
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --border: #e4e0d9;
+    --text: #1c1a17;
+    --muted: #6b6560;
+    --faint: #98918a;
+    --accent: #b8541f;
+    --accent-soft: #fdf1e8;
+    --code-bg: #f5f2ee;
+    --ok: #2f6b45;
+    --good: #2f6b45;
+    --good-soft: #eaf3ed;
+    --bad: #a32b1c;
+    --bad-soft: #fbecea;
+    --bar: #d8d2c8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #161513;
+      --surface: #1e1d1a;
+      --border: #33302b;
+      --text: #ece8e2;
+      --muted: #a09990;
+      --faint: #756e66;
+      --accent: #e8834a;
+      --accent-soft: #2a1d14;
+      --code-bg: #131210;
+      --ok: #7bbd93;
+      --good: #7bbd93;
+      --good-soft: #17251c;
+      --bad: #e8796a;
+      --bad-soft: #2a1613;
+      --bar: #3a362f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 ui-sans-serif, -apple-system, "Segoe UI", Inter, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .wrap-narrow { max-width: 760px; margin: 0 auto; padding: 0 24px 80px; }
+  .wrap-wide { max-width: 1080px; margin: 0 auto; padding: 0 24px 72px; }
+  header { padding: 72px 0 40px; }
+  .logo {
+    font-weight: 700; letter-spacing: -0.02em; font-size: 15px;
+    text-transform: uppercase; color: var(--accent); margin-bottom: 28px;
+  }
+  h1 {
+    font-size: clamp(32px, 6vw, 52px); line-height: 1.08;
+    letter-spacing: -0.03em; margin: 0 0 20px; font-weight: 700;
+  }
+  .lede { font-size: clamp(17px, 2.4vw, 20px); color: var(--muted); max-width: 62ch; margin: 0 0 32px; }
+  h2 { font-size: 17px; margin: 28px 0 8px; letter-spacing: -0.01em; }
+  h3 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--muted); font-weight: 600; margin: 64px 0 20px;
+    padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  }
+  p { margin: 0 0 16px; }
+  a { color: var(--accent); }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em; background: var(--code-bg);
+    padding: 2px 6px; border-radius: 4px;
+  }
+  pre {
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 18px 20px; overflow-x: auto;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 13.5px; line-height: 1.6; margin: 0 0 20px;
+  }
+  pre code { background: none; padding: 0; font-size: inherit; }
+  ul { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 6px; }
+
+  
+  .section-label { font-size: 13px; text-transform: uppercase; letter-spacing: .09em;
+    color: var(--muted); font-weight: 600; margin: 56px 0 18px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border); }
+  .card-title { font-size: 16.5px; text-transform: none; letter-spacing: -.01em;
+    color: var(--text); font-weight: 700; margin: 0 0 6px; padding: 0; border: none; }
+  .sub-label { font-size: 17px; text-transform: none; letter-spacing: -.01em;
+    color: var(--text); font-weight: 700; margin: 30px 0 10px; padding: 0; border: none; }
+
+  
+  .ai-band { display: grid; gap: 22px; grid-template-columns: 1fr 1fr;
+    align-items: start; margin-bottom: 20px; }
+  
+  .ai-band > * { min-width: 0; }
+  .ai-claim { font-size: clamp(18px, 2.6vw, 23px); line-height: 1.35;
+    letter-spacing: -0.02em; font-weight: 700; margin: 0 0 12px; }
+  .ai-paste { background: var(--accent-soft); border: 1px solid var(--accent);
+    border-radius: 12px; padding: 16px 18px; position: relative; }
+  .ai-copy { position: absolute; top: 13px; right: 14px; cursor: pointer;
+    background: var(--surface); color: var(--accent); border: 1px solid var(--accent);
+    border-radius: 6px; font: inherit; font-size: 11.5px; font-weight: 700;
+    padding: 3px 10px; }
+  .ai-paste-label { display: block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .07em; font-weight: 700; color: var(--accent); margin-bottom: 9px; }
+  
+  .ai-paste pre { margin: 0 0 10px; background: var(--surface); font-size: 12.5px;
+    padding: 13px 15px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .ai-paste-note { margin: 0; font-size: 13.5px; }
+  .ai-points { display: grid; gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .ai-point { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 15px 17px; }
+  .ai-point strong { display: block; margin-bottom: 5px; font-size: 14.5px;
+    letter-spacing: -0.01em; }
+  .ai-point span { color: var(--muted); font-size: 13.5px; line-height: 1.55; }
+  @media (max-width: 700px) {
+    .ai-band { grid-template-columns: 1fr; }
+  }
+
+  .step { display: flex; gap: 16px; align-items: baseline; margin-bottom: 8px; }
+  .step-n {
+    flex: none; width: 26px; height: 26px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    display: grid; place-items: center; font-size: 13px; font-weight: 700;
+    position: relative; top: 4px;
+  }
+  .cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); margin-bottom: 8px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .card .big { font-size: 27px; font-weight: 700; letter-spacing: -0.02em; display: block; }
+  .card .label { font-size: 13px; color: var(--muted); }
+
+  .table-scroll { overflow-x: auto; margin-bottom: 20px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 480px; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); }
+  th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+  td code { white-space: nowrap; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .note {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 14px 18px; border-radius: 0 8px 8px 0; margin: 0 0 20px;
+    font-size: 15px;
+  }
+  .note strong { color: var(--accent); }
+  .quiet { color: var(--muted); font-size: 14.5px; }
+
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 9px; font-weight: 600;
+    text-decoration: none; font-size: 15.5px; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { filter: brightness(1.07); }
+  .btn-ghost { border-color: var(--border); color: var(--text); background: var(--surface); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; margin: 0 0 14px; }
+  .cta-note { font-size: 13.5px; color: var(--faint); }
+
+  
+  .footer-legal { margin: 14px 0 0; color: var(--faint); font-size: 12.5px; }
+  .footer-legal a { color: var(--faint); }
+  .footer-legal a:hover { color: var(--muted); }
+
+  
+  .copyright { text-align: right; color: var(--faint); font-size: 12px;
+    margin: 10px 0 24px; }
+
+  footer {
+    margin-top: 72px; padding: 28px 0 56px;
+    border-top: 1px solid var(--border); color: var(--muted); font-size: 14px;
+  }
+
+  
+  .chat-app { border: 1px solid var(--border); border-radius: 16px;
+    background: var(--bg); overflow: hidden; margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.05); }
+
+  .chat-bar { display: flex; align-items: center; gap: 10px;
+    padding: 11px 15px; border-bottom: 1px solid var(--border);
+    background: var(--surface); }
+  .lights { display: flex; gap: 6px; }
+  .lights i { width: 9px; height: 9px; border-radius: 50%; background: var(--bar);
+    display: block; }
+  .chat-title { font-size: 12px; font-weight: 600; color: var(--muted);
+    letter-spacing: -.01em; }
+
+  
+  .chat { display: flex; flex-direction: column; gap: 18px; padding: 20px 18px; }
+
+  
+  .turn { display: flex; gap: 10px; align-items: flex-start; max-width: 92%; }
+  .turn.you { align-self: flex-end; flex-direction: row-reverse; }
+  .turn.bot { align-self: flex-start; }
+
+  .avatar { flex: none; width: 30px; height: 30px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 9.5px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .04em;
+    background: var(--bar); color: var(--text); }
+  .avatar.bot { background: var(--accent); color: #fff; font-size: 14px;
+    letter-spacing: 0; }
+
+  .bubble { border-radius: 16px; padding: 13px 16px; font-size: 14.5px;
+    line-height: 1.6; border: 1px solid var(--border); background: var(--surface);
+    min-width: 0; }
+  .turn.you .bubble { background: var(--accent-soft); border-color: var(--accent);
+    border-bottom-right-radius: 4px; }
+  .turn.bot .bubble { border-bottom-left-radius: 4px; }
+  .bubble p { margin: 0 0 12px; }
+  .bubble p:last-child { margin-bottom: 0; }
+  .bubble code { font-size: 0.86em; }
+  .lead { color: var(--muted); font-size: 13.5px; }
+
+  
+  .runs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 13px; }
+  .run { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    background: var(--code-bg); border: 1px solid var(--border);
+    border-radius: 9px; padding: 8px 11px; font-size: 12.5px; }
+  .run code { background: none; padding: 0; font-size: 12.5px;
+    font-weight: 600; word-break: break-word; }
+  .tick { color: var(--good); font-weight: 700; font-size: 13px; }
+  .verb { font-size: 9.5px; font-weight: 700; letter-spacing: .06em;
+    padding: 2px 6px; border-radius: 4px; background: var(--surface);
+    border: 1px solid var(--border); color: var(--muted); }
+  .verb.get { color: var(--good); border-color: var(--good); }
+  .verb.post { color: var(--accent); border-color: var(--accent); }
+  .args { color: var(--faint); font-size: 11.5px; }
+  .cost { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums;
+    white-space: nowrap; font-size: 11.5px; }
+
+  
+  .tally { display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-bottom: 11px; }
+  .pill { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+  .pill.ok { background: var(--good-soft); color: var(--good); }
+  .pill.bad { background: var(--bad-soft); color: var(--bad); }
+  .tally-note { color: var(--faint); font-size: 11.5px; }
+  .settle { font-size: 13.5px; color: var(--muted); }
+
+  
+  .file { display: flex; align-items: center; gap: 12px; margin-top: 13px;
+    background: var(--good-soft); border: 1px solid var(--good);
+    border-radius: 11px; padding: 11px 13px; }
+  .file-icon { flex: none; width: 34px; height: 34px; border-radius: 8px;
+    display: grid; place-items: center; background: var(--good); color: #fff;
+    font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+  .file-meta { min-width: 0; }
+  .file strong { display: block; font-size: 14px; }
+  
+  .file-meta span { color: var(--muted); font-size: 12.5px; }
+  .file-done { margin-left: auto; color: var(--good); font-weight: 700;
+    font-size: 11px; text-transform: uppercase; letter-spacing: .07em;
+    white-space: nowrap; }
+
+  
+  .composer { display: flex; align-items: center; gap: 9px;
+    padding: 12px 14px; border-top: 1px solid var(--border);
+    background: var(--surface); color: inherit; text-decoration: none;
+    cursor: pointer; }
+  .composer:hover .composer-field { border-color: var(--accent);
+    color: var(--muted); }
+  .composer:hover .composer-send { filter: brightness(1.07); }
+  .composer:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+  .composer-field { flex: 1; min-width: 0; background: var(--bg);
+    border: 1px solid var(--border); border-radius: 99px; padding: 9px 15px;
+    font-size: 13.5px; color: var(--faint); overflow: hidden;
+    text-overflow: ellipsis; white-space: nowrap;
+    transition: border-color .15s ease, color .15s ease; }
+  .composer-send { flex: none; width: 32px; height: 32px; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent); color: #fff;
+    font-size: 15px; font-weight: 700; line-height: 1; position: relative;
+    animation: send-nudge 2.6s ease-in-out infinite; }
+
+  
+  .composer-send::after { content: ""; position: absolute; inset: 0;
+    border-radius: 50%; border: 2px solid var(--accent); opacity: 0;
+    animation: send-ring 2.6s ease-out infinite; }
+
+  @keyframes send-nudge {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.07); }
+  }
+
+  @keyframes send-ring {
+    0% { transform: scale(1); opacity: .5; }
+    70%, 100% { transform: scale(1.75); opacity: 0; }
+  }
+
+  
+  .dots i { font-style: normal; animation: dot-dim 1.4s ease-in-out infinite; }
+  .dots i:nth-child(2) { animation-delay: .18s; }
+  .dots i:nth-child(3) { animation-delay: .36s; }
+
+  @keyframes dot-dim {
+    0%, 60%, 100% { opacity: .3; }
+    30% { opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .composer-send,
+    .composer-send::after,
+    .dots i { animation: none; }
+    .composer-send::after { opacity: 0; }
+  }
+
+  
+  .sheet-wrap { margin: 0 0 10px; }
+  .sheet {
+    --s-line: #d4d7dc;
+    --s-head: #f3f3f3;
+    --s-headtext: #4a4a4a;
+    --s-cell: #ffffff;
+    --s-text: #1f1f1f;
+    --s-accent: #217346;          
+    --s-chrome: #f8f8f8;
+    border: 1px solid var(--s-line);
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--s-cell);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .07);
+    font: 13px/1.45 "Segoe UI", ui-sans-serif, -apple-system, system-ui, sans-serif;
+    color: var(--s-text);
+    transition: box-shadow .25s ease, border-color .25s ease;
+  }
+
+  
+  .sheet.sheet-engaged {
+    border-color: var(--s-accent);
+    box-shadow: 0 0 0 1px var(--s-accent), 0 10px 28px rgba(0, 0, 0, .10);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sheet { transition: none; }
+  }
+  @media (prefers-color-scheme: dark) {
+    .sheet {
+      --s-line: #3a3a3a; --s-head: #262626; --s-headtext: #a8a8a8;
+      --s-cell: #1d1d1d; --s-text: #e6e6e6; --s-chrome: #222; --s-accent: #3fa46a;
+      box-shadow: none;
+    }
+  }
+
+  .sheet-bar {
+    display: flex; align-items: center; gap: 8px;
+    background: var(--s-chrome); border-bottom: 1px solid var(--s-line);
+    padding: 5px 8px; font-size: 12px; color: var(--s-headtext);
+  }
+  .sheet-namebox {
+    min-width: 62px; padding: 3px 7px; background: var(--s-cell);
+    border: 1px solid var(--s-line); border-radius: 3px; color: var(--s-text);
+  }
+  .sheet-fx { font-style: italic; opacity: .7; padding: 0 4px; }
+  .sheet-formula {
+    flex: 1; padding: 3px 8px; background: var(--s-cell);
+    border: 1px solid var(--s-line); border-radius: 3px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--s-text);
+  }
+
+  
+  .sheet-scroll { overflow: auto;
+    max-height: calc(26px + 29px + (7 * 29.8px) + 8px); }
+
+  
+  .sheet table { border-collapse: separate; border-spacing: 0; width: 100%;
+    min-width: 720px; font-size: 13px; }
+  .sheet th, .sheet td {
+    border-right: 1px solid var(--s-line); border-bottom: 1px solid var(--s-line);
+    padding: 5px 9px; text-align: left;
+    white-space: nowrap; font-weight: 400; text-transform: none; letter-spacing: 0;
+    color: var(--s-text); font-size: 13px;
+  }
+  .sheet tr > td:first-child { border-left: 1px solid var(--s-line); }
+  .sheet tr:first-child > td { border-top: 1px solid var(--s-line); }
+
+  
+  .sheet tr.colheads > td { position: sticky; top: 0; z-index: 4;
+    line-height: 16px; padding-top: 4px; padding-bottom: 4px; }
+  .sheet tr.titles > td { position: sticky; top: 26px; z-index: 4;
+    line-height: 20px; padding-top: 4px; padding-bottom: 4px; }
+  .sheet tr.you-row > td { position: sticky; top: 55px; z-index: 3; }
+
+  
+  .sheet td.row-head, .sheet td.corner { position: sticky; left: 0; z-index: 2; }
+  .sheet tr.colheads > td.corner { z-index: 5; }
+  .sheet tr.titles > td.row-head { z-index: 5; }
+  .sheet tr.you-row > td.row-head { z-index: 4; }
+  
+  .sheet .col-head, .sheet .row-head {
+    background: var(--s-head); color: var(--s-headtext);
+    text-align: center; font-size: 11.5px; font-weight: 600;
+  }
+  .sheet .row-head { width: 34px; }
+  .sheet .corner { background: var(--s-head); width: 34px; }
+  .sheet tr.titles td { font-weight: 600; background: var(--s-cell); }
+  .sheet .email { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+  .sheet .empty-cell { color: #9aa0a6; }
+  .sheet .title-cell { font-weight: 600; }
+
+  
+  .sheet td.active { outline: 2px solid var(--s-accent); outline-offset: -2px; position: relative; }
+
+  
+  .sheet tbody tr.sheet-row td {
+    box-shadow: inset 0 0 0 0 transparent;
+    transition: box-shadow .12s ease-out;
+  }
+  .sheet tbody tr.sheet-row:hover td {
+    box-shadow: inset 0 2px 0 0 var(--s-accent), inset 0 -2px 0 0 var(--s-accent);
+  }
+  .sheet tbody tr.sheet-row:hover td:first-child {
+    box-shadow: inset 0 2px 0 0 var(--s-accent), inset 0 -2px 0 0 var(--s-accent),
+                inset 2px 0 0 0 var(--s-accent);
+  }
+  .sheet tbody tr.sheet-row:hover td:last-child {
+    box-shadow: inset 0 2px 0 0 var(--s-accent), inset 0 -2px 0 0 var(--s-accent),
+                inset -2px 0 0 0 var(--s-accent);
+  }
+
+  
+  .sheet:has(tbody tr.sheet-row:hover) td.active { outline-color: transparent; }
+
+  
+  .sheet-cursor {
+    position: absolute; left: 58%; top: 3px; line-height: 0;
+    pointer-events: none; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35));
+    animation: sheet-cursor-nudge 2.6s ease-in-out infinite;
+  }
+  @keyframes sheet-cursor-nudge {
+    0%, 62%, 100% { transform: translate(0, 0); }
+    70% { transform: translate(-3px, -3px); }
+    78% { transform: translate(0, 0); }
+    86% { transform: translate(-2px, -2px); }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .sheet-cursor { animation: none; }
+  }
+
+  
+  .sheet tr.ok-row td { background: #e9f5ec; }
+  .sheet tr.bad-row td { background: #fdeceb; }
+  .sheet tr.you-row td { background: #eceff1; }
+  .sheet tr.you-row td:not(.row-head) { font-weight: 600; }
+  @media (prefers-color-scheme: dark) {
+    .sheet tr.ok-row td { background: #17251c; }
+    .sheet tr.bad-row td { background: #2a1613; }
+    .sheet tr.you-row td { background: #26292b; }
+  }
+  
+  .sheet tr.ok-row td.row-head,
+  .sheet tr.bad-row td.row-head,
+  .sheet tr.you-row td.row-head { background: var(--s-head); }
+
+  .sheet .st { font-weight: 600; }
+  .sheet .st.ok { color: #1a7f37; }
+  .sheet .st.bad { color: #b42318; }
+  .sheet .st.you { color: #455a64; }
+  @media (prefers-color-scheme: dark) {
+    .sheet .st.ok { color: #57ab5a; }
+    .sheet .st.bad { color: #e5534b; }
+    .sheet .st.you { color: #b0bec5; }
+  }
+
+  .sheet-foot {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: var(--s-chrome); border-top: 1px solid var(--s-line);
+    padding: 0 10px; font-size: 11.5px; color: var(--s-headtext); flex-wrap: wrap;
+  }
+  .sheet-tabs { display: flex; align-items: stretch; gap: 2px; }
+  .sheet-tab { padding: 6px 14px; border-bottom: 2px solid transparent; }
+  .sheet-tab.on {
+    color: var(--s-accent); font-weight: 600; background: var(--s-cell);
+    border-bottom-color: var(--s-accent);
+  }
+  .sheet-count { padding: 6px 2px; font-variant-numeric: tabular-nums; }
+  .sheet-count strong { color: var(--s-text); font-size: 12.5px; }
+  .sheet-note { font-size: 12.5px; color: var(--muted); margin: 0 0 26px; }
+
+
+.pay-to { margin: 18px 0 0; }
+.pay-to p { color: var(--muted); font-size: 14.5px; margin: 0 0 8px; }
+.pay-to address { font-style: normal; font-weight: 600; line-height: 1.5;
+  display: inline-block; text-align: left; padding: 12px 16px; border-radius: 10px;
+  background: var(--bg); border: 1px solid var(--border); }
+
+  .sitenav{display:flex;align-items:center;justify-content:space-between;gap:18px;
+    flex-wrap:wrap;padding:18px 0 0;margin-bottom:8px}
+  .sitenav .brand{font-weight:700;font-size:15px;text-transform:uppercase;
+    letter-spacing:.04em;color:var(--accent);text-decoration:none}
+  .sitenav .brand picture,.sitenav .brand img{display:block;height:28px;width:auto}
+  .navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+  .navlinks a{color:var(--muted);text-decoration:none;font-size:14.5px;font-weight:500}
+  .navlinks a:hover{color:var(--accent)}
+  .navlinks a.on{color:var(--text);font-weight:600}
+  .navcta{background:var(--accent);color:#fff !important;padding:8px 15px;
+    border-radius:8px;font-weight:600 !important;font-size:14px !important}
+  .navcta:hover{filter:brightness(1.07)}
+  @media (max-width:560px){
+    .navlinks{gap:14px;font-size:14px}
+    .sitenav{padding-bottom:6px}
+  }
+
+
+  
+
+  
+  .doors { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+  .door {
+    display: flex; flex-direction: column; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 14px; padding: 26px;
+    text-decoration: none; color: var(--text); transition: .14s;
+  }
+  .door:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .door .tag {
+    display: inline-block; font-size: 11px; text-transform: uppercase;
+    letter-spacing: .07em; font-weight: 700; color: var(--accent); margin-bottom: 10px;
+  }
+  .door-title {
+    font-size: 21px; font-weight: 700; letter-spacing: -.02em; margin: 0 0 12px;
+    text-transform: none; color: var(--text); padding: 0; border: none;
+  }
+  .door .price { font-size: 30px; font-weight: 700; letter-spacing: -.03em; display: block; margin-bottom: 14px; }
+  .door .price .per { font-size: 14px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 7px; }
+  .door p { color: var(--muted); font-size: 14.5px; flex: 1; }
+  .door .go { color: var(--accent); font-weight: 600; font-size: 14.5px; }
+  
+  .door .go.btn { color: #fff; align-self: flex-start; margin-top: 4px; }
+
+  
+  .door-split { position: relative; }
+  .door-cover { position: absolute; inset: 0; z-index: 1; border-radius: inherit; }
+  .door-split > *:not(.door-cover) { position: relative; z-index: 2; }
+  
+  .door-split > *:not(.door-cover):not(.go) { pointer-events: none; }
+  .door-split:focus-within { border-color: var(--accent); }
+
+  .does { display: grid; gap: 0; margin-bottom: 18px; }
+  .does .item {
+    display: grid; grid-template-columns: minmax(180px, 1fr) 2fr; gap: 18px;
+    padding: 15px 0; border-bottom: 1px solid var(--border); align-items: baseline;
+  }
+  .does .item:last-child { border-bottom: none; }
+  .does .item strong { font-size: 15.5px; }
+  .does .item span { color: var(--muted); font-size: 14.5px; }
+  @media (max-width: 620px) { .does .item { grid-template-columns: 1fr; gap: 4px; } }
+
+  .pricebox {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px; margin-bottom: 8px;
+  }
+  .pricebox .price { font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; display: block; }
+  .pricebox .price .per { display: block; font-size: 15px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 8px; }
+  .pricebox p { color: var(--muted); margin: 18px 0; max-width: 60ch; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="sitenav">
+  <a class="brand" href="https://csuitefinder.com/"><picture><source srcset="/images/csuitefinder/csuitefinder-logo-dark.svg" media="(prefers-color-scheme: dark)"><img src="https://csuitefinder.com/images/csuitefinder/csuitefinder-logo.svg" alt="CSuiteFinder.com" width="191" height="28"></picture></a>
+  <div class="navlinks">
+      <a href="https://csuitefinder.com/teams" data-aud="sales">Seats</a>
+      <a href="https://csuitefinder.com/pay-by-mail" data-aud="any">Pricing</a>
+    <a href="https://csuitefinder.com/scrollodex" id="nav-scrollodex" hidden>Scrollodex</a>
+    <a class="navcta" href="https://csuitefinder.com/account" id="nav-account">Register / Log in</a>
+  </div>
+</nav>
+<script>
+(function () {
+  var FIXED = null;
+  var DEFAULT = "sales";
+  var audience = FIXED;
+
+  try {
+    // A page that knows its own audience is also the moment to record it:
+    // arriving on /developers is what makes you a developer everywhere else.
+    if (FIXED) localStorage.setItem("csf_audience", FIXED);
+    else audience = localStorage.getItem("csf_audience");
+    // Signed in: the account label changes, and the Scrollodex appears. It
+    // spends an account's credits, so there is nothing behind it signed out.
+    if (localStorage.getItem("csf_api_key")) {
+      document.getElementById("nav-account").textContent = "Dashboard";
+      document.getElementById("nav-scrollodex").hidden = false;
+    }
+  } catch (e) {}
+
+  // Take the address out of the URL once it is kept: an email in a query
+  // string ends up in bookmarks, in referrer headers and on the screen of
+  // whoever is looking over their shoulder. Only that parameter is removed,
+  // because others on this page are load-bearing.
+  try {
+    var params = new URLSearchParams(window.location.search);
+    var prefill = params.get("email");
+    if (prefill) {
+      localStorage.setItem("csf_email", prefill.slice(0, 254));
+      params.delete("email");
+      var rest = params.toString();
+      window.history.replaceState({}, "",
+        window.location.pathname + (rest ? "?" + rest : "") + window.location.hash);
+    }
+  } catch (e) {}
+
+  window.csfPrefillEmail = function () {
+    try { return localStorage.getItem("csf_email") || ""; }
+    catch (e) { return ""; }
+  };
+
+  window.csfAudience = function () {
+    if (FIXED) return FIXED;
+    try { return localStorage.getItem("csf_audience") || DEFAULT; }
+    catch (e) { return DEFAULT; }
+  };
+
+  window.csfSetAudience = function (value) {
+    if (value !== "sales" && value !== "developer") return;
+    try { localStorage.setItem("csf_audience", value); } catch (e) {}
+    window.csfApplyAudience(value);
+  };
+
+  window.csfApplyAudience = function (value) {
+    var a = value || DEFAULT;
+    document.querySelectorAll("[data-aud]").forEach(function (el) {
+      var want = el.getAttribute("data-aud");
+      el.hidden = (want !== "any" && want !== a);
+    });
+  };
+
+  window.csfApplyAudience(audience || DEFAULT);
+
+  // The nav is parsed before the rest of the page, so the first pass only
+  // reaches the header. Everything else — a pricing block, a purchase path,
+  // a table column — is tagged the same way and narrowed once it exists.
+  document.addEventListener("DOMContentLoaded", function () {
+    window.csfApplyAudience(window.csfAudience());
+  });
+})();
+</script>
+
+
+
+<header>
+  <h1>Reach the decision-maker, not the contact form.</h1>
+  <p class="lede">
+    You know the person you need — a VP of Engineering, a founder, a Head of Procurement.
+    CSuiteFinder turns their name and their company into a verified work email address.
+  </p>
+</header>
+
+<div class="doors">
+  
+  <div class="door door-split">
+    <a class="door-cover" href="https://csuitefinder.com/pay-by-mail"
+       data-set-aud="sales" data-cta="seat_monthly" data-cta-usd="1000"
+       aria-label="Reserve a seat — $1,000 a month"></a>
+    <span class="tag">Sales, founders and recruiters</span>
+    <h3 class="door-title">I need to reach people</h3>
+    <span class="price">$1,000<span class="per">/month a seat</span></span>
+    <p>
+      Work in the browser. Search a company, get the room — names, titles, deliverable addresses. No API key, no terminal, no meter to watch.
+    </p>
+    <a class="go btn btn-primary" href="https://csuitefinder.com/teams" data-set-aud="sales">See the seat plan →</a>
+  </div>
+</div>
+
+
+<div class="sheet-wrap">
+  <div class="sheet">
+    <div class="sheet-bar">
+      <span class="sheet-namebox">C5</span>
+      <span class="sheet-fx">fx</span>
+      <span class="sheet-formula">ac•••••@paypal.com</span>
+    </div>
+
+    <div class="sheet-scroll">
+      <table>
+        <tbody>
+          <tr class="colheads">
+            <td class="corner"></td>
+            <td class="col-head">A</td>
+            <td class="col-head">B</td>
+            <td class="col-head">C</td>
+            <td class="col-head">D</td>
+          </tr>
+          <tr class="titles">
+            <td class="row-head">1</td>
+            <td>Name</td>
+            <td>Title</td>
+            <td>Email</td>
+            <td>Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">2</td>
+            <td>Michael Miebach <span class="empty-cell">· Mastercard</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email">mi•••••_mi•••••@mastercard.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row bad-row">
+            <td class="row-head">3</td>
+            <td>Stephen Squeri <span class="empty-cell">· American Express</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email">st•••••.sq••••@americanexpress.com</td>
+            <td class="st bad">✗ Undeliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">4</td>
+            <td>Sasan Goodarzi <span class="empty-cell">· Intuit</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email">sa•••_go••••••@intuit.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">5</td>
+            <td>Alex Chriss <span class="empty-cell">· PayPal</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email active">ac•••••@paypal.com<span class="sheet-cursor" aria-hidden="true"><svg viewBox="0 0 12 18" width="15" height="22"><path d="M1 1l9.2 8.1-4.2.3 2.3 5.2-2 .9-2.3-5.2-3 2.9z" fill="#fff" stroke="#1f1f1f" stroke-width="1.1" stroke-linejoin="round"/></svg></span></td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">6</td>
+            <td>Chris Suh <span class="empty-cell">· Visa</span></td>
+            <td class="title-cell">EVP, CFO</td>
+            <td class="email">cs••@visa.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">7</td>
+            <td>Sachin Mehra <span class="empty-cell">· Mastercard</span></td>
+            <td class="title-cell">CFO</td>
+            <td class="email">sa••••_me•••@mastercard.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row bad-row">
+            <td class="row-head">8</td>
+            <td>Michael Shepherd <span class="empty-cell">· Discover</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email">mi•••••••••••••@discover.com</td>
+            <td class="st bad">✗ Undeliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">9</td>
+            <td>Sandeep Aujla <span class="empty-cell">· Intuit</span></td>
+            <td class="title-cell">CFO</td>
+            <td class="email">sa•••••_au•••@intuit.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">10</td>
+            <td>Richard Fairbank <span class="empty-cell">· Capital One</span></td>
+            <td class="title-cell">CEO</td>
+            <td class="email">ri•••••.fa••••••@capitalone.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+          <tr class="sheet-row ok-row">
+            <td class="row-head">11</td>
+            <td>Jamie Miller <span class="empty-cell">· PayPal</span></td>
+            <td class="title-cell">CFO</td>
+            <td class="email">jm•••••@paypal.com</td>
+            <td class="st ok">✓ Deliverable</td>
+          </tr>
+          
+        </tbody>
+      </table>
+    </div>
+
+    <div class="sheet-foot">
+      <div class="sheet-tabs">
+        <span class="sheet-tab on">Prospects.csv</span>
+        <span class="sheet-tab">Sheet2</span>
+        <span class="sheet-tab">+</span>
+      </div>
+      <div class="sheet-count">Rows <strong>1,000</strong> / month</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Scrolling the page past the sheet stops the page until the sheet has run.
+//
+// A reader who never puts the pointer over the table never sees it move, and a
+// table that does not move reads as a picture of one. So as the wheel carries the
+// sheet to the middle of the screen, the page stops there — exactly there, however
+// hard the flick — the sheet's border lights, and its rows run all the way to the
+// end while the page holds still. Then the page carries on. On the way back up the
+// rows run back to the top the same way.
+//
+// How it stops "in its tracks": the catch line is the sheet's centre meeting the
+// screen's middle. A wheel event that would carry the sheet across that line moves
+// the page only as far as the line and no further, and every wheel event after it
+// is swallowed until the rows have arrived. The rows ease rather than jump, over a
+// time proportional to how far they travel, because a scroll that finishes in one
+// frame is a scroll nobody sees. After they arrive the wheel is still swallowed
+// for a short settle, since a trackpad flick keeps sending momentum and letting it
+// land the instant the hold ends makes the page lurch.
+//
+// Kept deliberately narrow, because a hijack that overreaches makes a page feel
+// broken:
+//
+//   * Mouse wheel and trackpad only. Touch is left alone — a stolen swipe is how
+//     someone on a touch screen ends up unable to scroll at all — and so are the
+//     keyboard keys and the scrollbar, which have to keep doing what they say.
+//   * Only while the rows have somewhere to go in that direction. A sheet already
+//     at its end is passed straight by.
+//   * Never able to leave the page frozen. A watchdog puts the rows at the end and
+//     releases the page if animation frames stop arriving.
+//   * Not for readers who have asked their system for reduced motion, not on
+//     ctrl-wheel (zoom), not on a sideways scroll, and not while a modal is open.
+//
+// Guarded so a page that renders the partial twice binds one listener, not two.
+(function () {
+  "use strict";
+  if (window.__csfSheetScroll) return;
+  window.__csfSheetScroll = true;
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  // How long the rows take: per pixel of travel, within bounds. About 80px of rows
+  // comes out at roughly three quarters of a second.
+  var MS_PER_PX = 9;
+  var MIN_MS = 450;
+  var MAX_MS = 1100;
+  var SETTLE_MS = 240;
+
+  var hold = null;
+
+  // Firefox can report a wheel in lines or pages rather than pixels.
+  function pixels(event, el) {
+    if (event.deltaMode === 1) return event.deltaY * 16;
+    if (event.deltaMode === 2) return event.deltaY * el.clientHeight;
+    return event.deltaY;
+  }
+
+  function atEnd(el, dir) {
+    return dir > 0
+      ? el.scrollTop + el.clientHeight >= el.scrollHeight - 1
+      : el.scrollTop <= 0;
+  }
+
+  // How far the page may move before the sheet's centre meets the screen's
+  // middle, if this wheel event would get it there. Null when it would not.
+  function toCatch(el, dy) {
+    var r = el.getBoundingClientRect();
+    var gap = (r.top + r.height / 2) - window.innerHeight / 2;
+    if (dy > 0 && gap >= -1 && gap <= dy) return Math.max(gap, 0);
+    if (dy < 0 && gap <= 1 && gap >= dy) return Math.min(gap, 0);
+    return null;
+  }
+
+  // A sheet near the very top or bottom of a page may never reach the middle,
+  // because the page cannot scroll that far. There it is caught against the edge
+  // instead, provided it is wholly on screen.
+  function caughtAtEdge(el, dir) {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var atLimit = dir > 0 ? window.scrollY >= max - 1 : window.scrollY <= 0;
+    var r = el.getBoundingClientRect();
+    return atLimit && r.top >= 0 && r.bottom <= window.innerHeight;
+  }
+
+  function startHold(el, dir) {
+    var from = el.scrollTop;
+    var to = dir > 0 ? el.scrollHeight - el.clientHeight : 0;
+    var duration = Math.max(MIN_MS, Math.min(MAX_MS, Math.abs(to - from) * MS_PER_PX));
+    var sheet = el.closest(".sheet");
+
+    hold = { el: el, from: from, to: to, start: 0, duration: duration, sheet: sheet, arrived: false };
+    if (sheet) sheet.classList.add("sheet-engaged");
+
+    hold.watchdog = window.setTimeout(finish, duration + SETTLE_MS + 400);
+    window.requestAnimationFrame(step);
+  }
+
+  function step(now) {
+    if (!hold || hold.arrived) return;
+    if (!hold.start) hold.start = now;
+
+    var t = Math.min(1, (now - hold.start) / hold.duration);
+    var eased = 1 - Math.pow(1 - t, 3);
+    hold.el.scrollTop = hold.from + (hold.to - hold.from) * eased;
+
+    if (t < 1) {
+      window.requestAnimationFrame(step);
+    } else {
+      hold.arrived = true;
+      window.setTimeout(release, SETTLE_MS);
+    }
+  }
+
+  function finish() {
+    if (!hold) return;
+    hold.el.scrollTop = hold.to;
+    release();
+  }
+
+  function release() {
+    if (!hold) return;
+    window.clearTimeout(hold.watchdog);
+    var sheet = hold.sheet;
+    hold = null;
+    if (sheet) window.setTimeout(function () { sheet.classList.remove("sheet-engaged"); }, 200);
+  }
+
+  window.addEventListener("wheel", function (event) {
+    // Mid-hold, every wheel event is swallowed — over the sheet or not, either
+    // direction. That is the stop.
+    if (hold) {
+      event.preventDefault();
+      return;
+    }
+
+    if (reduce && reduce.matches) return;
+    if (event.ctrlKey || event.defaultPrevented) return;
+    // A modal is open over the page: the wheel belongs to it, and a sheet sitting
+    // behind the backdrop must not quietly take the scroll.
+    if (document.querySelector("dialog[open]")) return;
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+    var scrollers = document.querySelectorAll(".sheet-scroll");
+    for (var i = 0; i < scrollers.length; i++) {
+      var el = scrollers[i];
+      if (el.scrollHeight <= el.clientHeight + 1) continue;
+
+      var dy = pixels(event, el);
+      var dir = dy > 0 ? 1 : dy < 0 ? -1 : 0;
+      if (!dir || atEnd(el, dir)) continue;
+
+      var move = toCatch(el, dy);
+      if (move === null && caughtAtEdge(el, dir)) move = 0;
+      if (move === null) continue;
+
+      event.preventDefault();
+      // Carry the page exactly to the catch line and not a pixel past it.
+      if (move !== 0) window.scrollBy(0, move);
+      startHold(el, dir);
+      return;
+    }
+  }, { passive: false });
+})();
+</script>
+
+<p class="sheet-note">
+  Real lookups, run on 9 September 2026: a name and a company domain in, a work
+  address and a job title out — and these companies build their addresses in
+  several different ways. Contact details are masked here because these are
+  real people. <strong>Deliverable</strong> is the live mailbox check: the two
+  marked otherwise are addresses you would have bounced, found before you sent.
+</p>
+
+
+<h2 class="section-label">What it does</h2>
+
+<div class="does">
+  <div class="item"><strong>Find the people at a company</strong><span>A domain in, named people out — with titles, departments and addresses. Filter to executives for the C-suite.</span></div>
+  <div class="item"><strong>Find an email</strong><span>A name and a company domain become a work email address.</span></div>
+  <div class="item"><strong>Check it's deliverable</strong><span>Confirm the mailbox is real before you send, so bounces don't hurt your sender reputation.</span></div>
+  <div class="item"><strong>Identify an address</strong><span>Given an email, find out whose it is — name, job title, employer.</span></div>
+  <div class="item"><strong>Learn a company's format</strong><span>See how a company builds its addresses, and apply it to anyone else there.</span></div>
+  <div class="item"><strong>Look up the company</strong><span>Industry, headcount, founding year and location behind any work address.</span></div>
+</div>
+
+<h2 class="section-label">Why the addresses are good</h2>
+
+<p class="quiet">
+  Over 95% of lookups resolve, and fast enough to sit inside a workflow.
+</p>
+<p class="quiet">
+  Every address can be verified against the live mailbox before you use it. That check is
+  included with every seat, and it is the single best thing you can do for your domain's
+  inbox rate: a bounced cold email costs you far more than the lookup did.
+</p>
+
+<h2 class="section-label" id="pricing">Pricing</h2>
+
+
+<div class="pricebox">
+  <span>
+    <span class="price">$1,000<span class="per">a month, per seat</span></span>
+    <p>
+      1,000 email credits every month — one credit, one verified
+      work email. Every lookup is included: deliverability checks, identity
+      lookups, company data. Paid by check or cash, by mail — allow 14 business days for setup.
+    </p>
+  </span>
+  <a class="btn btn-primary" href="https://csuitefinder.com/pay-by-mail" data-cta="seat_monthly" data-cta-usd="1000" aria-label="Reserve a seat — opens payment options">Reserve a seat</a>
+</div>
+
+<p class="cta-note" style="margin-top:16px">
+  <a class="btn btn-primary" href="https://csuitefinder.com/teams">See the seat plan →</a>
+</p>
+
+<footer>
+  <a href="https://csuitefinder.com/">Home</a> ·
+  <a href="https://csuitefinder.com/teams">For sales teams</a> ·
+  <a href="https://csuitefinder.com/c-suite-database">C-suite database</a> ·
+  <a href="https://csuitefinder.com/how-to-find-a-ceos-email-address">Find a CEO's email</a> ·
+  <a href="https://csuitefinder.com/account">Your account</a>
+  <p class="footer-legal"><a href="https://csuitefinder.com/terms">Terms</a> ·
+  <a href="https://csuitefinder.com/privacy">Privacy</a> ·
+  <a href="https://csuitefinder.com/refunds">Refunds</a></p>
+</footer>
+
+
+<p class="copyright">&copy; <a href="mailto:lbesecker195@gmail.com">Logan Besecker</a> 2026</p>
+
+
+</div>
+
+<script>
+// Choosing a door is the choice. Recorded on the way out so the pricing below,
+// and every page after this one, is already the right half of the business.
+document.querySelectorAll("[data-set-aud]").forEach(function (el) {
+  el.addEventListener("click", function () {
+    window.csfSetAudience(el.getAttribute("data-set-aud"));
+  });
+});
+</script>
+</body>
+</html>

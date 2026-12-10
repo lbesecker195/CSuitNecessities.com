@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Harbor | Enterprise Agent Tooling & Registry Infrastructure</title>
+    <link rel="canonical" href="https://ai.mcpharbor.dev/">
+    <meta property="og:url" content="https://ai.mcpharbor.dev/">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,600;0,6..72,700;1,6..72,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Newsreader', 'serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            850: '#101b31',
+                            900: '#0b1324',
+                            950: '#060a14',
+                        },
+                        brass: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<!-- SeriouslySimpleAnalytics. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has its own wa.js tag is left
+     alone, so per-property account IDs survive. -->
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+<!-- Google Tag Manager. Injected by tools/inject-analytics.py because
+     static/ bypasses layouts/partials/head.html. Do not hand-edit: re-run
+     the script instead. A page that already has a Google tag of its own is
+     left alone, so per-property container IDs survive. -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WRQGGW3W"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-navy-900 selection:text-brass-300">
+
+    <!-- Top Executive Navigation -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Identity -->
+                <a href="https://ai.mcpharbor.dev/" class="flex items-center space-x-3 group">
+                    <div class="w-10 h-10 rounded-xl bg-navy-950 flex items-center justify-center text-brass-400 font-mono font-bold text-sm border border-slate-800 shadow-sm group-hover:border-brass-400/50 transition-colors">
+                        MH
+                    </div>
+                    <div>
+                        <span class="font-bold text-lg tracking-tight text-navy-950 block leading-none">MCP Harbor</span>
+                        <span class="text-[11px] uppercase tracking-widest text-slate-500 font-semibold">mcp/harbor · Agent Infrastructure</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#executive-thesis" class="hover:text-navy-950 transition-colors">C-Suite Thesis</a>
+                    <a href="#catalogue-explorer" class="hover:text-navy-950 transition-colors">Catalogue & Tools</a>
+                    <a href="#autonomous-protocol" class="hover:text-navy-950 transition-colors">Agent Endpoint</a>
+                    <a href="#governance-briefings" class="hover:text-navy-950 transition-colors">Briefings &amp; Sponsors</a>
+                </nav>
+
+                <!-- Primary Actions -->
+                <div class="flex items-center space-x-3 sm:space-x-4">
+                    <button onclick="openHarborModal('endpoint')" class="hidden sm:inline-flex items-center space-x-1.5 text-sm font-semibold text-slate-700 hover:text-navy-950 px-3 py-2 rounded-lg transition-colors">
+                        <span>Connect Agent</span>
+                    </button>
+                    <button onclick="openHarborModal('submit')" class="bg-navy-950 hover:bg-navy-850 text-white text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-xl shadow-sm transition-all flex items-center space-x-2">
+                        <span>Submit Server</span>
+                        <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-navy-950 text-white pt-20 pb-24 lg:pt-28 lg:pb-32 border-b border-slate-800">
+        <!-- Subtle Maritime & Grid Texture -->
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b_1px,transparent_1px),linear-gradient(to_bottom,#1e293b_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_65%_55%_at_50%_0%,#000_70%,transparent_100%)] opacity-25"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="inline-flex items-center space-x-2 bg-navy-900 border border-slate-700/80 rounded-full px-4 py-1.5 mb-8">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">Official MCP Registry Mirrored · Apache 2.0 · Zero Gatekeeping</span>
+                </div>
+
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.12] mb-6">
+                    Standardize Enterprise AI Tooling. <br class="hidden sm:inline" />
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brass-300 via-brass-400 to-brass-300">Accelerate Agent Deployment.</span>
+                </h1>
+
+                <p class="text-lg sm:text-xl text-slate-300 font-light leading-relaxed max-w-3xl mx-auto mb-10">
+                    MCP Harbor is a unified Model Context Protocol registry, directory, and machine-readable gateway. Give your engineering and AI teams instant discovery across tens of thousands of servers, remote endpoints, and tool schemas—without account walls or custom integration tax.
+                </p>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://ai.mcpharbor.dev/servers" class="w-full sm:w-auto bg-brass-500 hover:bg-brass-400 text-navy-950 font-bold px-8 py-4 rounded-xl shadow-lg shadow-brass-500/10 transition-all text-base">
+                        Browse 84,457 Servers
+                    </a>
+                    <button onclick="openHarborModal('endpoint')" class="w-full sm:w-auto bg-navy-900 hover:bg-navy-850 text-white border border-slate-700 font-semibold px-8 py-4 rounded-xl transition-all text-base">
+                        Connect Your Agent
+                    </button>
+                </div>
+
+                <!-- Registry Scale KPI Strip -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 pt-10 border-t border-slate-800/90 text-left">
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Indexed MCP Servers</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1 font-mono">84,457</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Synced with official registry</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Discoverable Tools</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-brass-400 mt-1 font-mono">497,575</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Searchable across active listings</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Hosted Remotely</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1 font-mono">59,418</p>
+                        <p class="text-xs text-slate-400 mt-0.5">Streamable HTTP &amp; cloud-ready</p>
+                    </div>
+                    <div>
+                        <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Harbor Exclusives</p>
+                        <p class="text-2xl sm:text-3xl font-bold text-white mt-1 font-mono">21 <span class="text-sm font-sans font-normal text-emerald-400">· Free listings</span></p>
+                        <p class="text-xs text-slate-400 mt-0.5">No account or API key required</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- C-Suite Strategic Pillars -->
+    <section id="executive-thesis" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-16">
+                <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Strategic Mandate</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-950 mt-2 mb-4">
+                    Why Executive Leaders Standardize on Open MCP Discovery
+                </h2>
+                <p class="text-lg text-slate-600 leading-relaxed">
+                    As organizations move from isolated AI pilots to production agent workflows, bespoke glue code becomes an operational liability. MCP Harbor provides a single source of truth across directory search, JSON APIs, and autonomous MCP calls.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- CEO -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-navy-950 text-brass-400 flex items-center justify-center font-mono font-bold text-xs mb-5">
+                        CEO
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Ecosystem Velocity</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Equip product and operations teams with immediate access to nearly half a million documented tools so AI initiatives ship in days rather than quarters.
+                    </p>
+                </div>
+
+                <!-- CFO -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-navy-950 text-brass-400 flex items-center justify-center font-mono font-bold text-xs mb-5">
+                        CFO
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Zero Registry Toll</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Registry listings are free and stay free under Apache 2.0 principles. Avoid proprietary broker markups while steering capital toward core business differentiation.
+                    </p>
+                </div>
+
+                <!-- CTO -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-navy-950 text-brass-400 flex items-center justify-center font-mono font-bold text-xs mb-5">
+                        CTO
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Transport &amp; Schema Clarity</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Inspect <code class="text-xs font-mono bg-slate-200 px-1.5 py-0.5 rounded text-slate-900">stdio</code> vs. <code class="text-xs font-mono bg-slate-200 px-1.5 py-0.5 rounded text-slate-900">streamable-http</code> transports, required environment variables, and tool schemas before installation.
+                    </p>
+                </div>
+
+                <!-- CISO / VP AI -->
+                <div class="bg-slate-50 rounded-2xl p-7 border border-slate-200/90 shadow-sm">
+                    <div class="w-11 h-11 rounded-xl bg-navy-950 text-brass-400 flex items-center justify-center font-mono font-bold text-xs mb-5">
+                        CISO
+                    </div>
+                    <h3 class="text-lg font-bold text-navy-950 mb-2">Pre-Flight Visibility</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Surface package identifiers, remote URLs, and environment requirements upfront—enabling governed review and clear boundary enforcement before execution.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Catalogue & Foundational Servers -->
+    <section id="catalogue-explorer" class="py-20 lg:py-28 bg-slate-100 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10 gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Directory · JSON API · MCP Endpoint</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-950 mt-2">
+                        Searchable Catalogue &amp; Foundational Servers
+                    </h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">
+                        Filter foundational MCP servers by transport or search across names, package identifiers, tags, and tool capabilities.
+                    </p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="w-full lg:w-96">
+                    <label for="server-search" class="sr-only">Search MCP servers</label>
+                    <div class="relative">
+                        <input id="server-search" type="text" oninput="renderServers()" placeholder="Search name, package, tool, or #tag..." class="w-full bg-white text-slate-900 placeholder-slate-400 border border-slate-300 rounded-xl pl-4 pr-10 py-3 text-sm shadow-sm focus:outline-none focus:border-navy-950">
+                        <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M17 10a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Transport Filter Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div class="inline-flex bg-white p-1 rounded-xl border border-slate-200 shadow-sm">
+                    <button onclick="setTransportFilter('all')" id="filter-all" class="transport-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-navy-950 text-white transition-all">All Transports</button>
+                    <button onclick="setTransportFilter('streamable-http')" id="filter-streamable-http" class="transport-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-950 transition-all">streamable-http</button>
+                    <button onclick="setTransportFilter('stdio')" id="filter-stdio" class="transport-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-navy-950 transition-all">stdio</button>
+                </div>
+                <span id="server-result-count" class="text-xs font-mono text-slate-500">Showing 6 featured servers of 84,457 total</span>
+            </div>
+
+            <!-- Featured Servers Grid -->
+            <div id="servers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
+                <!-- Populated via JS -->
+            </div>
+
+            <!-- 3-Step Workflow Strip -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-widest text-brass-600">How It Works</span>
+                        <h3 class="text-xl font-bold text-navy-950 mt-1">From Search to Tool Call</h3>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500">Browser or Autonomous Agent</span>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-xs font-bold text-brass-600">01 · FIND</span>
+                        <h4 class="font-bold text-navy-950 mt-1 mb-2">Inspect Before You Install</h4>
+                        <p class="text-sm text-slate-600">Search by name, transport, or tool name. Every listing clarifies what it exposes and what environment configuration it expects.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-xs font-bold text-brass-600">02 · INSTALL</span>
+                        <h4 class="font-bold text-navy-950 mt-1 mb-2">Copy Package or Remote URL</h4>
+                        <p class="text-sm text-slate-600">Each listing provides package identifiers or remote endpoints, required environment variables, and ready-to-run client commands.</p>
+                    </div>
+                    <div class="p-5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <span class="font-mono text-xs font-bold text-brass-600">03 · CALL</span>
+                        <h4 class="font-bold text-navy-950 mt-1 mb-2">Discover &amp; Invoke Tools</h4>
+                        <p class="text-sm text-slate-600">Clients discover capabilities on connect—or bypass the browser entirely and let agents query MCP Harbor directly via its MCP endpoint.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Autonomous Agent Endpoint & Machine Contract -->
+    <section id="autonomous-protocol" class="py-20 lg:py-28 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-600">Agent-Native Infrastructure</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy-950 mt-2 mb-5">
+                        This Registry Is Itself an MCP Server
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+                        Point a compatible client at MCP Harbor’s endpoint and your agents can search the catalogue, read server specifications, and publish new servers autonomously—with no account creation and no API key required.
+                    </p>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8">
+                        Tool schemas, JSON API access, and submission contracts are explicitly documented in <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded text-navy-950">/llms.txt</code> so engineering agents integrate reliably without brittle scraping.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="openHarborModal('endpoint')" class="bg-navy-950 hover:bg-navy-850 text-white text-sm font-semibold px-5 py-3 rounded-xl transition-colors">
+                            Inspect Endpoint &amp; Contract
+                        </button>
+                        <button onclick="openHarborModal('submit')" class="bg-slate-100 hover:bg-slate-200 text-navy-950 text-sm font-semibold px-5 py-3 rounded-xl border border-slate-300 transition-colors">
+                            Publish a Server
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6">
+                    <div class="bg-navy-950 text-white rounded-2xl p-6 sm:p-8 border border-slate-800 shadow-xl">
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800">
+                            <span class="font-mono text-xs text-slate-400">add it to claude code</span>
+                            <button onclick="copyCommand()" id="cmd-copy-btn" class="text-xs font-mono font-semibold text-brass-400 hover:text-brass-300 bg-navy-900 border border-slate-700 px-3 py-1 rounded-lg transition-colors">
+                                copy
+                            </button>
+                        </div>
+                        <div class="bg-navy-900 rounded-xl p-4 font-mono text-xs sm:text-sm text-emerald-300 overflow-x-auto border border-slate-800 mb-5">
+                            <code id="mcp-cli-command">claude mcp add --transport http mcp-harbor https://ai.mcpharbor.dev/mcp</code>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs font-mono">
+                            <div class="bg-navy-900/90 p-3 rounded-lg border border-slate-800">
+                                <span class="text-slate-400 block">Contract</span>
+                                <span class="text-white font-semibold">/llms.txt</span>
+                            </div>
+                            <div class="bg-navy-900/90 p-3 rounded-lg border border-slate-800">
+                                <span class="text-slate-400 block">Programmatic</span>
+                                <span class="text-white font-semibold">JSON API</span>
+                            </div>
+                            <div class="bg-navy-900/90 p-3 rounded-lg border border-slate-800">
+                                <span class="text-slate-400 block">Auth Friction</span>
+                                <span class="text-emerald-400 font-semibold">No key required</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Dispatch, Book & Sponsorships -->
+    <section id="governance-briefings" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                <!-- Newsletter: The Short List -->
+                <div class="lg:col-span-6 bg-white rounded-2xl p-7 sm:p-8 border border-slate-200 shadow-sm">
+                    <span class="text-xs font-bold uppercase tracking-widest text-brass-600">The Short List</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-navy-950 mt-2 mb-3">
+                        New and Notable MCP Servers
+                    </h3>
+                    <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                        One concise briefing when enough has landed to be worth reading—roughly monthly, sometimes less. New listings and notable updates, nothing else. Your address is never shared, and every email carries an unsubscribe link.
+                    </p>
+                    <form onsubmit="handleDispatchSubscribe(event)" class="flex flex-col sm:flex-row gap-3">
+                        <label for="dispatch-email" class="sr-only">Executive email address</label>
+                        <input id="dispatch-email" type="email" required placeholder="leader@enterprise.com" class="flex-1 px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-950">
+                        <button type="submit" class="bg-navy-950 hover:bg-navy-850 text-white font-semibold px-6 py-3 rounded-xl text-sm transition-colors whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </form>
+                    <p id="dispatch-status" class="hidden mt-3 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-lg px-3.5 py-2"></p>
+                </div>
+
+                <!-- Book & Sponsorship Placement -->
+                <div class="lg:col-span-6 bg-navy-950 text-white rounded-2xl p-7 sm:p-8 border border-slate-800 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-widest text-brass-400">Sponsored &amp; Publication</span>
+                            <span class="text-xs font-mono text-slate-400">MCP Server Optimization</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-white mb-3">
+                            Align Your Brand With High-Intent AI Builders
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-6">
+                            Backed by <em>MCP Server Optimization</em>—the reference guide behind this registry. Select sponsor slots are open for infrastructure, cloud, and developer-tooling leaders seeking targeted visibility across the directory.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6 text-xs">
+                            <div class="bg-navy-900 border border-slate-800 rounded-lg p-3 text-slate-300">
+                                <span class="font-semibold text-white block">Slot A</span>
+                                <span>Available · Enquire</span>
+                            </div>
+                            <div class="bg-navy-900 border border-slate-800 rounded-lg p-3 text-slate-300">
+                                <span class="font-semibold text-white block">Slot B</span>
+                                <span>Available · Enquire</span>
+                            </div>
+                            <div class="bg-navy-900 border border-slate-800 rounded-lg p-3 text-slate-300">
+                                <span class="font-semibold text-white block">Slot C</span>
+                                <span>Available · Enquire</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button onclick="openHarborModal('sponsor')" class="bg-brass-500 hover:bg-brass-400 text-navy-950 font-bold px-5 py-2.5 rounded-xl text-sm transition-colors">
+                            Want a Slot? Make an Offer
+                        </button>
+                        <button onclick="openHarborModal('submit')" class="bg-navy-900 hover:bg-navy-850 text-white border border-slate-700 font-medium px-5 py-2.5 rounded-xl text-sm transition-colors">
+                            Submit a Free Server
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy-950 text-slate-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-slate-800/80 text-xs">
+                <div>
+                    <p class="font-bold text-white text-sm mb-2">mcp/harbor</p>
+                    <p class="leading-relaxed">
+                        An MCP server registry and directory. Mirrors the official MCP Registry, and is itself an MCP server your agent can call.
+                    </p>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-200 uppercase tracking-wider mb-3">Registry</p>
+                    <ul class="space-y-2">
+                        <li><a href="https://ai.mcpharbor.dev/servers" class="hover:text-white transition-colors">All Servers (84,457)</a></li>
+                        <li><a href="https://ai.mcpharbor.dev/servers?transport=streamable-http" onclick="setTransportFilter('streamable-http')" class="hover:text-white transition-colors">Remote Servers (59,418)</a></li>
+                        <li><button onclick="openHarborModal('submit')" class="hover:text-white transition-colors">Submit a Server</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-200 uppercase tracking-wider mb-3">For Agents</p>
+                    <ul class="space-y-2 font-mono">
+                        <li><button onclick="openHarborModal('endpoint')" class="hover:text-white transition-colors">/llms.txt</button></li>
+                        <li><button onclick="openHarborModal('endpoint')" class="hover:text-white transition-colors">JSON API</button></li>
+                        <li><button onclick="openHarborModal('endpoint')" class="hover:text-white transition-colors">MCP Endpoint</button></li>
+                    </ul>
+                </div>
+                <div>
+                    <p class="font-semibold text-slate-200 uppercase tracking-wider mb-3">Project &amp; Governance</p>
+                    <ul class="space-y-2">
+                        <li><button onclick="openHarborModal('sponsor')" class="hover:text-white transition-colors">The Book · MCP Server Optimization</button></li>
+                        <li><button onclick="openHarborModal('submit')" class="hover:text-white transition-colors">Publish a Server</button></li>
+                        <li><span class="text-slate-500">Apache 2.0 · LoganBesecker.com</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>Copyright LoganBesecker.com 2026 · Apache 2.0</p>
+                <p>IP data from DB-IP Analytics by Seriously Simple Analytics — free, unlimited, one script tag.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Action Modal -->
+    <div id="harbor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+            <button onclick="closeHarborModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700 p-1" aria-label="Close modal">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+            </button>
+
+            <div id="modal-pane-endpoint" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Autonomous Agent Access</span>
+                <h3 class="font-serif text-2xl font-bold text-navy-950 mt-1 mb-2">Connect Directly via MCP</h3>
+                <p class="text-sm text-slate-600 mb-4">Point your agent at MCP Harbor’s endpoint or read <code class="font-mono text-xs bg-slate-100 px-1.5 py-0.5 rounded">/llms.txt</code> for tool schemas and autonomous server submission contracts.</p>
+                <div class="bg-navy-950 text-emerald-300 font-mono text-xs p-4 rounded-xl mb-4 overflow-x-auto">
+                    <code>https://ai.mcpharbor.dev/mcp</code>
+                </div>
+                <p class="text-xs text-slate-500">No account or API key required for discovery or submission.</p>
+            </div>
+
+            <div id="modal-pane-submit" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Free Registry Listing</span>
+                <h3 class="font-serif text-2xl font-bold text-navy-950 mt-1 mb-2">Submit an MCP Server</h3>
+                <p class="text-sm text-slate-600 mb-5">Listings are free and stay free. Submissions go live after review—or agents can submit programmatically without a browser.</p>
+                <form onsubmit="handleModalForm(event, 'Server submission logged for review and registry synchronization.')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Server Name or Package ID</label>
+                        <input type="text" required placeholder="e.g., io.example/enterprise-search" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-950">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Transport &amp; Endpoint / Command</label>
+                        <input type="text" required placeholder="streamable-http · https://mcp.example.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-950">
+                    </div>
+                    <button type="submit" class="w-full bg-navy-950 hover:bg-navy-850 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                        Queue Server Submission
+                    </button>
+                </form>
+            </div>
+
+            <div id="modal-pane-sponsor" class="hidden">
+                <span class="text-xs font-bold uppercase tracking-wider text-brass-600">Sponsorship &amp; Book Desk</span>
+                <h3 class="font-serif text-2xl font-bold text-navy-950 mt-1 mb-2">Make an Offer for a Sponsor Slot</h3>
+                <p class="text-sm text-slate-600 mb-5">Connect regarding sponsorship placement alongside <em>MCP Server Optimization</em> across MCP Harbor.</p>
+                <form onsubmit="handleModalForm(event, 'Sponsorship inquiry recorded for follow-up.')" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Work Email</label>
+                        <input type="email" required placeholder="vp-marketing@company.com" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-950">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Preferred Slot &amp; Notes</label>
+                        <textarea rows="2" required placeholder="Interested in registry sponsorship placement..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-navy-950"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-navy-950 hover:bg-navy-850 text-white font-semibold py-3 rounded-xl text-sm transition-colors">
+                        Send Sponsorship Inquiry
+                    </button>
+                </form>
+            </div>
+
+            <div id="modal-confirmation" class="hidden mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold text-center"></div>
+        </div>
+    </div>
+
+    <script>
+        // Foundational MCP servers showcased on MCP Harbor
+        const featuredServers = [
+            {
+                code: 'CO',
+                name: 'Context7',
+                transport: 'streamable-http',
+                pkg: 'io.github.upstash/context7',
+                summary: 'Up-to-date docs for AI agents',
+                tools: 2,
+                tags: ['#documentation', '#developer-tools']
+            },
+            {
+                code: 'ME',
+                name: 'Memory',
+                transport: 'stdio',
+                pkg: 'io.github.modelcontextprotocol/server-memory',
+                summary: 'Persistent memory for an assistant, stored as a knowledge graph of entities and relations',
+                tools: 9,
+                tags: ['#reference', '#memory']
+            },
+            {
+                code: 'FI',
+                name: 'Filesystem',
+                transport: 'stdio',
+                pkg: 'io.github.modelcontextprotocol/server-filesystem',
+                summary: 'Read, write, search and edit files, with access limited to allowed directories or client Roots',
+                tools: 11,
+                tags: ['#reference', '#files']
+            },
+            {
+                code: 'EV',
+                name: 'Everything',
+                transport: 'stdio',
+                pkg: 'io.github.modelcontextprotocol/server-everything',
+                summary: 'Reference server that exercises every MCP feature: tools, resources, prompts, sampling and more',
+                tools: 8,
+                tags: ['#reference', '#testing']
+            },
+            {
+                code: 'ST',
+                name: 'Sequential Thinking',
+                transport: 'stdio',
+                pkg: 'io.github.modelcontextprotocol/server-sequential-thinking',
+                summary: 'Step-by-step problem solving through a sequence of thoughts that can be revised and branched',
+                tools: 1,
+                tags: ['#reference', '#reasoning']
+            },
+            {
+                code: 'MC',
+                name: 'Notion',
+                transport: 'streamable-http',
+                pkg: 'com.notion/mcp',
+                summary: "Notion's official MCP server: search, read, and update your Notion workspace from AI tools.",
+                tools: 5,
+                tags: ['#notes', '#documents']
+            }
+        ];
+
+        let currentTransport = 'all';
+
+        function setTransportFilter(transport) {
+            currentTransport = transport;
+            document.querySelectorAll('.transport-btn').forEach(btn => {
+                btn.classList.remove('bg-navy-950', 'text-white');
+                btn.classList.add('text-slate-600');
+            });
+            const active = document.getElementById(`filter-${transport}`);
+            if (active) {
+                active.classList.add('bg-navy-950', 'text-white');
+                active.classList.remove('text-slate-600');
+            }
+            renderServers();
+        }
+
+        function renderServers() {
+            const query = (document.getElementById('server-search').value || '').trim().toLowerCase();
+            const grid = document.getElementById('servers-grid');
+            const counter = document.getElementById('server-result-count');
+
+            const matches = featuredServers.filter(srv => {
+                const matchesTransport = currentTransport === 'all' || srv.transport === currentTransport;
+                const haystack = `${srv.name} ${srv.pkg} ${srv.summary} ${srv.transport} ${srv.tags.join(' ')}`.toLowerCase();
+                const matchesQuery = !query || haystack.includes(query);
+                return matchesTransport && matchesQuery;
+            });
+
+            counter.textContent = `Showing ${matches.length} of ${featuredServers.length} featured servers (84,457 total in registry)`;
+
+            if (matches.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <p class="font-semibold text-navy-950 mb-1">No featured servers matched "${query}"</p>
+                        <p class="text-xs text-slate-500">Try searching for <code class="font-mono">stdio</code>, <code class="font-mono">streamable-http</code>, <code class="font-mono">memory</code>, or <code class="font-mono">notion</code>.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = matches.map(srv => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200 hover:border-slate-300 shadow-sm flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-start justify-between gap-3 mb-4">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 rounded-xl bg-navy-950 text-brass-400 font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                                    ${srv.code}
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-navy-950 text-base leading-tight">${srv.name}</h3>
+                                    <span class="font-mono text-[11px] text-slate-500">${srv.transport}</span>
+                                </div>
+                            </div>
+                            <span class="font-mono text-xs font-semibold bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg shrink-0">
+                                ${srv.tools} ${srv.tools === 1 ? 'tool' : 'tools'}
+                            </span>
+                        </div>
+                        <p class="font-mono text-[11px] text-slate-500 bg-slate-50 border border-slate-200/70 rounded-lg px-2.5 py-1.5 mb-3 truncate">
+                            ${srv.pkg}
+                        </p>
+                        <p class="text-sm text-slate-600 leading-relaxed mb-4">
+                            ${srv.summary}
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100">
+                        ${srv.tags.map(tag => `<span class="font-mono text-[11px] text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${tag}</span>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function copyCommand() {
+            const text = document.getElementById('mcp-cli-command').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btn = document.getElementById('cmd-copy-btn');
+                btn.textContent = 'copied ✓';
+                setTimeout(() => { btn.textContent = 'copy'; }, 2000);
+            } catch (e) {
+                console.error('Copy failed', e);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function handleDispatchSubscribe(e) {
+            e.preventDefault();
+            const email = document.getElementById('dispatch-email').value;
+            const status = document.getElementById('dispatch-status');
+            status.textContent = `Subscribed ${email} to monthly MCP Harbor server dispatches.`;
+            status.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        function openHarborModal(pane) {
+            const modal = document.getElementById('harbor-modal');
+            ['endpoint', 'submit', 'sponsor'].forEach(id => {
+                document.getElementById(`modal-pane-${id}`).classList.add('hidden');
+            });
+            document.getElementById('modal-confirmation').classList.add('hidden');
+            document.getElementById(`modal-pane-${pane}`).classList.remove('hidden');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeHarborModal() {
+            const modal = document.getElementById('harbor-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function handleModalForm(e, message) {
+            e.preventDefault();
+            const confirmBox = document.getElementById('modal-confirmation');
+            confirmBox.textContent = message;
+            confirmBox.classList.remove('hidden');
+            e.target.reset();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderServers();
+        });
+    </script>
+</body>
+</html>

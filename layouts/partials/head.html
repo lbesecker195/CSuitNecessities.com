@@ -1,8 +1,42 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<!-- Simple Analytics — loads on every page (home, lists, categories, reviews) -->
-<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="acct_ssl8gfuynd" defer></script>
+{{- /* Google Tag Manager. Placed in the shared head so it covers EVERY page kind --
+       home, section lists, taxonomies, 404 and articles alike. The Google tag it
+       replaces was pasted INSIDE the `{{ if .IsPage }}` block further down this file,
+       where it loaded on the 54 article pages and on no list or home page at all.
+       If you move this, keep it out of that block.
+
+       The container ID is [params.analytics].gtmContainerId in hugo.toml, so it lives
+       in exactly one place and tools/inject-analytics.py can read the same value when
+       it tags the pages under static/. Leave it empty to switch GTM off.
+
+       Skipped under `hugo server`, same reason as the wa.js tag below: GA4 does not
+       filter localhost, so dev previews would land in the reports as real sessions. */ -}}
+{{ with site.Params.analytics.gtmContainerId }}{{ if not hugo.IsServer }}
+<script async src="https://www.googletagmanager.com/gtm.js?id={{ . }}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  /* GTM fires its Page View / "All Pages" triggers off a dataLayer event named
+     gtm.js. Without this push the container still downloads, but no page-view tag
+     inside it ever runs: GA4 records nothing while the install still LOOKS correct.
+     It is safe here rather than before the async script above -- this inline script
+     runs to completion during parsing, so the event is in dataLayer before gtm.js
+     can execute. assets/js/engagement.js pushes affiliate_click, scroll_depth,
+     read_complete, image_click and time_on_page to this same dataLayer, so they
+     arrive in the container as custom events with no extra wiring. */
+  dataLayer.push({'gtm.start': new Date().getTime(), event: 'gtm.js'});
+</script>
+{{ end }}{{ end }}
+
+{{- /* SeriouslySimpleAnalytics. One tag in the shared head covers every page (home, lists, reviews, landing pages).
+       The account ID is [params.analytics].ssaSiteId in hugo.toml; leave it empty to switch the tag off.
+       Skipped under `hugo server`: wa.js does NOT filter localhost, so dev previews would count as real visits. */ -}}
+{{ with site.Params.analytics.ssaSiteId }}{{ if not hugo.IsServer }}
+<script src="https://seriouslysimpleanalytics.com/wa.js" data-site="{{ . }}" defer></script>
+{{ end }}{{ end }}
 {{ $title := cond .IsHome site.Title (or .Params.pageTitle (printf "%s · %s" .Title site.Title)) }}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ with .Params.dek }}{{ . | plainify | truncate 155 }}{{ else }}{{ with .Description }}{{ . | plainify | truncate 155 }}{{ else }}{{ site.Params.description }}{{ end }}{{ end }}">
@@ -44,13 +78,4 @@
   | jsonify (dict "indent" "  ") | safeJS }}
 </script>
 
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-BL273NJ30V"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-BL273NJ30V');
-</script>
 {{ end }}
