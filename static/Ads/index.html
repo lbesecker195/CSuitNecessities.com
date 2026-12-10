@@ -324,7 +324,7 @@
               <div class="bg-obsidian-950/90 border border-white/10 rounded-2xl p-3.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg. Open Rate</span>
                 <div class="font-mono-num text-xl sm:text-2xl font-bold text-white mt-0.5">50%+</div>
-                <p class="text-[11px] text-slate-300 mt-0.5">Morning inbox delivery (6:30 AM)</p>
+                <p class="text-[11px] text-slate-300 mt-0.5">Morning inbox delivery (by 6:30 AM)</p>
               </div>
               <div class="bg-obsidian-950/90 border border-white/10 rounded-2xl p-3.5">
                 <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Centerpiece Cap</span>
@@ -465,35 +465,33 @@
               <span id="calc-selected-tag" class="text-xs font-semibold text-slate-300">Monday CEOs • Centerpiece</span>
             </div>
 
-            <div class="grid grid-cols-3 gap-3 text-center">
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-3 text-center">
               <div class="bg-obsidian-900 rounded-xl p-3.5 border border-white/10">
                 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. Exec Opens</span>
-                <span id="calc-opens" class="block font-mono-num text-xl sm:text-2xl font-extrabold text-white mt-1">5,450</span>
+                <span id="calc-opens" class="block font-mono-num text-xl xl:text-lg font-extrabold text-white mt-1 whitespace-nowrap">5,450</span>
               </div>
               <div class="bg-obsidian-900 rounded-xl p-3.5 border border-white/10">
                 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. Qualified Clicks</span>
-                <span id="calc-clicks" class="block font-mono-num text-xl sm:text-2xl font-extrabold text-gold-300 mt-1">832–1,040</span>
+                <span id="calc-clicks" class="block font-mono-num text-xl xl:text-lg font-extrabold text-gold-300 mt-1 whitespace-nowrap">832–1,040</span>
               </div>
               <div class="bg-obsidian-900 rounded-xl p-3.5 border border-white/10">
                 <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. Closed Deals (1%)</span>
-                <span id="calc-closed-deals" class="block font-mono-num text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1">8.3–10.4</span>
+                <span id="calc-closed-deals" class="block font-mono-num text-xl xl:text-lg font-extrabold text-emerald-400 mt-1 whitespace-nowrap">8.3–10.4</span>
               </div>
             </div>
 
-            <!-- Projected Pipeline Revenue & Est. ROI Multiple Strip (Reversed right-to-left) -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-obsidian-900/80 rounded-xl p-4 border border-gold-500/20">
-              <div>
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. ROI Multiple (vs. Spot Rate)</span>
-                <span id="calc-roi-multiple" class="block font-mono-num text-lg sm:text-xl font-extrabold text-gold-300 mt-0.5">48.9x–61.2x</span>
-              </div>
-              <div class="sm:text-right">
-                <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. Revenue From 1% Close Rate</span>
-                <span id="calc-projected-revenue" class="block font-mono-num text-lg sm:text-xl font-extrabold text-white mt-0.5">$416,000–$520,000</span>
-              </div>
+            <!-- Projected pipeline revenue. The ROI multiple that used to sit
+                 beside this is gone: spots go to auction, so the cost side of the
+                 ratio is unknown until the hammer falls and any figure printed
+                 here would be a guess. The per-format spotRate table that fed it
+                 has been removed from the model as well. -->
+            <div class="bg-obsidian-900/80 rounded-xl p-4 border border-gold-500/20">
+              <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400">Est. Revenue From 1% Close Rate</span>
+              <span id="calc-projected-revenue" class="block font-mono-num text-base sm:text-lg font-extrabold text-white mt-0.5 whitespace-nowrap">$416,000–$520,000</span>
             </div>
 
             <p id="calc-insight-copy" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Reaching <strong class="text-white">~5,450 verified CEOs</strong> in the <strong class="text-white">Monday CEOs (10k+)</strong> send projects <strong class="text-gold-300">832–1,040 qualified clicks</strong>. At a <strong class="text-white">1% closing rate</strong> on clicks (<strong class="text-emerald-400">8.3–10.4 deals</strong> at <strong class="text-white">$50,000</strong> ACV), projected revenue is <strong class="text-white">$416,000–$520,000</strong> (~<strong class="text-gold-300">48.9x–61.2x</strong> est. ROI vs. spot rate).
+              Reaching <strong class="text-white">~5,450 verified CEOs</strong> in the <strong class="text-white">Monday CEOs (10k+)</strong> send projects <strong class="text-gold-300">832–1,040 qualified clicks</strong>. At a <strong class="text-white">1% closing rate</strong> on clicks (<strong class="text-emerald-400">8.3–10.4 deals</strong> at <strong class="text-white">$50,000</strong> ACV), projected revenue is <strong class="text-white">$416,000–$520,000</strong>.
             </p>
 
             <div class="space-y-2.5 pt-1">
@@ -606,6 +604,13 @@
           </h2>
           <p class="text-base sm:text-lg text-slate-600 mt-3">
             Switch between editions or click either ad placement inside the newsletter below to inspect exact creative dimensions, slot caps, and direct booking availability.
+          </p>
+          <!-- Caveat sits directly under the intro, before the simulator itself,
+               so an advertiser reads it before drawing conclusions from the
+               mock-up rather than after. -->
+          <p class="text-xs sm:text-sm text-slate-500 mt-3 flex items-start gap-2">
+            <svg class="w-4 h-4 shrink-0 mt-0.5 text-gold-600" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+            <span><strong class="font-semibold text-slate-700">Rough creative only.</strong> This mock-up approximates placement and scale so you can judge how a brand sits inside the issue. The published newsletter will differ in layout, typography and copy.</span>
           </p>
         </div>
 
@@ -1152,11 +1157,11 @@
       // 2. INTERACTIVE ROI & REACH ESTIMATOR (EXECUTIVE DEAL CALCULATOR)
       // -------------------------------------------------------------------
       const calcModels = {
-        monday: { label: 'Monday CEOs (10k+)', subs: 10400, openRate: 0.524, spotRate: { centerpiece: 8500, rightrail: 1950 } },
-        tuesday: { label: 'Tuesday CROs (10k+)', subs: 10200, openRate: 0.508, spotRate: { centerpiece: 7800, rightrail: 1750 } },
-        wednesday: { label: 'Wednesday CTOs (10k+)', subs: 10150, openRate: 0.512, spotRate: { centerpiece: 7800, rightrail: 1750 } },
-        thursday: { label: 'Thursday CFO/COO (20k+)', subs: 20400, openRate: 0.502, spotRate: { centerpiece: 11500, rightrail: 2650 } },
-        friday: { label: 'Friday All-C-Suite (50k+)', subs: 50800, openRate: 0.501, spotRate: { centerpiece: 18500, rightrail: 4200 } }
+        monday: { label: 'Monday CEOs (10k+)', subs: 10400, openRate: 0.524 },
+        tuesday: { label: 'Tuesday CROs (10k+)', subs: 10200, openRate: 0.508 },
+        wednesday: { label: 'Wednesday CTOs (10k+)', subs: 10150, openRate: 0.512 },
+        thursday: { label: 'Thursday CFO/COO (20k+)', subs: 20400, openRate: 0.502 },
+        friday: { label: 'Friday All-C-Suite (50k+)', subs: 50800, openRate: 0.501 }
       };
 
       const CLOSE_RATE = 0.01; // 1% closing rate on qualified clicks
@@ -1174,29 +1179,25 @@
       const calcClicks = document.getElementById('calc-clicks');
       const calcClosedDeals = document.getElementById('calc-closed-deals');
       const calcProjectedRevenue = document.getElementById('calc-projected-revenue');
-      const calcRoiMultiple = document.getElementById('calc-roi-multiple');
       const calcInsightCopy = document.getElementById('calc-insight-copy');
       const calcSmsLink = document.getElementById('calc-sms-link');
 
       function renderCalculator() {
         const model = calcModels[calcDay];
         const estOpens = Math.round(model.subs * model.openRate);
-        /* Qualified clicks are quoted as a share of the LIST, not of opens, so the
-           published 8-10% reads straight off the subscriber count: 10,400 Monday
-           CEOs -> 832-1,040. Quoting it against opens instead would make the
-           headline rate drift day to day as the open rate moves.
-           Right Rail keeps the ~0.45x relative pull it had against Centerpiece
-           (previously 1.4-2.2% vs 3.1-4.6% of opens), so the two formats stay in
-           the same proportion to each other as before.
-           Note this does NOT make Centerpiece the better buy on the ROI tile:
-           Right Rail's spot price is a smaller fraction of Centerpiece's than
-           its click share is, so it shows the higher multiple. That was already
-           true at the old rates (19.5x vs 9.9x on a Monday) and is unchanged
-           here -- it is a rate-card question, not a calculator bug. */
-        const ctrLow = calcFormat === 'centerpiece' ? 0.08 : 0.036;
-        const ctrHigh = calcFormat === 'centerpiece' ? 0.10 : 0.048;
-        const clicksLow = Math.round(model.subs * ctrLow);
-        const clicksHigh = Math.round(model.subs * ctrHigh);
+        /* Two different bases here, deliberately.
+           Centerpiece is quoted as a share of the LIST: 8-10% of subscribers,
+           the way the rate card states it, so 10,400 Monday CEOs reads straight
+           off as 832-1,040 and does not drift as the open rate moves.
+           Right Rail is quoted as a CTR in the conventional sense -- clicks over
+           OPENS -- capped at 1%, which is 27-55 on a Monday.
+           The two divide different numbers, so they cannot be collapsed into a
+           single base without changing what one of them means. */
+        const clickBase = calcFormat === 'centerpiece' ? model.subs : estOpens;
+        const ctrLow = calcFormat === 'centerpiece' ? 0.08 : 0.005;
+        const ctrHigh = calcFormat === 'centerpiece' ? 0.10 : 0.010;
+        const clicksLow = Math.round(clickBase * ctrLow);
+        const clicksHigh = Math.round(clickBase * ctrHigh);
         const fmtClicks = `${clicksLow.toLocaleString('en-US')}–${clicksHigh.toLocaleString('en-US')}`;
 
         const dealsLow = clicksLow * CLOSE_RATE;
@@ -1204,10 +1205,6 @@
 
         const revLow = Math.round(dealsLow * calcAcv);
         const revHigh = Math.round(dealsHigh * calcAcv);
-
-        const spotBenchmark = model.spotRate[calcFormat];
-        const roiLow = (revLow / spotBenchmark).toFixed(1);
-        const roiHigh = (revHigh / spotBenchmark).toFixed(1);
 
         const formattedAcv = '$' + calcAcv.toLocaleString('en-US');
         const formattedRevLow = '$' + revLow.toLocaleString('en-US');
@@ -1220,9 +1217,8 @@
         calcClicks.textContent = fmtClicks;
         calcClosedDeals.textContent = `${dealsLow.toFixed(1)}–${dealsHigh.toFixed(1)}`;
         calcProjectedRevenue.textContent = `${formattedRevLow}–${formattedRevHigh}`;
-        calcRoiMultiple.textContent = `${roiLow}x–${roiHigh}x`;
 
-        calcInsightCopy.innerHTML = `Reaching <strong class="text-white">~${estOpens.toLocaleString('en-US')} verified executives</strong> in the <strong class="text-white">${model.label}</strong> send projects <strong class="text-gold-300">${fmtClicks} qualified clicks</strong>. At a <strong class="text-white">1% closing rate</strong> on clicks (<strong class="text-emerald-400">${dealsLow.toFixed(1)}–${dealsHigh.toFixed(1)} deals</strong> at <strong class="text-white">${formattedAcv}</strong> ACV), projected revenue is <strong class="text-white">${formattedRevLow}–${formattedRevHigh}</strong> (~<strong class="text-gold-300">${roiLow}x–${roiHigh}x</strong> est. ROI vs. spot rate). Call or text <strong class="text-white"><span class="whitespace-nowrap">(925) 286-6589</span></strong> to verify exact spot pricing and open dates.`;
+        calcInsightCopy.innerHTML = `Reaching <strong class="text-white">~${estOpens.toLocaleString('en-US')} verified executives</strong> in the <strong class="text-white">${model.label}</strong> send projects <strong class="text-gold-300">${fmtClicks} qualified clicks</strong>. At a <strong class="text-white">1% closing rate</strong> on clicks (<strong class="text-emerald-400">${dealsLow.toFixed(1)}–${dealsHigh.toFixed(1)} deals</strong> at <strong class="text-white">${formattedAcv}</strong> ACV), projected revenue is <strong class="text-white">${formattedRevLow}–${formattedRevHigh}</strong>. Call or text <strong class="text-white"><span class="whitespace-nowrap">(925) 286-6589</span></strong> to verify exact spot pricing and open dates.`;
 
         const smsMsg = `Hi C-Suite Mailer, I'd like to reserve the ${formatLabel} placement for ${model.label} (Est. ACV: ${formattedAcv}, 1% close model). Please call or text back with open dates and rates.`;
         calcSmsLink.href = `sms:${PHONE}?&body=${encodeURIComponent(smsMsg)}`;
