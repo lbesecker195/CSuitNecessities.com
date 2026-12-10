@@ -1190,11 +1190,13 @@
            the way the rate card states it, so 10,400 Monday CEOs reads straight
            off as 832-1,040 and does not drift as the open rate moves.
            Right Rail is quoted as a CTR in the conventional sense -- clicks over
-           OPENS -- capped at 1%, which is 27-55 on a Monday.
+           OPENS -- spanning 0.1% to 1%, which is 5-55 on a Monday. The band is
+           wide on purpose: a right-rail slot's pull varies far more by creative
+           than an exclusive Centerpiece does.
            The two divide different numbers, so they cannot be collapsed into a
            single base without changing what one of them means. */
         const clickBase = calcFormat === 'centerpiece' ? model.subs : estOpens;
-        const ctrLow = calcFormat === 'centerpiece' ? 0.08 : 0.005;
+        const ctrLow = calcFormat === 'centerpiece' ? 0.08 : 0.001;
         const ctrHigh = calcFormat === 'centerpiece' ? 0.10 : 0.010;
         const clicksLow = Math.round(clickBase * ctrLow);
         const clicksHigh = Math.round(clickBase * ctrHigh);
