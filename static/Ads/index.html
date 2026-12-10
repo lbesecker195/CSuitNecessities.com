@@ -412,7 +412,7 @@
                 <button type="button" data-calc-day="friday"
                         class="calc-day-btn col-span-2 sm:col-span-2 bg-obsidian-800 hover:bg-obsidian-700 text-white font-semibold text-xs p-3 rounded-xl text-left border border-white/10 transition-all">
                   <span class="block uppercase text-[10px] text-slate-400">Friday Wrap-Up</span>
-                  <span class="block text-sm font-bold">Full C-Suite (50,000+ Execs)</span>
+                  <span class="block text-sm font-bold">ALL 'OBV 'EM</span>
                 </button>
               </div>
             </div>
@@ -530,7 +530,7 @@
             </span>
 
             <h2 class="font-display text-2xl sm:text-4xl font-bold text-obsidian-900 leading-tight">
-              Imagine getting 25 CEOs to your landing page every half hour.&nbsp; You do the math.
+              Imagine getting <span class="underline decoration-gold-500 decoration-4 underline-offset-4">25 CEOs</span> to your <span class="underline decoration-gold-500 decoration-4 underline-offset-4">landing page</span> every <span class="underline decoration-gold-500 decoration-4 underline-offset-4">half hour</span>.&nbsp; You do the math.
             </h2>
 
             <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
@@ -554,12 +554,23 @@
           <div class="lg:col-span-7">
             <figure class="rounded-2xl overflow-hidden border border-obsidian-900/15 bg-obsidian-950 shadow-md">
               <div class="bg-obsidian-900 px-4 py-2.5 flex items-center justify-between text-[11px] text-slate-300 border-b border-white/10">
-                <span class="font-mono-num font-semibold text-gold-300">Google Analytics • C Suit</span>
+                <span class="font-mono-num font-semibold text-gold-300">Google Analytics 30min Snapshot</span>
                 <span class="font-mono-num text-slate-400">Active Users / 30 Mins</span>
               </div>
-              <!-- Absolute path, not a bare filename: the page is served at /Ads/ and
-                   the file sits beside it in static/Ads/, so /Ads/GA4-image.png
-                   resolves with or without a trailing slash. The previous src named
+              <!-- RELATIVE, not absolute, and served from img/ rather than from
+                   static/Ads/ beside the page. Two separate problems, one src.
+                   1. An absolute "/img/..." breaks when this file is opened straight
+                      off disk: under file:// it resolves against the filesystem root,
+                      file:///img/..., which does not exist, so onerror swaps in the
+                      placehold.co stand-in. This page does get opened that way.
+                      "../img/..." resolves correctly both from file:///.../static/Ads/
+                      and from the served /Ads/, where it normalises to /img/.
+                   2. Keeping the file out of /Ads/ matters for served traffic: "/Ads/"
+                      is a widely blocked path segment in EasyList and similar lists,
+                      and an image is a subresource, so it would be dropped for readers
+                      running a filter even though the page itself loads. The filename
+                      avoids the other matched tokens too (ads, ga4, analytics).
+                   The earlier src named
                    "Screenshot 2026-12-10 at 12.24.14 PM.jpg" -- a file that is not in
                    the repo at all, and whose name carried a narrow no-break space from
                    the macOS screenshot naming -- so this figure had been falling
@@ -569,10 +580,10 @@
                    The export was 3416px wide and 1.25MB for a slot that renders
                    around 640px; it is resampled to 1600px (407KB), which still
                    covers that slot on a 2x display. -->
-              <img src="/Ads/GA4-image.png"
+              <img src="../img/audience-overview.png"
                    width="1600" height="489" loading="lazy" decoding="async"
                    alt="Google Analytics overview for the C Suit property, showing active-user counts, a per-minute activity chart and a world map of reader locations"
-                   onerror="this.onerror=null;this.src='https://placehold.co/1200x620/0F172A/E8CF84?text=Google+Analytics+%E2%80%A2+C+Suit+Audience+Overview';"
+                   onerror="this.onerror=null;this.src='https://placehold.co/1200x620/0F172A/E8CF84?text=Google+Analytics+30min+Snapshot';"
                    class="w-full h-auto block object-cover" />
             </figure>
           </div>
