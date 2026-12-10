@@ -174,18 +174,24 @@
   <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-obsidian-900/12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
       <!-- WSJ / FT Inspired Masthead -->
-      <a href="#call-desk" class="flex items-center gap-3.5 group">
+      <!-- shrink-0 on the three top-level children, and nowrap on every label
+           inside them: this row is a single flex line, so without both the
+           browser resolves the squeeze by breaking labels mid-phrase instead
+           of keeping the row intact. "C-Suite Mailer", the Executive Ad Desk
+           badge, all five nav items and the phone number were each landing on
+           two lines at 1440px. -->
+      <a href="#call-desk" class="flex items-center gap-3.5 group xl:shrink-0">
         <div class="w-10 h-10 rounded-lg bg-obsidian-900 flex items-center justify-center border border-gold-500/50 shadow-xs group-hover:bg-obsidian-800 transition-colors">
           <span class="font-display text-gold-400 font-bold text-xl tracking-tight">CM</span>
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <span class="font-display font-bold text-lg sm:text-xl text-obsidian-900 tracking-tight leading-none">C-Suite Mailer</span>
-            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-obsidian-900 text-gold-300">
+            <span class="font-display font-bold text-base sm:text-xl text-obsidian-900 tracking-tight leading-none xl:whitespace-nowrap">C-Suite Mailer</span>
+            <span class="hidden lg:inline-flex items-center whitespace-nowrap px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-widest bg-obsidian-900 text-gold-300">
               Executive Ad Desk
             </span>
           </div>
-          <p class="w-full flex items-center justify-between text-[10px] sm:text-[11px] text-slate-700 font-semibold uppercase tracking-[0.26em] sm:tracking-[0.34em] mt-1">
+          <p class="hidden sm:flex w-full items-center justify-between text-[10px] sm:text-[11px] text-slate-700 font-semibold uppercase tracking-[0.26em] sm:tracking-[0.34em] mt-1">
             <span>Powerful</span>
             <span>is</span>
             <span>Powerful</span>
@@ -194,18 +200,16 @@
       </a>
 
       <!-- Navigation -->
-      <nav class="hidden xl:flex items-center gap-7 text-sm font-semibold text-slate-700">
+      <nav class="hidden xl:flex items-center gap-7 text-sm font-semibold text-slate-700 whitespace-nowrap shrink-0">
         <a href="#call-desk" class="hover:text-obsidian-900 transition-colors">Call Desk</a>
         <a href="#roi-calculator" class="hover:text-obsidian-900 transition-colors">ROI &amp; Reach Calculator</a>
-        <a href="#live-simulator" class="hover:text-obsidian-900 transition-colors">Live Issue Simulator</a>
         <a href="#lineup" class="hover:text-obsidian-900 transition-colors">Weekly C-Suite Lineup</a>
-        <a href="#comparison" class="hover:text-obsidian-900 transition-colors">Why Direct</a>
       </nav>
 
       <!-- Header Click-to-Call CTA -->
-      <div class="flex items-center gap-2.5">
+      <div class="flex items-center gap-2.5 xl:shrink-0">
         <a href="tel:+19252866589"
-           class="inline-flex items-center gap-2.5 bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold text-xs sm:text-sm px-4 sm:px-5 py-2.5 rounded-xl shadow-sm border border-gold-500/40 transition-all">
+           class="inline-flex items-center gap-2.5 whitespace-nowrap bg-obsidian-900 hover:bg-obsidian-800 text-white font-bold text-xs sm:text-sm px-3 sm:px-5 py-2.5 rounded-xl shadow-sm border border-gold-500/40 transition-all">
           <span class="flex items-center justify-center w-6 h-6 rounded-full bg-gold-400 text-obsidian-950">
             <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/></svg>
           </span>
@@ -561,9 +565,12 @@
                    the macOS screenshot naming -- so this figure had been falling
                    through to the placehold.co stand-in in onerror for every visitor.
                    Intrinsic width/height reserve the space so the section does not
-                   reflow as it loads; lazy because it sits well below the fold. -->
+                   reflow as it loads; lazy because it sits well below the fold.
+                   The export was 3416px wide and 1.25MB for a slot that renders
+                   around 640px; it is resampled to 1600px (407KB), which still
+                   covers that slot on a 2x display. -->
               <img src="/Ads/GA4-image.png"
-                   width="3416" height="1044" loading="lazy" decoding="async"
+                   width="1600" height="489" loading="lazy" decoding="async"
                    alt="Google Analytics overview for the C Suit property, showing active-user counts, a per-minute activity chart and a world map of reader locations"
                    onerror="this.onerror=null;this.src='https://placehold.co/1200x620/0F172A/E8CF84?text=Google+Analytics+%E2%80%A2+C+Suit+Audience+Overview';"
                    class="w-full h-auto block object-cover" />
