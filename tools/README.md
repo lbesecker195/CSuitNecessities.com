@@ -8,3 +8,8 @@ your edits.** They're kept only as a template if you want to bulk-add a category
 
 `gen_content.py` reads `catalog.json`, which `gen_products.py` writes to a temp path —
 update that path before re-running.
+
+## See it live
+
+- [gear guides for executives](https://csuitenecessities.com/): the site this builds
+- [executive gear reviews](https://csuitenecessities.com/reviews/): all the single reviews
